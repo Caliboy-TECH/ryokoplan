@@ -1,18 +1,19 @@
 {
-  "version": "v223",
-  "codename": "magazine-generation-feedback-fix",
-  "headline": "Restored visible magazine content and added clear generation feedback with spinner/countdown.",
-  "focus": "Fix the blank magazine page and dead-feeling generate button.",
-  "source": "ryokoplan_v222_cache_break_structure_final.zip",
+  "version": "v224",
+  "codename": "stable-mobile-restore",
+  "headline": "Stabilized mobile navigation, magazine fallback, mixed copy, and visible generation feedback.",
+  "focus": "Restore magazine access/content and make generate button visibly respond with spinner/countdown.",
+  "source": "ryokoplan_v223_magazine_generation_feedback_fix.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Added static magazine fallback cards directly to magazine/index.html.",
-    "Added a visible route generation overlay with spinner and 5-second countdown.",
-    "Added a guaranteed generated result card after countdown.",
-    "Hid blank marketing/explainer sections on mobile planner view.",
-    "Kept v222 cache break and language scripts."
+    "Adds final stable-v224.js loaded last on every page.",
+    "Restores top Magazine/Archive links if missing.",
+    "Restores bottom dock with Plan/Magazine/Archive.",
+    "Adds magazine fallback content if magazine render fails.",
+    "Adds spinner + countdown + guaranteed result card for generation.",
+    "Cleans broken mixed Korean/English copy at runtime."
   ],
-  "release": "v223",
-  "status": "ux-hotfix"
+  "release": "v224",
+  "status": "stable-restore"
 }
