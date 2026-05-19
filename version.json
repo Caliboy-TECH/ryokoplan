@@ -1,17 +1,17 @@
 {
-  "version": "v219",
-  "codename": "language-pc-typography-hardfix",
-  "headline": "Hard-fixed language switching and tightened desktop Korean typography.",
-  "focus": "Load a final language controller after all scripts and improve PC headline/card spacing.",
-  "source": "ryokoplan_v218_language_toggle_restore.zip",
+  "version": "v220",
+  "codename": "mobile-hero-no-overlap",
+  "headline": "Removed the mobile hero image grid that kept overlapping the home text.",
+  "focus": "Definitively stop the mobile hero image/text overlap by hiding the visual grid on mobile only.",
+  "source": "ryokoplan_v219_language_pc_typography_hardfix.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Added assets/js/language-v219.js and loaded it last on every HTML page.",
-    "Language buttons now normalize KR/EN/JP/Traditional Chinese and switch data-lang/data-t content.",
-    "Selected language persists in localStorage.",
-    "Desktop Korean headline/card letter spacing and line rhythm tightened."
+    "Hid the planner home hero visual grid on mobile only.",
+    "Turned the mobile hero copy into a normal standalone card.",
+    "Kept desktop hero imagery intact.",
+    "Kept v219 language controller and PC typography fixes."
   ],
-  "release": "v219",
-  "status": "language-desktop-hotfix"
+  "release": "v220",
+  "status": "mobile-overlap-final-hotfix"
 }

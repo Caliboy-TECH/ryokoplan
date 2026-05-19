@@ -9148,3 +9148,136 @@ body[data-page="whats-new"] .mobile-dock{
   border-color:rgba(255,116,72,.42)!important;
   color:#152334!important;
 }
+
+/* v220 definitive mobile hero overlap fix */
+@media (max-width: 767px){
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home{
+    display:block!important;
+    position:relative!important;
+    margin:0 0 22px!important;
+    padding:0!important;
+    overflow:visible!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    isolation:auto!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home::before,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home::after{
+    display:none!important;
+    content:none!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .cover-visual-column,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-visual-grid,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-visual-main,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-visual-sub,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .route-card.editorial-badge{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .cover-copy-column{
+    display:block!important;
+    position:relative!important;
+    inset:auto!important;
+    transform:none!important;
+    z-index:2!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:22px 24px 24px!important;
+    border-radius:28px!important;
+    border:1px solid rgba(225,214,199,.9)!important;
+    background:rgba(255,250,243,.98)!important;
+    box-shadow:0 14px 34px rgba(18,31,47,.06)!important;
+    overflow:visible!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .cover-copy-column *{
+    position:relative!important;
+    transform:none!important;
+    inset:auto!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .eyebrow,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .cover-meta-row,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .cover-note-line,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-stat-row{
+    display:none!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home h1,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-title-split{
+    display:block!important;
+    margin:0 0 10px!important;
+    padding:0!important;
+    color:#152334!important;
+    font-size:clamp(32px, 9vw, 44px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.055em!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    text-wrap:balance!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home h1 span,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-title-split span{
+    display:inline!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home p,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .section-desc{
+    margin:0 0 14px!important;
+    color:#657180!important;
+    font-size:15px!important;
+    line-height:1.58!important;
+    max-width:100%!important;
+    word-break:keep-all!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .hero-actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+    margin-top:14px!important;
+  }
+
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .primary-btn,
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home .secondary-btn{
+    width:100%!important;
+    min-height:52px!important;
+    justify-content:center!important;
+  }
+
+  body[data-page="planner"] .home-cover-desk,
+  body[data-page="planner"] .top-story-ribbon{
+    display:none!important;
+  }
+
+  body[data-page="planner"] .hero-hierarchy-band-home{
+    clear:both!important;
+    display:block!important;
+    position:relative!important;
+    margin-top:22px!important;
+    padding-top:0!important;
+    z-index:1!important;
+    background:transparent!important;
+  }
+
+  body[data-page="planner"] .hero-hierarchy-grid{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:12px!important;
+  }
+}
