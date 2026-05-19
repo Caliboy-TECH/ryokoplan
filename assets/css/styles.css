@@ -9281,3 +9281,161 @@ body[data-page="whats-new"] .mobile-dock{
     gap:12px!important;
   }
 }
+
+/* v221 structure fix: remove broken image surfaces and restore native selects */
+body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home.hero-text-only{
+  display:block!important;
+  max-width:860px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+body[data-page="planner"] .hero-text-card{
+  width:100%!important;
+  max-width:100%!important;
+}
+
+body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home.hero-text-only .cover-visual-column,
+body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home.hero-text-only .hero-visual-grid,
+body[data-page="planner"] .home-cover-desk,
+body[data-page="planner"] .top-story-ribbon{
+  display:none!important;
+}
+
+body[data-page="planner"] select{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:10!important;
+  min-height:48px!important;
+  height:auto!important;
+  width:100%!important;
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  background:#fff!important;
+  color:#152334!important;
+}
+
+body[data-page="planner"] select option{
+  color:#152334!important;
+  background:#fff!important;
+}
+
+body[data-page="planner"] .field{
+  overflow:visible!important;
+}
+
+body[data-page="planner"] .form-grid,
+body[data-page="planner"] .planner-form,
+body[data-page="planner"] .planner-card{
+  overflow:visible!important;
+}
+
+@media (max-width: 767px){
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home.hero-text-only{
+    max-width:100%!important;
+    margin:0 0 22px!important;
+  }
+
+  body[data-page="planner"] .hero-text-card{
+    padding:22px 24px 24px!important;
+    border-radius:28px!important;
+    border:1px solid rgba(225,214,199,.9)!important;
+    background:rgba(255,250,243,.98)!important;
+    box-shadow:0 14px 34px rgba(18,31,47,.06)!important;
+  }
+
+  body[data-page="planner"] .hero-text-card h1{
+    font-size:clamp(32px, 8.6vw, 42px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.055em!important;
+    max-width:100%!important;
+  }
+}
+
+/* v222 nuclear structure/cache repair */
+body[data-page="planner"] .cover-visual-column,
+body[data-page="planner"] .hero-visual-grid,
+body[data-page="planner"] .hero-visual-main,
+body[data-page="planner"] .hero-visual-sub,
+body[data-page="planner"] .route-card.editorial-badge,
+body[data-page="planner"] .home-cover-desk,
+body[data-page="planner"] .top-story-ribbon{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+
+body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home{
+  display:block!important;
+  max-width:860px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+body[data-page="planner"] .cover-copy-column{
+  width:100%!important;
+  max-width:100%!important;
+}
+
+body[data-page="planner"] select{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:50!important;
+  min-height:48px!important;
+  width:100%!important;
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  background:#fff!important;
+  color:#152334!important;
+}
+
+body[data-page="planner"] select option{
+  color:#152334!important;
+  background:#fff!important;
+}
+
+body[data-page="planner"] .field,
+body[data-page="planner"] .form-grid,
+body[data-page="planner"] .planner-form,
+body[data-page="planner"] .planner-card{
+  overflow:visible!important;
+}
+
+@media (max-width:767px){
+  body[data-page="planner"] .hero.hero-magazine.cover-system-shell-home{
+    max-width:100%!important;
+    margin:0 0 22px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+
+  body[data-page="planner"] .cover-copy-column{
+    padding:22px 24px 24px!important;
+    border-radius:28px!important;
+    border:1px solid rgba(225,214,199,.9)!important;
+    background:rgba(255,250,243,.98)!important;
+    box-shadow:0 14px 34px rgba(18,31,47,.06)!important;
+  }
+
+  body[data-page="planner"] .hero-title-split,
+  body[data-page="planner"] .cover-copy-column h1{
+    font-size:clamp(32px,8.6vw,42px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.055em!important;
+    max-width:100%!important;
+  }
+}

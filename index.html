@@ -28,7 +28,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="assets/images/brand/favicon-32.png" sizes="32x32" type="image/png">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=222">
+<script data-v222-cache-clear="true">
+(function(){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body data-page="planner">
   <header class="top-bar">
@@ -72,27 +84,6 @@
               <span data-t="planner.homeFlowCopy">읽고 바로 일정으로 이어지는 구조</span>
             </div>
           </div>
-        </div>
-        <div class="hero-card hero-visual hero-visual-magazine cover-visual-column">
-          <div class="hero-visual-grid">
-            <figure class="hero-visual-main">
-              <img src="assets/images/hero/main-hero-japan.jpg" alt="Ryokoplan hero Japan">
-              <figcaption class="image-caption">
-                <span class="caption-kicker">North Asia edit</span>
-                <strong data-t="planner.homeVisualTitleA">Tokyo, Osaka, Kyoto, Fukuoka</strong>
-                <span data-t="planner.homeVisualDescA">도시 분위기를 먼저 읽고, 그다음 일정으로 연결합니다.</span>
-              </figcaption>
-            </figure>
-            <figure class="hero-visual-sub">
-              <img src="assets/images/hero/main-hero-korea.jpg" alt="Ryokoplan hero Korea">
-              <figcaption class="image-caption compact">
-                <span class="caption-kicker">Korea edit</span>
-                <strong data-t="planner.homeVisualTitleB">Seoul, Busan, Jeju, Gyeongju</strong>
-                <span data-t="planner.homeVisualDescB">도시별 리듬과 샘플 루트를 바로 읽을 수 있습니다.</span>
-              </figcaption>
-            </figure>
-          </div>
-          <div class="route-card editorial-badge"><strong data-lang-ko="매거진 중심 도시 루트" data-lang-en="Magazine-led city routes" data-lang-ja="マガジン主導の都市ルート" data-lang-zhhant="以城市誌為起點的城市路線">Magazine-led city routes</strong><span data-t="planner.homeEditorialBadge">Magazine first · city-led routes</span></div>
         </div>
       </section>
 
@@ -169,64 +160,6 @@ This line now anchors the homepage, magazine, 도시 가이드s, and trip result
         </aside>
       </section>
 
-      <section class="section home-cover-desk">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow" data-lang-ko="이번 주 커버" data-lang-en="This week's cover" data-lang-ja="今週のカバー" data-lang-zhhant="本週封面">이번 주 커버</span>
-            <h2 class="section-title" data-lang-ko="도시를 먼저 느끼게 하는 홈 편집본" data-lang-en="A homepage edit that makes you read the city first" data-lang-ja="先に都市を読ませるホームエディット" data-lang-zhhant="先讓你讀城市的首頁編輯">도시를 먼저 느끼게 하는 홈 편집본</h2>
-            <p class="section-desc" data-lang-ko="일정을 바로 밀어붙이기보다, 이번 주에 어울리는 도시 흐름과 샘플 일정을 먼저 보여줍니다." data-lang-en="Instead of pushing the form first, the homepage now opens with city moods and 루트 references worth reading first." data-lang-ja="フォームを先に出す代わりに、今読むべき都市の流れとサンプルルートを先に見せます。" data-lang-zhhant="不是先把表單推到前面，而是先給你現在值得讀的城市流與 샘플 루트。">일정을 바로 밀어붙이기보다, 이번 주에 어울리는 도시 흐름과 샘플 일정을 먼저 보여줍니다.</p>
-          </div>
-        </div>
-        <div class="cover-desk-grid">
-          <article class="cover-story-card cover-story-card-large">
-            <div class="cover-story-media">
-              <img src="assets/images/hero/main-hero-japan.jpg" alt="Tokyo, Osaka, Kyoto, Fukuoka">
-            </div>
-            <div class="cover-story-body">
-              <span class="collection-kicker" data-lang-ko="동아시아 커버" data-lang-en="East Asia cover" data-lang-ja="東アジアカバー" data-lang-zhhant="東亞封面">East Asia cover</span>
-              <h3 data-lang-ko="빠른 도시와 느린 도시를 한 화면에서 읽기" data-lang-en="Read fast cities and slow cities in one editorial sweep">빠른 도시와 느린 도시를 한 화면에서 읽기</h3>
-              <p data-lang-ko="Tokyo부터 Macau까지, Japan · Korea · Greater China의 결을 하나의 도시 편집본처럼 보여줍니다." data-lang-en="From Tokyo to Macau, Japan · Korea · Greater China are framed as one city edit rather than a flat destination list.">Tokyo부터 Macau까지, Japan · Korea · Greater China의 결을 하나의 도시 편집본처럼 보여줍니다.</p>
-              <div class="cta-row">
-                <a class="primary-btn" data-nav="magazine" href="./magazine/index.html" data-lang-ko="매거진 읽기" data-lang-en="Read Magazine" data-lang-ja="Magazine を読む" data-lang-zhhant="閱讀雜誌">매거진 읽기</a>
-                <a class="secondary-btn" href="example/tokyo-3n4d-first-trip.html" data-lang-ko="샘플 루트 읽기" data-lang-en="Read 샘플 루트">샘플 루트 읽기</a>
-              </div>
-            </div>
-          </article>
-          <div class="cover-desk-side">
-            <article class="cover-story-card cover-story-card-compact">
-              <div class="cover-story-media compact">
-                <img src="assets/images/hero/main-hero-korea.jpg" alt="Seoul, Busan, Jeju, Gyeongju">
-              </div>
-              <div class="cover-story-body compact">
-                <span class="collection-kicker" data-lang-ko="Korea city guide" data-lang-en="Korea city guide" data-lang-ja="韓国シティデスク" data-lang-zhhant="韓國城市 데스크">Korea city guide</span>
-                <h3 data-lang-ko="Seoul부터 Jeju까지, 온도가 다른 도시들" data-lang-en="From Seoul to Jeju, cities with different temperatures" data-lang-ja="Seoul から Jeju まで、温度の違う都市たち" data-lang-zhhant="從 Seoul 到 Jeju，溫度不同的城市們">Seoul부터 Jeju까지, 온도가 다른 도시들</h3>
-                <p data-lang-ko="도시마다 다른 공기감과 이동 리듬을 먼저 보여주고, 같은 한국 안에서도 결이 어떻게 달라지는지 읽게 합니다." data-lang-en="Read how city temperature and movement density split even within Korea before you open a 루트.">도시마다 다른 공기감과 이동 리듬을 먼저 보여주고, 같은 한국 안에서도 결이 어떻게 달라지는지 읽게 합니다.</p>
-              </div>
-            </article>
-            <article class="dispatch-card info-card">
-              <span class="collection-kicker" data-lang-ko="퀵 디스패치" data-lang-en="Quick dispatch" data-lang-ja="クイックディスパッチ" data-lang-zhhant="快速編輯線">Quick dispatch</span>
-              <div class="dispatch-lines">
-                <div><strong data-lang-ko="도시 큐레이션" data-lang-en="City curation">도시 큐레이션</strong><span data-lang-ko="읽고 싶은 도시를 무드와 리듬으로 먼저 좁혀봅니다." data-lang-en="Narrow cities by mood and pace before choosing your 루트.">읽고 싶은 도시를 무드와 리듬으로 먼저 좁혀봅니다.</span></div>
-                <div><strong data-lang-ko="샘플 루트" data-lang-en="샘플 루트s">샘플 루트</strong><span data-lang-ko="좋은 일정이 어떤 흐름으로 보이는지 먼저 확인합니다." data-lang-en="See what a strong 루트 looks like before generating your own.">좋은 일정이 어떤 흐름으로 보이는지 먼저 확인합니다.</span></div>
-                <div><strong data-lang-ko="바로 이어쓰기" data-lang-en="Carry it forward">바로 이어쓰기</strong><span data-lang-ko="마음에 드는 도시와 무드를 누르면, 그 결을 유지한 채 바로 시작됩니다." data-lang-en="Once a city or mood clicks, the 루트 begins already holding that rhythm.">마음에 드는 도시와 무드를 누르면, 그 결을 유지한 채 바로 시작됩니다.</span></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section top-story-ribbon">
-        <div class="top-story-card">
-          <span class="eyebrow" data-lang-ko="에디터 추천" data-lang-en="Editor's picks">에디터 추천</span>
-          <strong data-lang-ko="Tokyo after dark · Taipei food line · Hong Kong harbor rhythm" data-lang-en="Tokyo after dark · Taipei food line · Hong Kong harbor rhythm">Tokyo after dark · Taipei food line · Hong Kong harbor rhythm</strong>
-          <span data-lang-ko="일본·한국·중화권 도시를 하나의 편집 흐름으로 읽고, 바로 샘플이나 나만의 여정으로 이어집니다." data-lang-en="Read Japan, Korea, and Greater China through one editorial flow, then move straight into a 샘플 루트 or your own city-led trip.">일본·한국·중화권 도시를 하나의 편집 흐름으로 읽고, 바로 샘플이나 나만의 여정으로 이어집니다.</span>
-        </div>
-        <div class="top-story-card soft">
-          <span class="eyebrow" data-lang-ko="빠른 진입" data-lang-en="Quick 입구">빠른 진입</span>
-          <strong data-lang-ko="도시를 먼저 읽기" data-lang-en="Read the city first">도시를 먼저 읽기</strong>
-          <span data-lang-ko="설명보다 장면이 먼저 들어오도록, 홈 첫 인상을 매거진 커버처럼 열었습니다." data-lang-en="The home view opens more like an editorial cover than a plain card list.">설명보다 장면이 먼저 들어오도록, 홈 첫 인상을 매거진 커버처럼 열었습니다.</span>
-        </div>
-      </section>
 
       <section class="section home-intro-stack">
         <div class="cover-story-card editorial-panel">
@@ -504,7 +437,7 @@ This line now anchors the homepage, magazine, 도시 가이드s, and trip result
           <div class="planner-route-desk" aria-label="루트 데스크">
             <div class="route-desk-copy">
               <span class="eyebrow" data-lang-ko="루트 데스크" data-lang-en="루트 데스크" data-lang-ja="루트 데스크" data-lang-zhhant="루트 데스크">루트 데스크</span>
-              <h2 data-lang-ko="빈칸을 채우기보다, 도시 리듬 하나를 먼저 고르세요" data-lang-en="Start from a city rhythm, not a blank form" data-lang-ja="空欄からではなく、まず街のリズムを選ぶ" data-lang-zhhant="不要從空白表單開始，先選一個城市節奏">빈칸을 채우기보다, 도시 리듬 하나를 먼저 고르세요</h2>
+              <h2 data-lang-ko="빈칸을 채우기보다, 도시의 리듬을 먼저 고르세요" data-lang-en="Start from a city rhythm, not a blank form" data-lang-ja="空欄からではなく、まず街のリズムを選ぶ" data-lang-zhhant="不要從空白表單開始，先選一個城市節奏">빈칸을 채우기보다, 도시의 리듬을 먼저 고르세요</h2>
               <p data-lang-ko="좋은 일정은 입력값이 많아서가 아니라, 도시를 어떤 속도로 읽을지 먼저 정할 때 더 자연스럽게 만들어집니다." data-lang-en="A better trip does not start with more fields. It starts by deciding how the city should feel and move." data-lang-ja="良い旅程は入力項目の多さではなく、街をどんな速度で読むかを先に決めることで自然に整います。" data-lang-zhhant="好的行程不是靠更多欄位開始，而是先決定要用什麼速度讀這座城市。">좋은 일정은 입력값이 많아서가 아니라, 도시를 어떤 속도로 읽을지 먼저 정할 때 더 자연스럽게 만들어집니다.</p>
               <div class="route-desk-flow">
                 <span data-lang-ko="01 도시 감각" data-lang-en="01 City mood" data-lang-ja="01 街のムード" data-lang-zhhant="01 城市氛圍">01 도시 감각</span>
@@ -561,9 +494,9 @@ This line now anchors the homepage, magazine, 도시 가이드s, and trip result
           </div>
           <div class="form-grid">
             <div class="field full"><label data-t="planner.destination">어디로 가나요?</label><input id="destination" class="input" data-t-placeholder="planner.destinationPH" placeholder="도시를 입력하거나 선택하세요"></div>
-            <div class="field"><label data-t="planner.duration">여행 기간</label><select id="duration"></select></div>
-            <div class="field"><label data-t="planner.with">누구와 함께 가나요?</label><select id="companion"></select></div>
-            <div class="field full"><label data-t="planner.style">어떤 여행을 원하나요?</label><select id="style"></select></div>
+            <div class="field"><label data-t="planner.duration">여행 기간</label><select id="duration"><option value="1박 2일">1박 2일</option><option value="2박 3일" selected>2박 3일</option><option value="3박 4일">3박 4일</option><option value="4박 5일">4박 5일</option></select></div>
+            <div class="field"><label data-t="planner.with">누구와 함께 가나요?</label><select id="companion"><option value="혼자">혼자</option><option value="커플" selected>커플</option><option value="가족">가족</option><option value="친구">친구</option></select></div>
+            <div class="field full"><label data-t="planner.style">어떤 여행을 원하나요?</label><select id="style"><option value="관광 위주">관광 위주</option><option value="맛집 위주">맛집 위주</option><option value="감성/사진">감성/사진</option><option value="여유롭게" selected>여유롭게</option><option value="쇼핑">쇼핑</option><option value="숨은 장소">숨은 장소</option></select></div>
             <div class="field full"><label data-t="planner.needs">여행자 특성</label><div id="needsGrid" class="option-grid"></div></div>
             <div class="field full">
               <label data-t="planner.localMode">현지인 모드</label>
@@ -820,10 +753,11 @@ This line now anchors the homepage, magazine, 도시 가이드s, and trip result
 
   </main>
 
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/storage.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/planner.js"></script>
-  <script src="./assets/js/language-v219.js"></script>
+  <script src="assets/js/i18n.js?v=222"></script>
+  <script src="assets/js/storage.js?v=222"></script>
+  <script src="assets/js/app.js?v=222"></script>
+  <script src="assets/js/planner.js?v=222"></script>
+  <script src="./assets/js/language-v219.js?v=222"></script>
+  <script src="./assets/js/final-v222.js?v=222"></script>
 </body>
 </html>

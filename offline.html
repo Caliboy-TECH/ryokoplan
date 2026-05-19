@@ -9,7 +9,19 @@
   <link rel="canonical" href="https://ryokoplan.com/offline.html">
   <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=222">
+<script data-v222-cache-clear="true">
+(function(){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body data-page="legal">
   <a class="skip-link" href="#main-content" data-lang-ko="본문으로 이동" data-lang-en="Jump to content" data-lang-ja="本文へ移動" data-lang-zhhant="前往內容" aria-label="Jump to content">본문으로 이동</a>
@@ -48,6 +60,7 @@
       <div class="footer-links"><a href="./privacy/index.html">Privacy</a><a href="./terms/index.html">Terms</a><a href="./contact/index.html">Contact</a><a href="./whats-new/index.html">Build notes</a></div>
     </div>
   </main>
-  <script src="./assets/js/language-v219.js"></script>
+  <script src="./assets/js/language-v219.js?v=222"></script>
+  <script src="./assets/js/final-v222.js?v=222"></script>
 </body>
 </html>

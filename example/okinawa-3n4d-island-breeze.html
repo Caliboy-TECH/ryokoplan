@@ -22,11 +22,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="../assets/images/brand/favicon-32.png" sizes="32x32" type="image/png">
+<script data-v222-cache-clear="true">
+(function(){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
   <p>이 샘플은 정리된 canonical 샘플로 이동했습니다.</p>
   <p>This 샘플 now lives at the cleaned canonical 루트.</p>
   <p><a href="./okinawa-3n4d-sea-reset.html">Open the canonical 샘플</a></p>
-  <script src="../assets/js/language-v219.js"></script>
+  <script src="../assets/js/language-v219.js?v=222"></script>
+  <script src="../assets/js/final-v222.js?v=222"></script>
 </body>
 </html>

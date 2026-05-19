@@ -1,17 +1,18 @@
 {
-  "version": "v220",
-  "codename": "mobile-hero-no-overlap",
-  "headline": "Removed the mobile hero image grid that kept overlapping the home text.",
-  "focus": "Definitively stop the mobile hero image/text overlap by hiding the visual grid on mobile only.",
-  "source": "ryokoplan_v219_language_pc_typography_hardfix.zip",
+  "version": "v222",
+  "codename": "cache-break-structure-final",
+  "headline": "Disabled service worker caching, removed stale image blocks, and restored native select options.",
+  "focus": "Stop old cached UI from persisting and fix the actual mobile/desktop structure.",
+  "source": "ryokoplan_v221_structure_select_fix.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Hid the planner home hero visual grid on mobile only.",
-    "Turned the mobile hero copy into a normal standalone card.",
-    "Kept desktop hero imagery intact.",
-    "Kept v219 language controller and PC typography fixes."
+    "Disabled service worker registration.",
+    "Rewrote sw.js to delete old caches and use network only.",
+    "Added cache-clearing inline script and cache-busted asset URLs.",
+    "Removed stale planner visual blocks from HTML and CSS.",
+    "Added final DOM repair script loaded last to remove old blocks and restore selects."
   ],
-  "release": "v220",
-  "status": "mobile-overlap-final-hotfix"
+  "release": "v222",
+  "status": "cache-structure-hotfix"
 }

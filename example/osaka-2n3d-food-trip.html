@@ -25,7 +25,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="../assets/images/brand/favicon-32.png" sizes="32x32" type="image/png">
 
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=222">
+<script data-v222-cache-clear="true">
+(function(){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body data-page="magazine" data-example-slug="osaka-2n3d-food-trip">
   <header class="top-bar">
@@ -46,8 +58,9 @@
     </div>
   </header>
   <main class="page"><div class="container"><div id="examplePageRoot"></div></div></main>
-  <script src="../assets/js/i18n.js"></script>
-  <script src="../assets/js/app.js"></script>
-  <script src="../assets/js/language-v219.js"></script>
+  <script src="../assets/js/i18n.js?v=222"></script>
+  <script src="../assets/js/app.js?v=222"></script>
+  <script src="../assets/js/language-v219.js?v=222"></script>
+  <script src="../assets/js/final-v222.js?v=222"></script>
 </body>
 </html>

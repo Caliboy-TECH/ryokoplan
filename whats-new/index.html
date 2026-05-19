@@ -22,7 +22,7 @@
   <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=222">
   <style>
     body{background:#fcfaf6}
     .whats-new-shell{max-width:1020px;margin:0 auto;padding:28px 0 56px}
@@ -52,6 +52,18 @@
     .launch-summary-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     @media (max-width:960px){.whats-new-grid,.whats-new-meta-grid,.launch-path-grid,.release-check-grid,.launch-summary-grid,.launch-summary-meta{grid-template-columns:1fr}}
   </style>
+<script data-v222-cache-clear="true">
+(function(){
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+    }
+    if(window.caches&&caches.keys){
+      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body data-page="legal">
   <a class="skip-link" href="#main-content" data-lang-ko="본문으로 이동" data-lang-en="Jump to content" data-lang-ja="本文へ移動" data-lang-zhhant="前往內容" aria-label="Jump to content">본문으로 이동</a>
@@ -305,6 +317,7 @@
     });
     loadReleaseNotes();
   </script>
-  <script src="../assets/js/language-v219.js"></script>
+  <script src="../assets/js/language-v219.js?v=222"></script>
+  <script src="../assets/js/final-v222.js?v=222"></script>
 </body>
 </html>
