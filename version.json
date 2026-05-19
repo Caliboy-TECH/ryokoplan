@@ -1,18 +1,18 @@
 {
-  "version": "v222",
-  "codename": "cache-break-structure-final",
-  "headline": "Disabled service worker caching, removed stale image blocks, and restored native select options.",
-  "focus": "Stop old cached UI from persisting and fix the actual mobile/desktop structure.",
-  "source": "ryokoplan_v221_structure_select_fix.zip",
+  "version": "v223",
+  "codename": "magazine-generation-feedback-fix",
+  "headline": "Restored visible magazine content and added clear generation feedback with spinner/countdown.",
+  "focus": "Fix the blank magazine page and dead-feeling generate button.",
+  "source": "ryokoplan_v222_cache_break_structure_final.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Disabled service worker registration.",
-    "Rewrote sw.js to delete old caches and use network only.",
-    "Added cache-clearing inline script and cache-busted asset URLs.",
-    "Removed stale planner visual blocks from HTML and CSS.",
-    "Added final DOM repair script loaded last to remove old blocks and restore selects."
+    "Added static magazine fallback cards directly to magazine/index.html.",
+    "Added a visible route generation overlay with spinner and 5-second countdown.",
+    "Added a guaranteed generated result card after countdown.",
+    "Hid blank marketing/explainer sections on mobile planner view.",
+    "Kept v222 cache break and language scripts."
   ],
-  "release": "v222",
-  "status": "cache-structure-hotfix"
+  "release": "v223",
+  "status": "ux-hotfix"
 }
