@@ -115,11 +115,59 @@
   }
 
   function printResult(){
-    var result = id('v225Result');
+    var result = id('v225Result') || id('plannerResult') || q('.v225-result') || q('.v229-result-upgraded');
     if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
-    document.body.classList.add('v232-print-mode');
-    setTimeout(function(){ window.print(); }, 120);
-    setTimeout(function(){ document.body.classList.remove('v232-print-mode'); }, 1200);
+
+    var printable = result.cloneNode(true);
+    qa('.v232-result-actions,.hero-actions,.top-actions,.v225-bottom-dock,nav,button,[data-v232-share],[data-v232-save],[data-v232-print]', printable).forEach(function(n){
+      try{ n.remove(); }catch(e){}
+    });
+
+    var city = val('destination', 'Tokyo');
+    var titleNode = q('.v225-result-cover h2', printable) || q('h2', printable) || q('h1', printable);
+    var title = titleNode ? titleNode.textContent.trim() : city + ' city note';
+
+    var w = window.open('', '_blank');
+    if(!w){
+      toast('팝업이 차단됐어요. ryokoplan.com 팝업을 허용해 주세요.');
+      return;
+    }
+
+    var cssHref = new URL('assets/css/styles.css?v=277', location.origin + location.pathname).href;
+
+    var html =
+      '<!doctype html><html><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + title.replace(/[<>&"]/g,'') + ' — Ryokoplan PDF</title>' +
+      '<link rel="stylesheet" href="' + cssHref + '">' +
+      '<style>' +
+      '@page{margin:12mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'body{margin:0;background:#f5efe8;color:#172331;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55}' +
+      '.sheet{max-width:840px;margin:0 auto;padding:24px 20px 42px}' +
+      '.print-actions{position:sticky;top:0;z-index:50;display:flex;justify-content:flex-end;padding:10px 0 14px;background:rgba(245,239,232,.94);backdrop-filter:blur(10px)}' +
+      '.print-actions button{border:0;border-radius:999px;background:#ef7447;color:#fff;font-weight:900;padding:12px 18px;box-shadow:0 10px 24px rgba(239,116,71,.22)}' +
+      '.pdf-head{margin-bottom:18px;padding:28px;border-radius:30px;background:linear-gradient(135deg,#122235,#203f5d);color:#fff;box-shadow:0 20px 50px rgba(21,39,58,.16)}' +
+      '.pdf-head span{display:block;color:#ffb28f;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}' +
+      '.pdf-head h1{margin:0;font-size:42px;line-height:1.05;letter-spacing:-.055em}' +
+      '.pdf-head p{margin:12px 0 0;color:rgba(255,255,255,.78)}' +
+      '.v232-result-actions,.top-bar,.v225-bottom-dock,nav,button,.hero-actions{display:none!important}' +
+      '.v225-result,.v229-result-upgraded,.v225-result-host{box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;border:0!important}' +
+      '.v225-result-cover,.result-cover{break-inside:avoid}' +
+      '.v275-depth-wrap,.v274-depth-wrap,.v229-editorial-notes,.v229-timeline-card,.v241-affiliate-bottom,.v241-affiliate-grid,.v232-saved-detail{break-inside:avoid}' +
+      '.v275-depth-hero,.v274-depth-hero{break-inside:avoid}' +
+      'a{color:inherit;text-decoration:none}' +
+      '@media print{.print-actions{display:none!important}.sheet{padding:0}.v225-bottom-dock,nav,.top-bar{display:none!important}}' +
+      '</style></head><body><main class="sheet">' +
+      '<div class="print-actions"><button onclick="window.print()">Save / Print PDF</button></div>' +
+      '<section class="pdf-head"><span>RYOKOPLAN · CITY NOTE</span><h1>' + title.replace(/[<>&"]/g,'') + '</h1><p>Read the city first. Then keep the route as a clean travel note.</p></section>' +
+      printable.innerHTML +
+      '<p style="margin-top:26px;text-align:center;color:#7d8792;font-size:12px">Ryokoplan · Read the city. Then build the trip.</p>' +
+      '</main></body></html>';
+
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    toast('정리된 PDF 화면을 열었어요.');
   }
 
   document.addEventListener('click', function(e){
