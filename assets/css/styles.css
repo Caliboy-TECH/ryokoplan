@@ -10026,21 +10026,58 @@ body[data-page="planner"] .v225-hero{
   overflow:hidden!important;
   border:1px solid rgba(225,214,199,.88)!important;
   border-radius:30px!important;
-  background:
-    radial-gradient(circle at 85% 12%, rgba(255,116,72,.10), transparent 26%),
-    linear-gradient(135deg, rgba(255,250,243,.98), rgba(250,246,239,.92))!important;
-  padding:24px!important;
-  box-shadow:0 18px 48px rgba(21,39,58,.07)!important;
+  background-image:
+    linear-gradient(135deg, rgba(17,31,48,.62), rgba(17,31,48,.38) 42%, rgba(17,31,48,.72) 100%),
+    linear-gradient(180deg, rgba(255,248,239,.04), rgba(17,31,48,.14)),
+    url('../images/hero/main-hero-japan.jpg')!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  padding:26px!important;
+  min-height:420px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  box-shadow:0 22px 58px rgba(21,39,58,.14)!important;
+}
+body[data-page="planner"] .v225-hero::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(255,255,255,.02) 0%, rgba(17,31,48,.06) 22%, rgba(17,31,48,.68) 100%);
+  pointer-events:none; z-index:1;
 }
 body[data-page="planner"] .v225-hero::after{
-  content:''; position:absolute; right:-38px; bottom:-44px; width:180px; height:180px;
-  border-radius:999px; border:1px solid rgba(255,116,72,.16); background:rgba(255,116,72,.055); pointer-events:none;
+  content:''; position:absolute; right:-34px; bottom:-42px; width:190px; height:190px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.05); backdrop-filter:blur(4px); pointer-events:none; z-index:1;
 }
 body[data-page="planner"] .v225-hero .section-title,
 body[data-page="planner"] .v225-hero .section-desc,
 body[data-page="planner"] .v225-hero .hero-actions,
 body[data-page="planner"] .v225-hero .eyebrow{
   position:relative!important; z-index:2!important;
+}
+body[data-page="planner"] .v225-hero .eyebrow{
+  display:inline-flex!important; width:max-content!important;
+  padding:9px 13px!important; border-radius:999px!important;
+  background:rgba(255,249,241,.15)!important; border:1px solid rgba(255,255,255,.18)!important;
+  color:rgba(255,243,232,.96)!important; backdrop-filter:blur(8px)!important;
+}
+body[data-page="planner"] .v225-hero .section-title{
+  color:#ffffff!important;
+  max-width:9ch!important;
+  text-shadow:0 10px 32px rgba(11,20,32,.34)!important;
+}
+body[data-page="planner"] .v225-hero .section-desc{
+  color:rgba(245,248,252,.90)!important;
+  max-width:34ch!important;
+  text-shadow:0 6px 22px rgba(11,20,32,.28)!important;
+}
+body[data-page="planner"] .v225-hero .primary-btn{
+  box-shadow:0 16px 34px rgba(255,116,72,.24)!important;
+}
+body[data-page="planner"] .v225-hero .secondary-btn{
+  background:rgba(255,252,248,.94)!important;
+  border-color:rgba(255,255,255,.35)!important;
+  color:#152334!important;
 }
 body[data-page="planner"] .v225-info-grid article:first-child{
   background:linear-gradient(135deg,#172b3f,#25475f)!important; color:#fff!important;
@@ -10077,7 +10114,7 @@ body{ padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important; }
     bottom:calc(44px + env(safe-area-inset-bottom,0px))!important;
     width:min(86vw, 380px)!important;
   }
-  body[data-page="planner"] .v225-hero{ padding:22px!important; }
+  body[data-page="planner"] .v225-hero{ padding:22px!important; min-height:380px!important; background-position:center top!important; }
 }
 
 /* v228 compact language header + lower dock */

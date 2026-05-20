@@ -1,19 +1,19 @@
 {
-  "version": "v243",
-  "codename": "remove-duplicate-intro",
-  "headline": "Removed duplicated intro/hero copy blocks from Planner and Magazine while keeping v242 magazine content depth.",
-  "focus": "Reduce repetitive copy so the page feels cleaner and more editorial.",
-  "source": "ryokoplan_v242_magazine_content_depth.zip",
+  "version": "v244",
+  "codename": "home-hero-tokyo-bg",
+  "headline": "Applied the twilight Tokyo skyline hero image to the Planner home so the first screen feels more editorial and less generic.",
+  "focus": "Upgrade the first impression of the home/Planner screen with a stronger visual hero while keeping the current working structure intact.",
+  "source": "ryokoplan_v243_remove_duplicate_intro.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-20",
   "notes": [
-    "Removed lower duplicate Planner intro copy.",
-    "Removed lower duplicate Magazine intro copy.",
-    "Kept the primary hero, city cards, deeper magazine content, affiliate CTAs, food links, share/save/PDF, My Trips, and local mode.",
-    "Kept file count at or below GitHub upload limit."
+    "Applied the generated Tokyo skyline image to the main Planner hero.",
+    "Added a dark editorial overlay so the text stays readable on mobile.",
+    "Kept the CTA structure intact while making the first screen more visual.",
+    "Kept file count at or below the GitHub web upload limit by reusing an existing hero asset slot."
   ],
-  "release": "v243",
-  "status": "copy-cleanup",
+  "release": "v244",
+  "status": "hero-visual-upgrade",
   "removedFiles": [
     "assets/js/lang-v228.js",
     "assets/js/v227-polish.js",
