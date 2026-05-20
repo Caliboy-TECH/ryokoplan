@@ -22,7 +22,7 @@
     var lang = normalizeLang(btn.getAttribute('data-lang') || btn.textContent);
     try { localStorage.setItem('ryokoplan:lang', lang); } catch(err){}
     // Let visual active state update immediately, then hard refresh because earlier language scripts conflict.
-    setTimeout(function(){ window.location.reload(); }, 80);
+    setTimeout(function(){ if(window.ryokoV231ApplyLanguage){ window.ryokoV231ApplyLanguage(lang); } }, 0);
   }, true);
 
   function addLocalModeIfMissing(){

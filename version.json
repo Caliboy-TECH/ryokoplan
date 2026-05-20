@@ -1,18 +1,18 @@
 {
-  "version": "v230",
-  "codename": "local-mode-magazine-expand",
-  "headline": "Added Local Mode option, safer language reload behavior, and expanded Japan/Korea magazine city cards.",
-  "focus": "Make the planner feel more useful and the magazine easier to choose from while preserving stable v229 UI.",
-  "source": "ryokoplan_v229_result_quality_upgrade.zip",
+  "version": "v231",
+  "codename": "full-language-booking-handoff",
+  "headline": "Fixed full-page language switching and added a booking handoff block after itinerary generation.",
+  "focus": "Make language switching affect all stable sections immediately and start the booking/affiliate path safely.",
+  "source": "ryokoplan_v230_local_mode_magazine_expand.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Added Local Mode checkbox to Planner.",
-    "Local Mode changes generated result framing toward local food/cafe/neighborhood rhythm.",
-    "Language buttons now save selected language and refresh immediately for reliable switching.",
-    "Expanded magazine cards to 10 Japan/Korea cities.",
-    "Preserved spinner, bottom dock, and upgraded result layout."
+    "Removed the forced reload behavior from v230 language clicks.",
+    "Added lang-v231.js to translate hero, guide cards, planner form, local mode, magazine, saved page, and dock immediately.",
+    "Added booking-v231.js to append Booking.com, map, and food search handoff links after generated results.",
+    "Booking links are non-affiliate placeholders ready for affiliate parameter replacement.",
+    "Preserved v230 local mode and expanded magazine cards."
   ],
-  "release": "v230",
-  "status": "planner-magazine-upgrade"
+  "release": "v231",
+  "status": "language-booking-upgrade"
 }
