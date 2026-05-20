@@ -1,8 +1,8 @@
 {
-  "version": "v226",
-  "codename": "header-language-polish",
-  "headline": "Polished mobile header and restored direct language switching for stable pages.",
-  "focus": "Restore magazine access/content and make generate button visibly respond with spinner/countdown.",
+  "version": "v227",
+  "codename": "header-dock-polish",
+  "headline": "Reduced language header size, lowered bottom dock, fixed duplicate dock labels, and gave Planner a stronger editorial card.",
+  "focus": "Small practical polish only; preserve stable planner, magazine, spinner, and result generation.",
   "source": "ryokoplan_v225_stable_rebuild.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
@@ -14,6 +14,6 @@
     "Adds spinner + countdown + guaranteed result card for generation.",
     "Cleans broken mixed Korean/English copy at runtime."
   ],
-  "release": "v226",
-  "status": "polish-hotfix"
+  "release": "v227",
+  "status": "polish"
 }
