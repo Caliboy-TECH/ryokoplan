@@ -10,6 +10,43 @@
   function qa(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); }
   function val(x,f){ var e=id(x); return e && e.value ? e.value : f; }
 
+
+  function currentLang(){
+    try{
+      var raw = localStorage.getItem('ryokoplan:lang') || document.documentElement.getAttribute('data-lang') || (document.body && document.body.getAttribute('data-lang')) || document.documentElement.lang || 'ko';
+      raw = String(raw).toLowerCase();
+      if(raw.indexOf('en') === 0) return 'en';
+      if(raw.indexOf('ja') === 0 || raw === 'jp') return 'ja';
+      if(raw.indexOf('zh') === 0 || raw.indexOf('hant') > -1 || raw === 'zhhant') return 'zhHant';
+      return 'ko';
+    }catch(e){ return 'ko'; }
+  }
+
+  function shareCopy(city){
+    var lang = currentLang();
+    var name = city || 'Tokyo';
+    var copy = {
+      ko: {
+        title: name + ' city note',
+        text: name + ' city note — 읽을 만한 도시 노트로 먼저 열어봤어요.'
+      },
+      en: {
+        title: name + ' city note',
+        text: name + ' city note — Read the city first, then shape the trip.'
+      },
+      ja: {
+        title: name + ' city note',
+        text: name + ' city note — 街の空気を読んでから、旅を軽く組み立てる。'
+      },
+      zhHant: {
+        title: name + ' city note',
+        text: name + ' city note — 先讀懂城市，再輕盈地安排旅程。'
+      }
+    };
+    return copy[lang] || copy.ko;
+  }
+
+
   function getSaved(){
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; }
   }
@@ -89,12 +126,13 @@
     var titleNode = q('.v225-result-cover h2', result);
     var rawTitle = (titleNode && titleNode.textContent ? titleNode.textContent.trim() : '');
     var city = val('destination', '').trim() || rawTitle.replace(/\s*여행.*$/, '') || '이 도시';
-    var title = 'Ryokoplan — ' + city + ' city note';
-    var text = city + ' city note\n읽을 만한 도시 노트로 먼저 열어봤어요.';
+    var copy = shareCopy(city);
+    var title = copy.title;
+    var text = copy.text;
     var url = location.href.split('#')[0];
     try{
       var shareUrl = new URL(url);
-      shareUrl.searchParams.set('share', 'v248');
+      shareUrl.searchParams.set('share', 'v251');
       url = shareUrl.toString();
     }catch(_e){}
     try{
@@ -102,10 +140,10 @@
         await navigator.share({title:title, text:text, url:url});
         toast('공유 화면을 열었어요.');
       }else if(navigator.clipboard){
-        await navigator.clipboard.writeText(title + '\n' + text + '\n' + url);
+        await navigator.clipboard.writeText(text + '\n' + url);
         toast('공유용 링크를 복사했어요.');
       }else{
-        window.prompt('친구에게 보낼 내용을 복사하세요', title + '\n' + text + '\n' + url);
+        window.prompt('친구에게 보낼 내용을 복사하세요', text + '\n' + url);
       }
     }catch(e){
       toast('공유를 취소했어요.');
