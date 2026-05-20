@@ -19,6 +19,22 @@
       "destination": "/city/index.html"
     },
     {
+      "source": "/kr",
+      "destination": "/kr/index.html"
+    },
+    {
+      "source": "/kr/fukuoka",
+      "destination": "/kr/fukuoka/index.html"
+    },
+    {
+      "source": "/kr/tokyo",
+      "destination": "/kr/tokyo/index.html"
+    },
+    {
+      "source": "/kr/japan-travel-route",
+      "destination": "/kr/japan-travel-route/index.html"
+    },
+    {
       "source": "/city/tokyo/",
       "destination": "/city/tokyo/index.html"
     },

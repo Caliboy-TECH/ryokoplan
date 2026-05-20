@@ -4,6 +4,10 @@
   <url><loc>https://ryokoplan.com/go/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://ryokoplan.com/city/</loc><changefreq>weekly</changefreq><priority>0.92</priority></url>
   <url><loc>https://ryokoplan.com/magazine/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ryokoplan.com/kr/</loc><changefreq>weekly</changefreq><priority>0.94</priority></url>
+  <url><loc>https://ryokoplan.com/kr/fukuoka/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ryokoplan.com/kr/tokyo/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ryokoplan.com/kr/japan-travel-route/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://ryokoplan.com/city/tokyo/</loc><changefreq>weekly</changefreq><priority>0.84</priority></url>
   <url><loc>https://ryokoplan.com/city/seoul/</loc><changefreq>weekly</changefreq><priority>0.84</priority></url>
   <url><loc>https://ryokoplan.com/city/kyoto/</loc><changefreq>weekly</changefreq><priority>0.84</priority></url>
