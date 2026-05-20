@@ -87,10 +87,16 @@
     var result = id('v225Result');
     if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
     var titleNode = q('.v225-result-cover h2', result);
-    var title = (titleNode && titleNode.textContent ? titleNode.textContent.trim() : 'Ryokoplan city note');
-    var city = val('destination', '').trim() || title.replace(/\s*여행.*$/, '') || '이 도시';
-    var text = city + ' 여행 흐름을 준비했어요.\n도시의 분위기를 먼저 읽고, 일정은 가볍게 이어가세요.';
+    var rawTitle = (titleNode && titleNode.textContent ? titleNode.textContent.trim() : '');
+    var city = val('destination', '').trim() || rawTitle.replace(/\s*여행.*$/, '') || '이 도시';
+    var title = 'Ryokoplan — ' + city + ' city note';
+    var text = city + ' city note\n읽을 만한 도시 노트로 먼저 열어봤어요.';
     var url = location.href.split('#')[0];
+    try{
+      var shareUrl = new URL(url);
+      shareUrl.searchParams.set('share', 'v248');
+      url = shareUrl.toString();
+    }catch(_e){}
     try{
       if(navigator.share){
         await navigator.share({title:title, text:text, url:url});
