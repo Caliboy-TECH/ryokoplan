@@ -131,8 +131,14 @@
     var text = copy.text;
     var url = location.href.split('#')[0];
     try{
-      var shareUrl = new URL(url);
-      shareUrl.searchParams.set('share', 'v251');
+      var payload = window.currentTripPayload || null;
+      if(!payload && window.__RYOKO_LAST_RESULT__){ payload = window.__RYOKO_LAST_RESULT__; }
+      var shareUrl = new URL(location.origin + location.pathname);
+      shareUrl.searchParams.set('share', 'v253');
+      if(payload && window.RyokoStorage && window.RyokoStorage.encodeShare){
+        shareUrl.searchParams.set('trip', window.RyokoStorage.encodeShare(payload));
+        shareUrl.hash = 'resultTop';
+      }
       url = shareUrl.toString();
     }catch(_e){}
     try{

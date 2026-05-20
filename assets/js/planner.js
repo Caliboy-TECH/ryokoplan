@@ -1004,7 +1004,7 @@ function clearPlannerFeedback(){
     const isParameterized = [...pageUrl.searchParams.keys()].length > 0;
     const canonicalHref = isParameterized ? `${pageUrl.origin}${pageUrl.pathname}` : cleanUrl;
     const robotsValue = isParameterized ? 'noindex,follow' : 'index,follow';
-    const coverImage = 'https://ryokoplan.com/assets/images/brand/og-cover-v246.png';
+    const coverImage = 'https://ryokoplan.com/assets/images/brand/og-cover-v253.png';
     const entries = {
       'meta[name="description"]': desc,
       'meta[name="robots"]': robotsValue,
@@ -3032,15 +3032,25 @@ function useExample(key='tokyo'){
   function buildShareText(){
     const destination = textValue(window.currentTripPayload?.destination, '').trim() || 'This city';
     const lang = window.RyokoApp?.lang || 'ko';
-    if (lang === 'ko') return `${destination} 여행 흐름을 준비했어요.\n도시의 분위기를 먼저 읽고, 일정은 가볍게 이어가세요.`;
-    if (lang === 'ja') return `${destination} の旅の流れをまとめました。\n街の空気を先に読んで、予定は軽く整えます。`;
-    if (lang === 'zhHant') return `我整理了一條 ${destination} 城市路線。\n先讀城市氛圍，再把行程自然接起來。`;
-    return `I made a ${destination} city note.\nRead the city first, then shape the trip.`;
+    if (lang === 'ko') return `${destination} city note — 읽을 만한 도시 노트로 먼저 열어봤어요.`;
+    if (lang === 'ja') return `${destination} city note — 街の空気を読んでから、旅を軽く組み立てる。`;
+    if (lang === 'zhHant') return `${destination} city note — 先讀懂城市，再輕盈地安排旅程。`;
+    return `${destination} city note — Read the city first, then shape the trip.`;
+  }
+  function buildShareUrl(){
+    const payload = window.currentTripPayload || null;
+    const base = `${location.origin}${location.pathname}`;
+    try {
+      if (payload && window.RyokoStorage?.encodeShare) {
+        const code = window.RyokoStorage.encodeShare(payload);
+        return `${base}?share=v253&trip=${encodeURIComponent(code)}#resultTop`;
+      }
+    } catch {}
+    return `${base}?share=v253`;
   }
   async function shareCurrentTrip(){
     if (!window.currentTripPayload) return showToast(uiCopy('먼저 여정을 만들어 주세요.','Generate a trip first.'), 'warn');
-    const code = window.RyokoStorage.encodeShare(window.currentTripPayload);
-    const url = `${location.origin}${location.pathname}?trip=${encodeURIComponent(code)}`;
+    const url = buildShareUrl();
     const shareData = {
       title: buildShareTitle(),
       text: buildShareText(),
