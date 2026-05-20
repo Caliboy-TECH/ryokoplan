@@ -195,7 +195,10 @@
     if(!btn) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    apply(btn.getAttribute('data-lang') || btn.textContent);
+    var lang = norm(btn.getAttribute('data-lang') || btn.textContent);
+    try{ localStorage.setItem('ryokoplan:lang', lang); }catch(err){}
+    apply(lang);
+    setTimeout(function(){ window.location.reload(); }, 80);
   }, true);
 
   window.ryokoV231ApplyLanguage = apply;

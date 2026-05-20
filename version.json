@@ -1,18 +1,23 @@
 {
-  "version": "v231",
-  "codename": "full-language-booking-handoff",
-  "headline": "Fixed full-page language switching and added a booking handoff block after itinerary generation.",
-  "focus": "Make language switching affect all stable sections immediately and start the booking/affiliate path safely.",
-  "source": "ryokoplan_v230_local_mode_magazine_expand.zip",
+  "version": "v233",
+  "codename": "under-100-files",
+  "headline": "Reduced upload package below GitHub web upload's 100-file limit while preserving v232 share/save features.",
+  "focus": "Remove unused legacy scripts only; keep planner, magazine, local mode, language, booking, share, save, and print/PDF handoff.",
+  "source": "ryokoplan_v232_share_save_trips.zip",
   "uploadProfile": "github-web-under-100-files",
-  "updatedAt": "2026-05-02",
+  "updatedAt": "2026-05-20",
   "notes": [
-    "Removed the forced reload behavior from v230 language clicks.",
-    "Added lang-v231.js to translate hero, guide cards, planner form, local mode, magazine, saved page, and dock immediately.",
-    "Added booking-v231.js to append Booking.com, map, and food search handoff links after generated results.",
-    "Booking links are non-affiliate placeholders ready for affiliate parameter replacement.",
-    "Preserved v230 local mode and expanded magazine cards."
+    "Added result actions: share, save to My Trips, and PDF/print.",
+    "Saved trips persist in browser localStorage and appear in My Trips.",
+    "Share uses native mobile share sheet when available, otherwise copies text.",
+    "PDF uses the browser print-to-PDF flow to avoid heavy dependencies.",
+    "Language clicks now save the language and reload to guarantee full-page translation."
   ],
-  "release": "v231",
-  "status": "language-booking-upgrade"
+  "release": "v233",
+  "status": "github-upload-ready",
+  "removedFiles": [
+    "assets/js/lang-v228.js",
+    "assets/js/v227-polish.js",
+    "assets/js/language-v219.js"
+  ]
 }
