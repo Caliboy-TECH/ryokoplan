@@ -3042,16 +3042,13 @@ function useExample(key='tokyo'){
     const base = `${location.origin}${location.pathname}`;
     const destination = textValue(payload?.destination || payload?.planData?.destination || qs('destination')?.value || 'Tokyo', '').trim() || 'Tokyo';
     const params = new URLSearchParams();
-    // Put a readable fallback first so messenger apps still open the right city even if they strip a long payload.
+    // v258: use a short, messenger-safe deep link. Long encoded trip payloads are often stripped
+    // or ignored by SMS/LINE/Kakao previews, which made shared links fall back to the home page.
     params.set('open', 'result');
     params.set('destination', destination);
-    params.set('share', 'v257');
-    try {
-      if (payload && window.RyokoStorage?.encodeShare) {
-        const code = window.RyokoStorage.encodeShare(payload);
-        if (code) params.set('trip', code);
-      }
-    } catch {}
+    params.set('duration', textValue(payload?.duration || payload?.planData?.duration || qs('duration')?.value || '2n3d', '').trim() || '2n3d');
+    params.set('companion', textValue(payload?.companion || payload?.planData?.companion || qs('companion')?.value || 'solo', '').trim() || 'solo');
+    params.set('share', 'v258');
     return `${base}?${params.toString()}#resultTop`;
   }
   async function shareCurrentTrip(){
@@ -3418,6 +3415,25 @@ function useExample(key='tokyo'){
   }
   function loadSharedTrip(){
     const params = new URLSearchParams(location.search);
+
+    // v258 hard fallback: if a messenger delivers only the short city deep link,
+    // open the result immediately. Do not wait for encoded payload decoding.
+    if ((params.get('open') === 'result' || params.get('share')) && (params.get('destination') || params.get('city'))) {
+      const fallback = applySharedFormFallback(params);
+      if (fallback?.destination) {
+        const key = fallback.destination.toLowerCase().replace(/\s+/g, '');
+        const sample = 샘플Plans[key] || 샘플Plans.tokyo;
+        const plan = { ...sample, destination: fallback.destination, duration: fallback.duration || sample.duration, companion: fallback.companion || sample.companion, style: fallback.style || sample.style };
+        window.sharedTripSource = { ...fallback, importedFromLink: true, fallbackFromShareLink: true };
+        window.currentTripPayload = { ...fallback, sharedSource: 'link', planData: plan };
+        renderPlan(plan);
+        revealResult();
+        try { window.RyokoStorage?.addSharedTrip?.(window.currentTripPayload); } catch {}
+        setTimeout(() => (qs('resultTop') || document.querySelector('.result-wrap') || qs('v225Result'))?.scrollIntoView({ behavior:'smooth', block:'start' }), 180);
+        return true;
+      }
+    }
+
     const code = params.get('trip') || params.get('r');
     const payload = decodeSharedTripParam(code);
     if (payload) {

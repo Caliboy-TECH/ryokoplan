@@ -132,13 +132,16 @@
     var url = location.href.split('#')[0];
     try{
       var payload = window.currentTripPayload || null;
-      if(!payload && window.__RYOKO_LAST_RESULT__){ payload = window.__RYOKO_LAST_RESULT__; }
+      var plan = (payload && payload.planData) || window.__RYOKO_LAST_RESULT__ || {};
+      var cityForUrl = (payload && payload.destination) || plan.destination || city || val('destination', 'Tokyo');
       var shareUrl = new URL(location.origin + location.pathname);
-      shareUrl.searchParams.set('share', 'v253');
-      if(payload && window.RyokoStorage && window.RyokoStorage.encodeShare){
-        shareUrl.searchParams.set('trip', window.RyokoStorage.encodeShare(payload));
-        shareUrl.hash = 'resultTop';
-      }
+      // v258: short deep link only. Avoid long encoded payloads because messenger apps may strip them.
+      shareUrl.searchParams.set('open', 'result');
+      shareUrl.searchParams.set('destination', cityForUrl || 'Tokyo');
+      shareUrl.searchParams.set('duration', (payload && payload.duration) || plan.duration || val('duration', '2n3d') || '2n3d');
+      shareUrl.searchParams.set('companion', (payload && payload.companion) || plan.companion || val('companion', 'solo') || 'solo');
+      shareUrl.searchParams.set('share', 'v258');
+      shareUrl.hash = 'resultTop';
       url = shareUrl.toString();
     }catch(_e){}
     try{
