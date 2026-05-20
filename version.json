@@ -1,9 +1,9 @@
 {
-  "version": "v227",
-  "codename": "header-dock-polish",
-  "headline": "Reduced language header size, lowered bottom dock, fixed duplicate dock labels, and gave Planner a stronger editorial card.",
-  "focus": "Small practical polish only; preserve stable planner, magazine, spinner, and result generation.",
-  "source": "ryokoplan_v225_stable_rebuild.zip",
+  "version": "v228",
+  "codename": "language-header-dock-fix",
+  "headline": "Fixed immediate language switching, removed stray top nav text, compacted language buttons, and lowered dock.",
+  "focus": "Final mobile polish without touching planner/magazine/generation core.",
+  "source": "ryokoplan_v227_header_dock_polish.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
@@ -14,6 +14,6 @@
     "Adds spinner + countdown + guaranteed result card for generation.",
     "Cleans broken mixed Korean/English copy at runtime."
   ],
-  "release": "v227",
-  "status": "polish"
+  "release": "v228",
+  "status": "polish-hotfix"
 }
