@@ -11845,76 +11845,64 @@ body[data-page="magazine"] .section-title{
   margin-top:0!important;
 }
 
-/* v265 — abstract brand mark + header alignment polish */
+/* v266 — brand mark refinement + wordmark vertical alignment */
 body[data-page="planner"] .top-bar .top-bar-inner{
   grid-template-columns:minmax(0,1fr)!important;
   gap:8px!important;
   align-items:center!important;
-  padding:8px 0 9px!important;
+  padding:7px 0 9px!important;
 }
-
 body[data-page="planner"] .top-bar .brand{
   display:flex!important;
   align-items:center!important;
   gap:10px!important;
   min-width:0!important;
 }
-
 body[data-page="planner"] .top-bar .brand-mark{
   width:44px!important;
   height:44px!important;
   border-radius:15px!important;
-  padding:0!important;
   background:linear-gradient(135deg,#fffaf3 0%,#fff1e4 100%)!important;
   border:1px solid #e8ddcf!important;
   box-shadow:0 8px 20px rgba(20,33,48,.08)!important;
   flex:0 0 44px!important;
 }
-
 body[data-page="planner"] .top-bar .brand-mark img{
   width:100%!important;
   height:100%!important;
   display:block!important;
   object-fit:contain!important;
 }
-
 body[data-page="planner"] .top-bar .brand-copy{
   display:flex!important;
   flex-direction:column!important;
   justify-content:center!important;
+  transform:translateY(-3px)!important;
   min-width:0!important;
 }
-
 body[data-page="planner"] .top-bar .brand-title{
   display:inline-flex!important;
-  align-items:flex-end!important;
-  line-height:.92!important;
+  align-items:center!important;
+  line-height:.9!important;
   font-size:27px!important;
   letter-spacing:-.055em!important;
 }
-
-body[data-page="planner"] .top-bar .brand-sub{
-  display:none!important;
-}
-
-body[data-page="planner"] .top-bar .top-actions{
-  gap:8px!important;
-}
+body[data-page="planner"] .top-bar .brand-sub{display:none!important;}
+body[data-page="planner"] .top-bar .top-actions{gap:8px!important;}
 
 @media (max-width:560px){
   body[data-page="planner"] .top-bar .top-bar-inner{
     padding:7px 0 8px!important;
     gap:8px!important;
   }
-  body[data-page="planner"] .top-bar .brand{
-    gap:9px!important;
-  }
+  body[data-page="planner"] .top-bar .brand{gap:9px!important;}
   body[data-page="planner"] .top-bar .brand-mark{
     width:42px!important;
     height:42px!important;
     flex-basis:42px!important;
   }
-  body[data-page="planner"] .top-bar .brand-title{
-    font-size:26px!important;
+  body[data-page="planner"] .top-bar .brand-copy{
+    transform:translateY(-2px)!important;
   }
+  body[data-page="planner"] .top-bar .brand-title{font-size:26px!important;}
 }
