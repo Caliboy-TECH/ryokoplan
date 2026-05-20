@@ -69,6 +69,6 @@ function cityPack(key, raw){
 }
 
 function fill(){var defs={duration:['1박 2일','2박 3일','3박 4일','4박 5일'],companion:['혼자','커플','가족','친구'],style:['관광 위주','맛집 위주','감성/사진','여유롭게','쇼핑','숨은 장소']};Object.keys(defs).forEach(function(k){var e=id(k);if(!e)return;if(!e.options||e.options.length<2)e.innerHTML=defs[k].map(function(x,i){return '<option value="'+x+'" '+(i===1||(k==='style'&&i===3)?'selected':'')+'>'+x+'</option>'}).join('')})}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#submitBtn,.v225-generate-btn'):null;if(!b)return;e.preventDefault();e.stopImmediatePropagation();show();setTimeout(function(){result();hide()},5200)},true);
+/* v235: legacy generic generate handler disabled; v234 city selector owns generation. */
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
 })();

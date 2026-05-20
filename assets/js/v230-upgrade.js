@@ -104,7 +104,7 @@
 
   // Override the old result flow by intercepting button first.
   document.addEventListener('click', function(e){
-    var btn = e.target && e.target.closest ? e.target.closest('#submitBtn,.v225-generate-btn') : null;
+    var btn = e.target && e.target.closest ? e.target.closest('#__disabled_v230_submit__') : null;
     if (!btn) return;
     e.preventDefault();
     e.stopImmediatePropagation();

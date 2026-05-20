@@ -48,6 +48,20 @@
     }
   };
 
+
+  var ALIAS = {
+    '오키나와':'okinawa','沖縄':'okinawa','okinawa':'okinawa',
+    '오사카':'osaka','大阪':'osaka','osaka':'osaka',
+    '교토':'kyoto','京都':'kyoto','kyoto':'kyoto',
+    '도쿄':'tokyo','東京':'tokyo','tokyo':'tokyo',
+    '후쿠오카':'fukuoka','福岡':'fukuoka','fukuoka':'fukuoka',
+    '삿포로':'sapporo','札幌':'sapporo','sapporo':'sapporo',
+    '서울':'seoul','ソウル':'seoul','seoul':'seoul',
+    '부산':'busan','釜山':'busan','busan':'busan',
+    '제주':'jeju','済州':'jeju','濟州':'jeju','jeju':'jeju',
+    '경주':'gyeongju','慶州':'gyeongju','gyeongju':'gyeongju'
+  };
+
   var PACKS = {
     tokyo:['Tokyo','시부야·오모테산도·다이칸야마처럼 관광지와 로컬 동선이 겹치는 축을 중심으로 잡습니다.','라멘/츠케멘 후보','오모테산도 로스터리','시부야 스카이·다이칸야마'],
     kyoto:['Kyoto','기온·히가시야마·가모강처럼 조용한 시간대가 중요한 축을 먼저 잡습니다.','소바/오반자이 후보','말차 찻집','기온·난젠지·철학의 길'],
@@ -131,9 +145,10 @@
 
   function packFor(city){
     var key = String(city || '').trim().toLowerCase();
-    if(PACKS[key]) return PACKS[key];
-    for(var k in PACKS){ if(key.indexOf(k) >= 0) return PACKS[k]; }
-    return [city || 'Tokyo','관광지만 찍지 않고 동네의 리듬과 식사, 카페 휴식을 함께 잡습니다.','현지식 점심 후보','동선 중간 카페','대표 볼거리와 산책 축'];
+    var aliasKey = ALIAS[key] || key;
+    if(PACKS[aliasKey]) return PACKS[aliasKey];
+    for(var k in PACKS){ if(aliasKey.indexOf(k) >= 0 || key.indexOf(k) >= 0) return PACKS[k]; }
+    return [city || 'Custom city','관광지만 찍지 않고 동네의 리듬과 식사, 카페 휴식을 함께 잡습니다.','현지식 점심 후보','동선 중간 카페','대표 볼거리와 산책 축'];
   }
 
   function overlay(){
@@ -154,6 +169,7 @@
     syncDestination();
     var old = id('v225Result'); if(old) old.remove();
     var city = cityName();
+    try { city = sessionStorage.getItem('ryokoplan:selectedCity') || city; } catch(e){}
     var c = packFor(city);
     var duration = id('duration') ? id('duration').options[id('duration').selectedIndex].text : '';
     var companion = id('companion') ? id('companion').options[id('companion').selectedIndex].text : '';
@@ -200,6 +216,21 @@
   document.addEventListener('input', function(e){
     if(e.target && e.target.id === 'customCity') syncDestination();
   }, true);
+
+
+  // v235 city lock: keep selected city synchronized before any click handler can read stale Tokyo.
+  function lockCurrentCity(){
+    syncDestination();
+    var dest = id('destination');
+    try { sessionStorage.setItem('ryokoplan:selectedCity', cityName()); } catch(e){}
+    if(dest) dest.setAttribute('data-v235-locked-city', cityName());
+  }
+  document.addEventListener('pointerdown', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('#submitBtn,.v225-generate-btn') : null;
+    if(!btn) return;
+    lockCurrentCity();
+  }, true);
+  window.__ryokoV235CityLock = true;
 
   // Last loaded hard override: prevents older handlers from generating Tokyo fallback.
   document.addEventListener('click', function(e){
