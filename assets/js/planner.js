@@ -3040,13 +3040,19 @@ function useExample(key='tokyo'){
   function buildShareUrl(){
     const payload = window.currentTripPayload || null;
     const base = `${location.origin}${location.pathname}`;
+    const destination = textValue(payload?.destination || payload?.planData?.destination || qs('destination')?.value || 'Tokyo', '').trim() || 'Tokyo';
+    const params = new URLSearchParams();
+    // Put a readable fallback first so messenger apps still open the right city even if they strip a long payload.
+    params.set('open', 'result');
+    params.set('destination', destination);
+    params.set('share', 'v257');
     try {
       if (payload && window.RyokoStorage?.encodeShare) {
         const code = window.RyokoStorage.encodeShare(payload);
-        return `${base}?share=v253&trip=${encodeURIComponent(code)}#resultTop`;
+        if (code) params.set('trip', code);
       }
     } catch {}
-    return `${base}?share=v253`;
+    return `${base}?${params.toString()}#resultTop`;
   }
   async function shareCurrentTrip(){
     if (!window.currentTripPayload) return showToast(uiCopy('먼저 여정을 만들어 주세요.','Generate a trip first.'), 'warn');
@@ -3373,24 +3379,81 @@ function useExample(key='tokyo'){
     ensurePlanner입구Context();
   }
 
+  function decodeSharedTripParam(code){
+    if (!code) return null;
+    let decoded = null;
+    try { decoded = window.RyokoStorage?.decodeShare?.(code); } catch {}
+    if (decoded) return decoded;
+    try {
+      let b64 = String(code).replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      decoded = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (decoded) return decoded;
+    } catch {}
+    try {
+      decoded = JSON.parse(decodeURIComponent(code));
+      if (decoded) return decoded;
+    } catch {}
+    return null;
+  }
+  function applySharedFormFallback(params){
+    const destination = params.get('destination') || params.get('city') || '';
+    if (!destination) return null;
+    const fallback = {
+      destination,
+      duration: params.get('duration') || qs('duration')?.value || '2n3d',
+      companion: params.get('companion') || qs('companion')?.value || 'solo',
+      style: params.get('style') || qs('style')?.value || 'slow editorial route',
+      notes: params.get('notes') || `${destination} city note opened from a shared Ryokoplan link.`,
+      tripMood: params.get('tripMood') || 'balanced',
+      dayDensity: params.get('dayDensity') || 'balanced',
+      budgetMode: params.get('budgetMode') || 'balanced'
+    };
+    if (qs('destination')) qs('destination').value = destination;
+    if (qs('duration') && fallback.duration) qs('duration').value = fallback.duration;
+    if (qs('companion') && fallback.companion) qs('companion').value = fallback.companion;
+    if (qs('style') && fallback.style) qs('style').value = fallback.style;
+    if (qs('notes')) qs('notes').value = fallback.notes || '';
+    return fallback;
+  }
   function loadSharedTrip(){
-    const code = new URLSearchParams(location.search).get('trip');
-    if (!code) return;
-    const payload = window.RyokoStorage.decodeShare(code);
-    if (!payload) return;
-    window.sharedTripSource = { ...payload, importedFromLink: true };
-    window.RyokoApp?.trackEvent?.('ryoko_shared_trip_loaded', { destination: payload.destination || payload.planData?.destination || '' });
-    window.currentTripPayload = { ...payload, sharedSource: 'link' };
-    if (payload.destination) qs('destination').value = payload.destination;
-    if (payload.notes) qs('notes').value = payload.notes;
-    if (payload.tripMood) document.querySelectorAll('[data-pill-group="tripMood"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.tripMood));
-    if (payload.dayDensity) document.querySelectorAll('[data-pill-group="dayDensity"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.dayDensity));
-    if (payload.budgetMode) document.querySelectorAll('[data-pill-group="budgetMode"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.budgetMode));
-    renderPlan(payload.planData || payload);
-    window.RyokoStorage.addSharedTrip(payload);
-    saveLatest루트Session('shared_trip');
-    renderPlannerDraftCard();
-    renderLatest루트Card();
+    const params = new URLSearchParams(location.search);
+    const code = params.get('trip') || params.get('r');
+    const payload = decodeSharedTripParam(code);
+    if (payload) {
+      try {
+        const plan = payload.planData || payload;
+        window.sharedTripSource = { ...payload, importedFromLink: true };
+        window.RyokoApp?.trackEvent?.('ryoko_shared_trip_loaded', { destination: payload.destination || plan?.destination || '' });
+        window.currentTripPayload = { ...payload, sharedSource: 'link', planData: plan };
+        if (payload.destination || plan?.destination) qs('destination').value = payload.destination || plan.destination;
+        if (payload.notes) qs('notes').value = payload.notes;
+        if (payload.tripMood) document.querySelectorAll('[data-pill-group="tripMood"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.tripMood));
+        if (payload.dayDensity) document.querySelectorAll('[data-pill-group="dayDensity"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.dayDensity));
+        if (payload.budgetMode) document.querySelectorAll('[data-pill-group="budgetMode"]').forEach(btn => btn.classList.toggle('active', btn.dataset.pillValue === payload.budgetMode));
+        renderPlan(plan);
+        window.RyokoStorage.addSharedTrip(window.currentTripPayload);
+        saveLatest루트Session('shared_trip');
+        renderPlannerDraftCard();
+        renderLatest루트Card();
+        setTimeout(() => (qs('resultTop') || document.querySelector('.result-wrap'))?.scrollIntoView({ behavior:'smooth', block:'start' }), 120);
+        return true;
+      } catch (error) {
+        console.warn('Ryokoplan shared trip payload could not be rendered; falling back to city result.', error);
+      }
+    }
+    // Fallback for messenger apps that keep only the clean city URL and drop the encoded trip payload.
+    if (params.get('open') === 'result' || params.get('share')) {
+      const fallback = applySharedFormFallback(params);
+      if (fallback?.destination) {
+        window.__ryokoSharedOpening = true;
+        window.sharedTripSource = { ...fallback, importedFromLink: true, fallbackFromShareLink: true };
+        setPlannerFeedback('loading');
+        setTimeout(() => generate(fallback), 80);
+        return true;
+      }
+    }
+    return false;
   }
   function init(){
     if (!document.body.dataset.page || document.body.dataset.page !== 'planner') return;
@@ -3433,8 +3496,8 @@ function useExample(key='tokyo'){
     qs('stickySaveBtn')?.addEventListener('click', saveCurrentTrip);
     qs('stickyShareBtn')?.addEventListener('click', shareCurrentTrip);
     qs('stickyPdfBtn')?.addEventListener('click', savePdf);
-    loadSharedTrip();
-    if (!window.currentTripPayload) renderPlan(샘플Plans.tokyo);
+    const openedSharedTrip = loadSharedTrip();
+    if (!window.currentTripPayload && !openedSharedTrip && !window.__ryokoSharedOpening) renderPlan(샘플Plans.tokyo);
   }
   return { init, renderPlan, plannerResumeState };
 })();
