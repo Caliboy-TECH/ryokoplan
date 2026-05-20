@@ -433,3 +433,109 @@
   setTimeout(enhanceResult,500);
   setTimeout(enhanceResult,1500);
 })();
+
+
+/* v275 — hard attach Planner depth note to any planner result */
+(function(){
+  if(window.__ryokoV275PlannerDepthHardAttach) return;
+  window.__ryokoV275PlannerDepthHardAttach = true;
+
+  var CITY = {
+    Tokyo:{mood:'도쿄는 하나의 도시처럼 움직이지 않습니다. 시부야의 밀도, 오모테산도의 정돈감, 다이칸야마의 느린 골목을 하나의 축으로 읽는 편이 좋습니다.',works:'강한 장면 하나와 조용한 동네 하나를 번갈아 놓으면 도시가 피곤하지 않고 오래 남습니다.',food:'점심은 라멘·돈카츠처럼 줄이 생기는 메뉴를 먼저 고정하고, 저녁은 에비스나 나카메구로처럼 복귀가 쉬운 권역에서 잡으세요.',cafe:'오모테산도 로스터리, 다이칸야마 조용한 카페, 나카메구로 강변 카페가 루트를 부드럽게 끊어줍니다.',rain:'비가 오면 시부야·오모테산도 실내 상점, 백화점 식품관, 카페 중심으로 압축하세요.',night:'밤은 신주쿠를 크게 쓰기보다 에비스·나카메구로처럼 작은 저녁 축으로 끝내면 더 세련됩니다.',swap:'피곤하면 전망대를 빼고 카페/서점/디자인숍을 늘리세요.',save:'도쿄는 한 동네를 먼저 읽고, 다음 동네로 넘어갈 때 가장 선명해집니다.',times:[['09:30','City opening','도쿄가 바로 읽히는 장면으로 시작'],['12:00','Food anchor','줄이 생기기 쉬운 점심 메뉴를 먼저 고정'],['14:30','Neighborhood reset','오모테산도·다이칸야마로 템포 낮추기'],['17:00','Cafe pocket','카페·서점·작은 숍으로 체력 회복'],['19:00','Soft night close','에비스·나카메구로 쪽에서 저녁 마감']]},
+    Seoul:{mood:'서울은 동네별 속도가 크게 다릅니다. 서촌의 낮은 골목, 성수의 현재성, 을지로의 밤 밀도를 나눠 읽어야 합니다.',works:'낮에는 걷기 좋은 동네를 두고, 밤에는 하나의 강한 구역만 선택해야 서울의 대비가 과해지지 않습니다.',food:'점심은 한식 백반·칼국수처럼 동네 리듬과 맞는 메뉴가 좋고, 저녁은 을지로 노포나 성수 식당처럼 밤 분위기와 가까운 곳이 좋습니다.',cafe:'서촌 한옥 카페, 성수 로스터리, 광화문 조용한 카페가 이동 피로를 줄여줍니다.',rain:'비가 오면 궁궐 산책을 줄이고 미술관, 광화문 실내 공간, 카페 중심으로 바꾸세요.',night:'을지로, 한강, 성수 중 하나만 밤 축으로 고르면 이동이 덜 피곤합니다.',swap:'사진보다 체력이 중요하면 북촌 대신 서촌·광화문 실내축으로 바꾸세요.',save:'서울은 도시 전체보다 오늘 걸을 동네의 속도를 먼저 정해야 합니다.',times:[['10:00','Neighborhood opening','서촌·성수처럼 걷기 쉬운 동네로 시작'],['12:30','Local lunch','한식 점심으로 동네 흐름 고정'],['15:00','Culture reset','미술관·카페·골목으로 오후 템포 조절'],['18:30','Dinner district','을지로·성수·한남 중 하나 선택'],['21:00','Short night view','가까운 밤 장면 하나만 남기기']]},
+    Kyoto:{mood:'교토는 많이 넣을수록 좋아지는 도시가 아닙니다. 기온, 난젠지, 가모강처럼 시간대가 중요한 장소를 덜 넣고 천천히 읽을 때 더 오래 남습니다.',works:'오전에는 상징적인 골목을 보고, 오후에는 찻집이나 작은 미술관으로 낮추고, 저녁에는 강변으로 마무리하는 흐름이 안정적입니다.',food:'점심은 소바·우동·오반자이처럼 가볍게 잡고, 저녁은 오래 걷지 않아도 되는 강변이나 역 근처가 좋습니다.',cafe:'말차 찻집, 가모강 주변 카페, 히가시야마 조용한 카페를 중간 쉼표로 넣으세요.',rain:'비가 오면 사원 이동을 줄이고 찻집, 작은 미술관, 백화점 식품관을 섞으세요.',night:'가모강 주변에서 긴 이동 없이 산책과 저녁을 마무리하는 편이 좋습니다.',swap:'유명 사원을 하나 더 넣기보다 오후 여백을 남기는 편이 교토답습니다.',save:'교토는 덜 넣을수록 더 오래 남습니다.',times:[['08:30','Early lane','사람이 많아지기 전 골목 먼저 보기'],['11:30','Light lunch','소바·우동·오반자이로 가볍게'],['14:00','Tea pocket','찻집이나 작은 미술관으로 속도 낮추기'],['17:00','River edge','가모강 주변으로 저녁 전 여백 만들기'],['19:00','Quiet dinner','긴 이동 없이 조용한 저녁으로 마감']]},
+    Osaka:{mood:'오사카는 먹는 순서가 곧 여행 리듬입니다. 난바와 도톤보리를 크게 쓰되 완충 구간을 넣어야 덜 지칩니다.',works:'먹거리 중심 도시는 장소를 많이 늘리기보다 식사 타이밍을 정확히 잡을 때 만족도가 올라갑니다.',food:'오코노미야키, 쿠시카츠, 타코야키처럼 무거운 메뉴는 점심과 저녁에 나눠 넣으세요.',cafe:'호리에 카페, 나카자키초 카페, 난바 디저트 카페가 식사 사이를 가볍게 이어줍니다.',rain:'비가 오면 난바 파크스, 지하상가, 백화점 중심으로 바꾸세요.',night:'도톤보리보다 호젠지요코초나 텐마처럼 작게 이어지는 밤이 덜 피곤합니다.',swap:'교토·나라 당일치기를 억지로 넣기보다 오사카 안에서 먹는 흐름을 완성하세요.',save:'오사카는 많이 보는 도시보다 잘 먹는 도시입니다.',times:[['10:30','Slow start','난바 주변에서 가볍게 시작'],['12:30','Food anchor','오코노미야키나 라멘 먼저'],['15:00','Arcade reset','카페나 아케이드로 날씨 영향 줄이기'],['18:30','Dinner lane','호젠지요코초·텐마 쪽 저녁'],['20:30','Short night walk','도톤보리 밤 장면은 짧고 선명하게']]},
+    Fukuoka:{mood:'후쿠오카는 작아서 좋은 도시입니다. 하카타, 텐진, 오호리, 나카스를 크게 벌리지 않으면 음식과 산책이 자연스럽게 이어집니다.',works:'짧은 이동 반경 안에서 점심, 카페, 야타이 분위기를 순서대로 놓으면 만족도가 높습니다.',food:'하카타 라멘, 모츠나베, 멘타이코는 식사 시간대에 맞춰 하나씩 나누는 편이 좋습니다.',cafe:'다이묘 카페, 텐진 카페, 오호리공원 카페가 짧은 일정에 잘 맞습니다.',rain:'비가 오면 텐진 지하상가와 백화점, 카페 중심으로 잡으세요.',night:'나카스는 분위기만 보고 숙소 복귀가 쉬운 시간에 끝내는 편이 좋습니다.',swap:'도시가 작다고 체크리스트를 늘리기보다 식사 리듬을 지키세요.',save:'후쿠오카는 작게 움직일수록 만족도가 올라갑니다.',times:[['10:00','Hakata start','역 주변에서 가볍게 시작'],['12:00','Ramen lunch','첫 식사를 확실히 고정'],['14:00','Ohori reset','공원이나 카페로 템포 낮추기'],['17:30','Tenjin pocket','쇼핑·카페·짧은 산책'],['20:00','Nakasu mood','야타이 분위기는 짧게 경험']]},
+    Busan:{mood:'부산은 바다 하나를 고정해야 덜 흩어집니다. 광안리, 영도, 해운대 중 하나가 하루의 중심이 되면 시장과 카페가 자연스럽게 붙습니다.',works:'해안 전망과 식사, 카페를 같은 권역에 묶으면 부산의 이동 피로가 크게 줄어듭니다.',food:'돼지국밥, 밀면, 해산물은 동선 안에서 가까운 곳을 고르는 편이 좋습니다.',cafe:'영도 오션뷰 카페, 광안리 카페, 전포 카페가 각기 다른 부산의 결을 보여줍니다.',rain:'비가 오면 카페, 시장, 센텀 실내 공간 중심으로 접는 게 좋습니다.',night:'광안리 야경은 강하지만 영도나 남포까지 밤에 무리하게 잇지 않는 편이 좋습니다.',swap:'해운대·광안리·영도를 하루에 다 넣지 말고 바다 축 하나만 남기세요.',save:'부산은 바다 하나를 고정하고 움직여야 덜 흩어집니다.',times:[['10:00','Coast opening','광안리나 해운대로 바다 먼저 고정'],['12:30','Local lunch','밀면·국밥·해산물 중 하나'],['15:00','Cafe reset','영도나 전포 카페로 오후 쉼표'],['18:30','Dinner district','한 권역만 저녁 축으로 선택'],['20:30','Night view','밤바다는 짧고 선명하게']]},
+    Jeju:{mood:'제주는 동서남북을 한 번에 섞으면 금방 피곤해집니다. 하루에 한 방향만 고르고, 바다와 카페 시간을 길게 두는 편이 좋습니다.',works:'렌터카 이동 시간이 길기 때문에 장소 수보다 방향 선택이 먼저입니다.',food:'고기국수, 흑돼지, 갈치/해산물은 숙소와 같은 방향에서 잡는 게 좋습니다.',cafe:'애월 오션뷰 카페, 서귀포 카페, 숲 카페가 운전 피로를 줄여줍니다.',rain:'비가 오면 오름과 해안도로를 줄이고 숲 카페, 시장, 실내 전시로 접습니다.',night:'밤에는 장거리 운전을 줄이고 숙소 근처 식사로 마무리하세요.',swap:'애월, 성산, 서귀포를 하루에 모두 넣는 렌터카 루트는 피하세요.',save:'제주는 한 방향을 포기할 때 여행이 좋아집니다.',times:[['09:30','Choose one side','동쪽/서쪽/남쪽 중 하루 방향 선택'],['12:00','Local lunch','고기국수·해산물·흑돼지'],['14:30','Scenic stop','오름·해안·숲길 중 하나만'],['16:30','Long cafe break','카페에서 운전 피로 회복'],['19:00','Near-stay dinner','숙소 가까운 저녁으로 마무리']]},
+    Gyeongju:{mood:'경주는 낮과 밤의 속도가 다른 도시입니다. 황리단길과 첨성대를 낮에 보고, 동궁과 월지는 밤에 남겨야 기억이 선명합니다.',works:'유적을 많이 찍는 것보다 걷는 리듬과 밤 산책을 남기는 쪽이 더 좋습니다.',food:'경주 한정식, 쌈밥, 교리김밥/황남빵은 걷는 동선 사이에 넣기 좋습니다.',cafe:'황리단길 카페, 보문 카페, 한옥 카페가 유적 사이의 쉼표가 됩니다.',rain:'비가 오면 박물관, 한옥 카페, 짧은 식사 동선으로 접습니다.',night:'동궁과 월지는 밤에 강하므로 낮 일정은 과하게 채우지 않는 편이 좋습니다.',swap:'불국사와 시내 야경을 한 번에 다 넣기보다 하루 축을 나누세요.',save:'경주는 밤 산책까지 남겨야 완성됩니다.',times:[['10:00','Heritage opening','첨성대·대릉원 쪽으로 시작'],['12:30','Local lunch','쌈밥·한정식·간단한 로컬 식사'],['15:00','Hanok cafe reset','황리단길 카페로 쉬기'],['18:00','Dinner pocket','이동 적은 저녁'],['20:00','Wolji night','동궁과 월지 야경으로 마감']]}
+  };
+
+  function id(x){return document.getElementById(x);}
+  function q(s,r){return (r||document).querySelector(s);}
+  function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+  function val(x,f){var e=id(x); return e && e.value ? e.value : f;}
+  function cityName(){
+    var candidates = [
+      window.currentTripPayload && window.currentTripPayload.destination,
+      window.currentTripPayload && window.currentTripPayload.planData && window.currentTripPayload.planData.destination,
+      window.__RYOKO_LAST_RESULT__ && window.__RYOKO_LAST_RESULT__.destination,
+      val('destination','Tokyo')
+    ];
+    for(var i=0;i<candidates.length;i++){ if(candidates[i]) return String(candidates[i]).trim(); }
+    return 'Tokyo';
+  }
+  function noteFor(city){
+    var key = Object.keys(CITY).find(function(k){return k.toLowerCase()===String(city||'').toLowerCase();});
+    return CITY[key] || CITY.Tokyo;
+  }
+  function style(){
+    if(id('v275-planner-depth-style')) return;
+    var s=document.createElement('style');
+    s.id='v275-planner-depth-style';
+    s.textContent=`
+      .v275-depth-wrap{margin:18px 0;display:grid;gap:14px;width:100%;box-sizing:border-box}
+      .v275-depth-hero{padding:20px;border-radius:28px;background:linear-gradient(135deg,#122235,#213f5c);color:#fff;box-shadow:0 24px 60px rgba(21,39,58,.16)}
+      .v275-depth-hero span,.v275-card span,.v275-time span{display:inline-flex;margin-bottom:8px;color:#ffb28f;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+      .v275-depth-hero h3{margin:0 0 10px;font-size:clamp(28px,6vw,42px);line-height:1.06;letter-spacing:-.055em}
+      .v275-depth-hero p{margin:0;color:rgba(255,255,255,.82);line-height:1.68}
+      .v275-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .v275-card,.v275-time{padding:17px;border-radius:22px;background:#fffaf3;border:1px solid rgba(225,214,199,.92);box-shadow:0 12px 34px rgba(21,39,58,.06);box-sizing:border-box}
+      .v275-card strong,.v275-time strong{display:block;margin:0 0 7px;color:#142334;font-size:18px;letter-spacing:-.035em}
+      .v275-card p,.v275-time p{margin:0;color:#5f6b78;line-height:1.62}
+      .v275-timeline{display:grid;gap:10px}
+      .v275-time{display:grid;grid-template-columns:74px 1fr;align-items:start;gap:12px}
+      .v275-time b{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border-radius:999px;background:#17283b;color:#fff;font-size:13px;letter-spacing:-.01em}
+      .v275-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .v275-chip-row em{display:inline-flex;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.13);font-style:normal;font-size:12px;font-weight:800;color:#fff}
+      .v275-save-line{padding:18px;border-radius:24px;background:linear-gradient(135deg,#fff7ed,#fffdf8);border:1px solid rgba(225,214,199,.95)}
+      .v275-save-line strong{display:block;margin-bottom:6px;color:#142334;font-size:20px;letter-spacing:-.04em}
+      .v275-save-line p{margin:0;color:#5f6b78;line-height:1.65}
+      @media(max-width:760px){.v275-depth-wrap{gap:12px;margin:15px 0}.v275-depth-hero{padding:17px;border-radius:24px}.v275-depth-hero h3{font-size:clamp(24px,7.4vw,34px)}.v275-depth-hero p,.v275-card p,.v275-time p,.v275-save-line p{font-size:14px}.v275-grid{grid-template-columns:1fr;gap:10px}.v275-card,.v275-time,.v275-save-line{padding:15px;border-radius:20px}.v275-time{grid-template-columns:64px 1fr;gap:10px}.v275-time b{min-height:34px;font-size:12px}}
+    `;
+    document.head.appendChild(s);
+  }
+  function html(city,n){
+    return `<section class="v275-depth-wrap" data-v275-planner-depth>
+      <article class="v275-depth-hero"><span>Planner depth note</span><h3>${esc(city)} 흐름을 더 깊게 읽기</h3><p>${esc(n.mood)}</p><div class="v275-chip-row"><em>City rhythm</em><em>Food</em><em>Rain</em><em>Night</em></div></article>
+      <div class="v275-grid">
+        <article class="v275-card"><span>Why this flow works</span><strong>이 동선이 좋은 이유</strong><p>${esc(n.works)}</p></article>
+        <article class="v275-card"><span>Food rhythm</span><strong>식사는 먼저 고정</strong><p>${esc(n.food)}</p></article>
+        <article class="v275-card"><span>Cafe / walk</span><strong>중간 쉼표</strong><p>${esc(n.cafe)}</p></article>
+        <article class="v275-card"><span>Rainy-day option</span><strong>비가 오면 이렇게 접기</strong><p>${esc(n.rain)}</p></article>
+        <article class="v275-card"><span>Night rhythm</span><strong>밤은 하나만 선명하게</strong><p>${esc(n.night)}</p></article>
+        <article class="v275-card"><span>One thing to swap</span><strong>바꿔도 되는 것</strong><p>${esc(n.swap)}</p></article>
+      </div>
+      <section class="v275-timeline">${n.times.map(function(t){return `<article class="v275-time"><b>${esc(t[0])}</b><div><span>${esc(t[1])}</span><strong>${esc(t[1])}</strong><p>${esc(t[2])}</p></div></article>`}).join('')}</section>
+      <article class="v275-save-line"><strong>One thing to save</strong><p>${esc(n.save)}</p></article>
+    </section>`;
+  }
+  function findResult(){
+    var host=id('plannerResult') || id('v225Result') || q('.v225-result-host');
+    if(!host) return null;
+    var result = id('v225Result') || q('.v225-result', host) || q('.v229-result-upgraded', host) || q('[class*="result"]', host) || host;
+    if(!result) return null;
+    var text=(result.textContent||'').trim();
+    if(text.length < 20 && !q('.v225-result-cover,.result-cover,h2', result)) return null;
+    return result;
+  }
+  function attach(){
+    style();
+    var result=findResult();
+    if(!result || q('[data-v275-planner-depth]', result) || q('[data-v274-depth]', result)) return;
+    var city=cityName();
+    var n=noteFor(city);
+    var cover=q('.v225-result-cover',result) || q('.result-cover',result) || q('article,section,div',result);
+    if(cover && cover.insertAdjacentHTML) cover.insertAdjacentHTML('afterend', html(city,n));
+    else result.insertAdjacentHTML('afterbegin', html(city,n));
+  }
+  function init(){
+    style(); attach();
+    var host=id('plannerResult') || document.body;
+    try{ new MutationObserver(function(){ setTimeout(attach,50); }).observe(host,{childList:true,subtree:true}); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  document.addEventListener('click',function(){setTimeout(attach,250); setTimeout(attach,1000);},true);
+  setInterval(attach,1500);
+})();
