@@ -10677,3 +10677,25 @@ body{
     grid-column:1 / -1;
   }
 }
+
+/* v236 result quality polish */
+.v236-polished-result .v229-timeline-card strong{
+  font-size:17px!important;
+  line-height:1.35!important;
+}
+.v236-polished-result .v229-timeline-card p{
+  line-height:1.65!important;
+}
+.v236-polished-result .v229-pick-card li{
+  font-weight:900!important;
+  color:#152334!important;
+}
+.v236-polished-result .v229-local-mode strong{
+  font-size:20px!important;
+}
+.v236-polished-result .v232-result-actions button{
+  font-size:13px!important;
+}
+.v230-local-toggle small{
+  word-break:keep-all!important;
+}
