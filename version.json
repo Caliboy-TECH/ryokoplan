@@ -1,24 +1,32 @@
 {
-  "version": "v236",
-  "codename": "result-option-polish",
-  "headline": "Fixed option typos, duplicate save labels, and upgraded city results with food/cafe/sight-specific recommendations.",
-  "focus": "Make generated results useful, especially for Sapporo/Okinawa/Osaka and other selected cities.",
-  "source": "ryokoplan_v235_city_generation_override_fix.zip",
+  "version": "v237",
+  "codename": "affiliate-cta-links",
+  "headline": "Added Travelpayouts affiliate CTAs for Klook, Yesim, Kiwitaxi, Aviasales, and BikesBooking.",
+  "focus": "Shift monetization CTA from unapproved Booking.com to currently available affiliate programs.",
+  "source": "ryokoplan_v236_result_option_polish.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-20",
   "notes": [
-    "Cleaned Korean option labels and local mode copy.",
-    "Fixed duplicate/awkward save label text.",
-    "Rebuilt result copy around food, cafe, and things to see instead of generic first-impression text.",
-    "Added stronger city-specific data for Sapporo: soup curry, jingisukan, miso ramen, Nijo Market, Odori Park, Susukino.",
-    "Preserved share/save/PDF/My Trips/local mode/booking handoff.",
-    "Kept file count under 100."
+    "Klook CTA: activities, tickets, and tours.",
+    "Yesim CTA: travel eSIM.",
+    "Kiwitaxi CTA: airport pickup and taxi transfer.",
+    "Aviasales CTA: cheap flight search.",
+    "BikesBooking CTA: bike and scooter rental.",
+    "Booking.com remains as a weak general hotel search CTA until approval.",
+    "Preserved share/save/PDF/My Trips/local mode/city result quality."
   ],
-  "release": "v236",
-  "status": "planner-quality-polish",
+  "release": "v237",
+  "status": "affiliate-ready",
   "removedFiles": [
     "assets/js/lang-v228.js",
     "assets/js/v227-polish.js",
     "assets/js/language-v219.js"
-  ]
+  ],
+  "affiliateLinks": {
+    "Klook": "https://klook.tpx.lu/bu9IjVkI",
+    "Aviasales": "https://aviasales.tpx.lu/hY8yglmr",
+    "Yesim": "https://yesim.tpx.lu/YNhcLPhP",
+    "Kiwitaxi": "https://kiwitaxi.tpx.lu/9awuodNT",
+    "BikesBooking": "https://bikesbooking.tpx.lu/1CnmF6k2"
+  }
 }

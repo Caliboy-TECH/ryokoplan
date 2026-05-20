@@ -10699,3 +10699,122 @@ body{
 .v230-local-toggle small{
   word-break:keep-all!important;
 }
+
+/* v237 affiliate CTA handoff */
+.v237-affiliate-handoff{
+  margin-top:12px;
+  padding:18px;
+  border-radius:26px;
+  border:1px solid rgba(225,214,199,.9);
+  background:linear-gradient(135deg,rgba(255,250,243,.98),rgba(250,246,239,.94));
+  box-shadow:0 16px 42px rgba(18,31,47,.07);
+}
+.v237-affiliate-head span{
+  display:block;
+  color:#a46d48;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.v237-affiliate-head strong{
+  display:block;
+  color:#152334;
+  font-size:20px;
+  line-height:1.25;
+  letter-spacing:-.04em;
+  margin-bottom:8px;
+}
+.v237-affiliate-head p{
+  margin:0 0 14px;
+  color:#657180;
+  line-height:1.58;
+}
+.v237-affiliate-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.v237-affiliate-card{
+  display:block;
+  min-height:116px;
+  padding:15px;
+  border-radius:22px;
+  border:1px solid rgba(225,214,199,.9);
+  background:#fff;
+  text-decoration:none;
+  color:#152334;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.v237-affiliate-card:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px rgba(21,39,58,.08);
+}
+.v237-affiliate-card:first-child{
+  background:linear-gradient(135deg,#172b3f,#25475f);
+  border-color:#172b3f;
+  color:#fff;
+}
+.v237-affiliate-card span{
+  display:block;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#a46d48;
+  margin-bottom:8px;
+}
+.v237-affiliate-card:first-child span{
+  color:rgba(255,255,255,.72);
+}
+.v237-affiliate-card strong{
+  display:block;
+  font-size:16px;
+  line-height:1.25;
+  letter-spacing:-.035em;
+  margin-bottom:7px;
+}
+.v237-affiliate-card p{
+  margin:0;
+  color:#657180;
+  font-size:13px;
+  line-height:1.48;
+}
+.v237-affiliate-card:first-child p{
+  color:rgba(255,255,255,.78);
+}
+.v237-secondary-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.v237-secondary-links a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1px solid rgba(225,214,199,.9);
+  background:#fff;
+  color:#152334;
+  text-decoration:none;
+  font-weight:900;
+  font-size:13px;
+}
+.v237-affiliate-handoff small{
+  display:block;
+  margin-top:10px;
+  color:#7b8794;
+  line-height:1.45;
+}
+@media(max-width:767px){
+  .v237-affiliate-grid{
+    grid-template-columns:1fr;
+  }
+  .v237-affiliate-card{
+    min-height:auto;
+  }
+}
