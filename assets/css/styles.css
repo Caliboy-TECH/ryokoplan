@@ -11579,3 +11579,220 @@ body{
     flex-direction:column;
   }
 }
+
+/* v242 magazine content depth */
+.v242-editorial-manifesto{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0 22px;
+}
+.v242-editorial-manifesto article{
+  padding:17px;
+  border-radius:24px;
+  border:1px solid rgba(225,214,199,.9);
+  background:#fffaf3;
+}
+.v242-editorial-manifesto span,
+.v242-deep-notes span,
+.v242-detail-cover span,
+.v242-detail-affiliate span{
+  display:block;
+  color:#a46d48;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+.v242-editorial-manifesto strong{
+  display:block;
+  color:#152334;
+  font-size:18px;
+  letter-spacing:-.035em;
+  line-height:1.32;
+  margin-bottom:8px;
+}
+.v242-editorial-manifesto p{
+  margin:0;
+  color:#657180;
+  line-height:1.62;
+}
+.v242-detail-cover{
+  padding:24px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#172b3f,#25475f);
+  color:#fff;
+  box-shadow:0 18px 48px rgba(18,31,47,.12);
+}
+.v242-detail-cover span{color:rgba(255,255,255,.72)}
+.v242-detail-cover h2{
+  margin:0 0 10px;
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.05;
+  letter-spacing:-.055em;
+}
+.v242-detail-cover p{
+  margin:0;
+  max-width:760px;
+  color:rgba(255,255,255,.83);
+  line-height:1.65;
+}
+.v242-detail-cover blockquote{
+  margin:16px 0 0;
+  padding:14px 15px;
+  border-left:3px solid rgba(255,255,255,.45);
+  border-radius:16px;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  line-height:1.55;
+  font-weight:900;
+}
+.v242-detail-cover div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.v242-detail-cover a{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 16px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:900;
+}
+.v242-detail-cover .secondary-btn{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+}
+.v242-deep-notes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.v242-deep-notes article,
+.v242-day-grid article,
+.v242-pick,
+.v242-rain,
+.v242-long-copy,
+.v242-detail-affiliate{
+  padding:17px;
+  border-radius:24px;
+  border:1px solid rgba(225,214,199,.9);
+  background:#fff;
+}
+.v242-deep-notes strong,
+.v242-day-grid strong,
+.v242-pick strong,
+.v242-rain strong,
+.v242-detail-affiliate strong{
+  display:block;
+  color:#152334;
+  font-size:18px;
+  letter-spacing:-.035em;
+  line-height:1.3;
+  margin-bottom:7px;
+}
+.v242-deep-notes p,
+.v242-day-grid p,
+.v242-rain p,
+.v242-long-copy p{
+  margin:0;
+  color:#657180;
+  line-height:1.65;
+}
+.v242-day-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.v242-day-grid span{
+  display:inline-flex;
+  padding:7px 10px;
+  border-radius:999px;
+  background:#fff4eb;
+  color:#b95f34;
+  font-weight:900;
+  font-size:12px;
+  margin-bottom:10px;
+}
+.v242-long-copy{
+  margin-top:12px;
+  background:#fffaf3;
+}
+.v242-pick-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.v242-pick ul{
+  margin:0;
+  padding-left:18px;
+  color:#152334;
+  font-weight:900;
+  line-height:1.62;
+}
+.v242-pick div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:13px;
+}
+.v242-pick a,
+.v242-detail-affiliate a{
+  text-decoration:none;
+}
+.v242-pick a{
+  min-height:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 11px;
+  border-radius:999px;
+  border:1px solid rgba(225,214,199,.9);
+  background:#fffaf3;
+  color:#152334;
+  font-weight:900;
+  font-size:12px;
+}
+.v242-rain{
+  margin-top:12px;
+  background:#fffaf3;
+}
+.v242-detail-affiliate{
+  margin-top:12px;
+  background:linear-gradient(135deg,#fffaf3,#f8f1e8);
+}
+.v242-detail-affiliate div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.v242-detail-affiliate a{
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 13px;
+  border-radius:999px;
+  background:#152334;
+  color:#fff;
+  font-weight:900;
+  font-size:13px;
+}
+@media(max-width:767px){
+  .v242-editorial-manifesto,
+  .v242-deep-notes,
+  .v242-day-grid,
+  .v242-pick-grid{
+    grid-template-columns:1fr;
+  }
+}
