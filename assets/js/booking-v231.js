@@ -61,7 +61,7 @@
       '<div class="v237-affiliate-head">' +
         '<span>Next step</span>' +
         '<strong>이제 예약 가능한 것부터 바로 이어가세요</strong>' +
-        '<p>숙소보다 먼저 붙일 수 있는 액티비티, eSIM, 공항 이동, 항공권, 바이크 렌탈 링크를 정리했습니다.</p>' +
+        '<p>여행 흐름이 정해졌다면, 액티비티·eSIM·공항 이동·항공권·이동수단을 바로 이어서 확인하세요.</p>' +
       '</div>' +
       '<div class="v237-affiliate-grid">' +
         card('Klook', '액티비티·입장권 보기', city + ' 투어, 입장권, 체험을 확인합니다.', withUtm(LINKS.klook, 'klook')) +
@@ -69,13 +69,13 @@
         card('Kiwitaxi', '공항 픽업·택시 예약', '공항에서 숙소까지 이동을 미리 잡습니다.', withUtm(LINKS.kiwitaxi, 'kiwitaxi')) +
         card('Aviasales', '저렴한 항공권 찾기', city + ' 항공권 가격을 비교합니다.', withUtm(LINKS.aviasales, 'aviasales')) +
         card('BikesBooking', '바이크·스쿠터 렌탈', '렌터카가 부담될 때 현지 이동 수단을 찾아봅니다.', withUtm(LINKS.bikesbooking, 'bikesbooking')) +
-        card('Booking.com', '숙소 검색', '승인 전 일반 검색 링크입니다. 숙소 위치 확인용으로 둡니다.', bookingUrl) +
+        card('Booking.com', '숙소 검색', '여행 흐름에 맞는 숙소 위치를 가볍게 확인합니다.', bookingUrl) +
       '</div>' +
       '<div class="v237-secondary-links">' +
         '<a href="' + mapsUrl + '" target="_blank" rel="noopener">숙소 위치 지도 보기</a>' +
         '<a href="' + foodUrl + '" target="_blank" rel="noopener">맛집·카페 후보 검색</a>' +
       '</div>' +
-      '<small>Klook, Yesim, Kiwitaxi, Aviasales, BikesBooking은 Travelpayouts 제휴 링크입니다. Booking.com은 승인 전 일반 검색 링크로 유지했습니다.</small>';
+      '<small>예약 전, 액티비티·eSIM·공항 이동·항공권·이동수단을 한 번에 확인할 수 있게 정리했습니다.</small>';
 
     result.appendChild(block);
   }

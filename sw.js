@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ryokoplan-v237-disabled';
+const CACHE_NAME = 'ryokoplan-v238-disabled';
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
