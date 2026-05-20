@@ -1,9 +1,9 @@
 {
-  "version": "v225",
-  "codename": "structural-stable-rebuild",
-  "headline": "Rebuilt stable planner and magazine pages without runtime DOM patch stacking.",
+  "version": "v226",
+  "codename": "header-language-polish",
+  "headline": "Polished mobile header and restored direct language switching for stable pages.",
   "focus": "Restore magazine access/content and make generate button visibly respond with spinner/countdown.",
-  "source": "ryokoplan_v224_stable_mobile_restore.zip",
+  "source": "ryokoplan_v225_stable_rebuild.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
@@ -14,6 +14,6 @@
     "Adds spinner + countdown + guaranteed result card for generation.",
     "Cleans broken mixed Korean/English copy at runtime."
   ],
-  "release": "v225",
-  "status": "stable-rebuild"
+  "release": "v226",
+  "status": "polish-hotfix"
 }
