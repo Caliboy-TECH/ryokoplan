@@ -2,7 +2,7 @@
   if (window.__ryokoV254ShareDeeplinkFix) return;
   window.__ryokoV254ShareDeeplinkFix = true;
 
-  var VERSION = 'v254';
+  var VERSION = 'v255';
 
   function currentLang(){
     var raw = '';
@@ -82,10 +82,10 @@
   function shareText(city){
     var lang = currentLang();
     city = city || 'Tokyo';
-    if (lang === 'ko') return city + ' city note — 읽을 만한 도시 노트로 먼저 열어봤어요.';
-    if (lang === 'ja') return city + ' city note — 街を先に読んでから、旅を軽く組み立てる。';
-    if (lang === 'zhHant') return city + ' city note — 先讀懂城市，再輕盈地安排旅程。';
-    return city + ' city note — Read the city first, then shape the trip.';
+    if (lang === 'ko') return city + ' city note — 도시를 먼저 읽고, 여행은 가볍게.';
+    if (lang === 'ja') return city + ' city note — 街を先に読み、旅を軽く。';
+    if (lang === 'zhHant') return city + ' city note — 先讀城市，再輕鬆出發。';
+    return city + ' city note — Read the city first.';
   }
   function buildShareUrl(payload){
     var base = location.origin + location.pathname;
