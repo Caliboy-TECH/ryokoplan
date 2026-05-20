@@ -870,3 +870,192 @@
   else init();
   setTimeout(init, 200);
 })();
+
+
+(function(){
+  if(window.__ryokoV273MagazineConversionPanel) return;
+  window.__ryokoV273MagazineConversionPanel = true;
+
+  function injectV273(){
+    if(document.getElementById('v273-magazine-conversion-style')) return;
+    const style = document.createElement('style');
+    style.id = 'v273-magazine-conversion-style';
+    style.textContent = `
+      body[data-page="magazine"] .v273-action-panel{
+        margin:16px 0 18px!important;
+        padding:18px!important;
+        border-radius:28px!important;
+        background:
+          radial-gradient(circle at 100% 0%, rgba(255,138,92,.18), transparent 36%),
+          linear-gradient(135deg,#fffdf8,#fff6ed)!important;
+        border:1px solid rgba(225,214,199,.95)!important;
+        box-shadow:0 18px 44px rgba(21,39,58,.08)!important;
+      }
+      body[data-page="magazine"] .v273-action-panel span{
+        display:inline-flex!important;
+        margin-bottom:8px!important;
+        color:#b76642!important;
+        font-size:11px!important;
+        font-weight:900!important;
+        letter-spacing:.12em!important;
+        text-transform:uppercase!important;
+      }
+      body[data-page="magazine"] .v273-action-panel h3{
+        margin:0 0 8px!important;
+        color:#142334!important;
+        font-size:clamp(24px,6vw,38px)!important;
+        line-height:1.08!important;
+        letter-spacing:-.055em!important;
+      }
+      body[data-page="magazine"] .v273-action-panel p{
+        margin:0 0 14px!important;
+        color:#5f6b78!important;
+        line-height:1.62!important;
+        font-size:14px!important;
+      }
+      body[data-page="magazine"] .v273-action-row{
+        display:grid!important;
+        grid-template-columns:1.2fr .8fr!important;
+        gap:10px!important;
+      }
+      body[data-page="magazine"] .v273-action-row a{
+        display:flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        min-height:48px!important;
+        padding:12px 14px!important;
+        border-radius:18px!important;
+        text-decoration:none!important;
+        font-weight:900!important;
+        letter-spacing:-.02em!important;
+      }
+      body[data-page="magazine"] .v273-action-row a:first-child{
+        background:#f27445!important;
+        color:#fff!important;
+        box-shadow:0 14px 26px rgba(242,116,69,.22)!important;
+      }
+      body[data-page="magazine"] .v273-action-row a:last-child{
+        background:#fff!important;
+        color:#17283b!important;
+        border:1px solid rgba(225,214,199,.95)!important;
+      }
+      body[data-page="magazine"] .v273-action-note{
+        margin-top:12px!important;
+        padding:11px 12px!important;
+        border-radius:16px!important;
+        background:rgba(23,40,59,.045)!important;
+        color:#667380!important;
+        font-size:13px!important;
+        line-height:1.55!important;
+      }
+      body[data-page="magazine"] .v273-reading-next{
+        margin:16px 0!important;
+        display:grid!important;
+        grid-template-columns:repeat(3,minmax(0,1fr))!important;
+        gap:10px!important;
+      }
+      body[data-page="magazine"] .v273-reading-next article{
+        padding:14px!important;
+        border-radius:20px!important;
+        background:#fffaf3!important;
+        border:1px solid rgba(225,214,199,.9)!important;
+      }
+      body[data-page="magazine"] .v273-reading-next strong{
+        display:block!important;
+        margin-bottom:6px!important;
+        color:#142334!important;
+        font-size:15px!important;
+        letter-spacing:-.025em!important;
+      }
+      body[data-page="magazine"] .v273-reading-next p{
+        margin:0!important;
+        color:#647180!important;
+        font-size:13px!important;
+        line-height:1.52!important;
+      }
+
+      @media(max-width:760px){
+        body[data-page="magazine"] .v273-action-panel{
+          padding:16px!important;
+          border-radius:24px!important;
+        }
+        body[data-page="magazine"] .v273-action-panel h3{
+          font-size:clamp(22px,7vw,30px)!important;
+        }
+        body[data-page="magazine"] .v273-action-row{
+          grid-template-columns:1fr!important;
+        }
+        body[data-page="magazine"] .v273-reading-next{
+          grid-template-columns:1fr!important;
+          gap:8px!important;
+        }
+        body[data-page="magazine"] .v273-reading-next article{
+          padding:13px!important;
+          border-radius:18px!important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function cityFromDetail(box){
+    const h2 = box && box.querySelector('.v268-detail-cover h2');
+    if(!h2) return '';
+    return (h2.textContent || '').replace(/ city note/i,'').trim();
+  }
+
+  function addPanel(){
+    injectV273();
+    const box = document.getElementById('cityDetail');
+    if(!box || box.hidden) return;
+    if(box.querySelector('.v273-action-panel')) return;
+    const city = cityFromDetail(box);
+    if(!city) return;
+
+    const panel = document.createElement('section');
+    panel.className = 'v273-action-panel';
+    panel.innerHTML = `
+      <span>From magazine to planner</span>
+      <h3>${city} 노트를 읽었다면, 이제 흐름으로 바꿔보세요.</h3>
+      <p>매거진은 도시를 읽는 곳이고, 플래너는 그 리듬을 실제 일정으로 정리하는 곳입니다. 결과 화면에서 PDF city note로 저장하면 공유와 장기 보관이 가장 안정적입니다.</p>
+      <div class="v273-action-row">
+        <a href="../index.html?city=${encodeURIComponent(city)}&source=magazine">이 도시로 계획 만들기</a>
+        <a href="../my-trips/index.html">보관함 보기</a>
+      </div>
+      <div class="v273-action-note">현재 보관함은 이 브라우저에 저장됩니다. 공유하거나 오래 보관하려면 플래너 결과에서 PDF city note를 저장하세요.</div>
+    `;
+
+    const next = document.createElement('section');
+    next.className = 'v273-reading-next';
+    next.innerHTML = `
+      <article><strong>1. Read the rhythm</strong><p>먼저 도시가 어떤 속도로 움직이는지 확인합니다.</p></article>
+      <article><strong>2. Build the route</strong><p>그 리듬을 기준으로 하루 흐름을 만듭니다.</p></article>
+      <article><strong>3. Save the note</strong><p>PDF city note로 저장하고 공유합니다.</p></article>
+    `;
+
+    const afterCover = box.querySelector('.v268-signal-strip');
+    if(afterCover){
+      box.insertBefore(panel, afterCover);
+      box.insertBefore(next, afterCover);
+    }else{
+      box.appendChild(panel);
+      box.appendChild(next);
+    }
+  }
+
+  function init(){
+    injectV273();
+    addPanel();
+    const box = document.getElementById('cityDetail');
+    if(box && !box.__v273Observer){
+      const mo = new MutationObserver(function(){ setTimeout(addPanel, 0); });
+      mo.observe(box,{childList:true,subtree:false});
+      box.__v273Observer = mo;
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  document.addEventListener('click',function(){ setTimeout(init, 80); },true);
+  setTimeout(init,300);
+})();
