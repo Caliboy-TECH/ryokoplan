@@ -605,20 +605,20 @@ window.RyokoPlanner = (() => {
     const lang = window.RyokoApp?.lang || 'ko';
     const t = {
       reopenGuide: lang === 'ko' ? '도시 가이드 다시 보기' : lang === 'ja' ? '都市ガイドをもう一度開く' : lang === 'zhHant' ? '重新打開城市指南' : 'Reopen 도시 가이드',
-      reopen샘플 보기: lang === 'ko' ? '샘플 다시 읽기' : lang === 'ja' ? 'サンプルをもう一度読む' : lang === 'zhHant' ? '重新讀範例' : 'Reopen 샘플',
+      reopenSample: lang === 'ko' ? '샘플 다시 읽기' : lang === 'ja' ? 'サンプルをもう一度読む' : lang === 'zhHant' ? '重新讀範例' : 'Reopen 샘플',
       recentResult: lang === 'ko' ? '최근 result 열기' : lang === 'ja' ? '最近の result を開く' : lang === 'zhHant' ? '打開最近 result' : 'Open recent result',
       루트Start: lang === 'ko' ? '이 루트로 바로 시작' : lang === 'ja' ? 'この 루트 から始める' : lang === 'zhHant' ? '從這條 루트 開始' : 'Start from this 루트'
     };
     if (입구?.입구Kind === 'city') {
       return [
         guideHref && guideHref !== '#' ? { href: guideHref, label: t.reopenGuide, style: 'secondary-btn' } : null,
-        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopen샘플 보기, style: 'ghost-btn' } : null,
+        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopenSample, style: 'ghost-btn' } : null,
         latestHref ? { href: latestHref, label: t.recentResult, style: 'ghost-btn' } : null
       ].filter(Boolean);
     }
     if (입구?.입구Kind === '샘플') {
       return [
-        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopen샘플 보기, style: 'secondary-btn' } : null,
+        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopenSample, style: 'secondary-btn' } : null,
         guideHref && guideHref !== '#' ? { href: guideHref, label: t.reopenGuide, style: 'ghost-btn' } : null,
         latestHref ? { href: latestHref, label: t.recentResult, style: 'ghost-btn' } : null
       ].filter(Boolean);
@@ -627,12 +627,12 @@ window.RyokoPlanner = (() => {
       return [
         latestHref ? { href: latestHref, label: t.recentResult, style: 'secondary-btn' } : null,
         guideHref && guideHref !== '#' ? { href: guideHref, label: t.reopenGuide, style: 'ghost-btn' } : null,
-        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopen샘플 보기, style: 'ghost-btn' } : null
+        샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopenSample, style: 'ghost-btn' } : null
       ].filter(Boolean);
     }
     return [
       guideHref && guideHref !== '#' ? { href: guideHref, label: t.reopenGuide, style: 'secondary-btn' } : null,
-      샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopen샘플 보기, style: 'ghost-btn' } : null,
+      샘플Href && 샘플Href !== '#' ? { href: 샘플Href, label: t.reopenSample, style: 'ghost-btn' } : null,
       latestHref ? { href: latestHref, label: t.recentResult, style: 'ghost-btn' } : null
     ].filter(Boolean);
   }
@@ -3593,19 +3593,47 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
 })();
 
 
-/* v206 real planner response: loading overlay + fallback result generation */
+/* v206 real planner response: loading overlay + fallback result generation - v252 language safe */
 (function(){
   if (window.__ryokoV206PlannerRealResponse) return;
   window.__ryokoV206PlannerRealResponse = true;
 
-  var loadingLines = [
-    '당신을 위해 골목골목 뒤져보는 중이에요.',
-    '도시의 온도와 동선을 맞춰보고 있어요.',
-    '너무 빡빡하지 않게 하루 흐름을 고르는 중이에요.',
-    '비 오는 날에도 이어질 수 있는 선택지를 확인하고 있어요.'
-  ];
-
   function qs(sel, root){ return (root || document).querySelector(sel); }
+  function normLang(raw){
+    raw = String(raw || '').trim();
+    if (raw === 'kr' || raw === 'ko-KR') return 'ko';
+    if (raw === 'jp' || raw === 'ja-JP') return 'ja';
+    if (raw === 'zh' || raw === 'zh-hant' || raw === 'zh-tw' || raw === '繁體') return 'zhHant';
+    return ['ko','en','ja','zhHant'].indexOf(raw) >= 0 ? raw : 'ko';
+  }
+  function currentLang(){
+    try {
+      return normLang((window.RyokoApp && window.RyokoApp.lang) || localStorage.getItem('ryoko_lang_v2') || localStorage.getItem('ryokoplan:lang') || document.documentElement.dataset.ryokoLang || document.documentElement.getAttribute('data-lang') || 'ko');
+    } catch(e) { return 'ko'; }
+  }
+  function t(map){
+    var lang = currentLang();
+    return map[lang] || map.en || map.ko || '';
+  }
+
+  var loadingCopy = {
+    ko: {
+      title:'도시 리듬을 읽는 중이에요',
+      lines:['골목과 동선을 맞춰보고 있어요.','너무 빡빡하지 않게 하루 흐름을 고르는 중이에요.','비 오는 날에도 이어질 수 있는 선택지를 확인하고 있어요.']
+    },
+    en: {
+      title:'Reading the city rhythm',
+      lines:['Checking the neighborhood flow.','Keeping the day light enough to actually enjoy.','Looking for options that still work if the weather changes.']
+    },
+    ja: {
+      title:'街のリズムを読んでいます',
+      lines:['街歩きの流れを整えています。','詰め込みすぎない一日の順番を見ています。','雨の日でも続けやすい選択肢を確認しています。']
+    },
+    zhHant: {
+      title:'正在讀這座城市的節奏',
+      lines:['正在整理街區與動線。','正在避免把一天排得太滿。','正在確認天氣變化時也能接上的選項。']
+    }
+  };
 
   function readValue(selectors, fallback){
     for (var i=0;i<selectors.length;i++){
@@ -3637,43 +3665,58 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
   }
 
   function collectPlannerInput(){
-    var city = readValue(['[name="city"]','#city','#planner-city','[data-planner-city]','[data-city-input]'], '');
+    var city = readValue(['#destination','[name="destination"]','[name="city"]','#city','#planner-city','[data-planner-city]','[data-city-input]'], '');
     if (!city) {
       var activeCity = qs('[data-city].is-active, [data-city][aria-pressed="true"], .city-chip.is-active, .city-card.is-active');
       if (activeCity) city = (activeCity.getAttribute('data-city') || activeCity.textContent || '').trim();
     }
-    var mood = getSelectedText(['[data-mood-group]', '.mood-options', '.planner-mood', '.루트-데스크'], '균형형');
-    var density = getSelectedText(['[data-density-group]', '.density-options', '.planner-density'], '균형형');
-    var budget = getSelectedText(['[data-budget-group]', '.budget-options', '.planner-budget'], '밸런스');
+    var lang = currentLang();
+    var defaults = {
+      ko:{mood:'균형형', density:'균형형', budget:'밸런스'},
+      en:{mood:'Balanced', density:'Balanced days', budget:'Balanced spend'},
+      ja:{mood:'バランス', density:'バランス', budget:'バランス'},
+      zhHant:{mood:'平衡', density:'平衡節奏', budget:'平衡預算'}
+    }[lang] || {mood:'Balanced', density:'Balanced days', budget:'Balanced spend'};
+    var mood = getSelectedText(['[data-mood-group]', '.mood-options', '.planner-mood', '.루트-데스크'], defaults.mood);
+    var density = getSelectedText(['[data-density-group]', '.density-options', '.planner-density'], defaults.density);
+    var budget = getSelectedText(['[data-budget-group]', '.budget-options', '.planner-budget'], defaults.budget);
     if (!city || city.length > 40) city = 'Tokyo';
     return { city: city, mood: mood, density: density, budget: budget };
   }
 
   function ensureOverlay(){
     var overlay = qs('[data-v206-loading-overlay]');
-    if (overlay) return overlay;
-    overlay = document.createElement('div');
-    overlay.setAttribute('data-v206-loading-overlay', 'true');
-    overlay.innerHTML =
-      '<div class="v206-loading-card" role="status" aria-live="polite">' +
-      '<div class="v206-loading-dot"></div>' +
-      '<strong>루트를 만들고 있어요</strong>' +
-      '<p data-v206-loading-line>당신을 위해 골목골목 뒤져보는 중이에요.</p>' +
-      '</div>';
-    document.body.appendChild(overlay);
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.setAttribute('data-v206-loading-overlay', 'true');
+      overlay.innerHTML =
+        '<div class="v206-loading-card" role="status" aria-live="polite">' +
+        '<div class="v206-loading-dot"></div>' +
+        '<strong data-v206-loading-title></strong>' +
+        '<p data-v206-loading-line></p>' +
+        '</div>';
+      document.body.appendChild(overlay);
+    }
+    var copy = loadingCopy[currentLang()] || loadingCopy.en;
+    var title = qs('[data-v206-loading-title]', overlay);
+    var line = qs('[data-v206-loading-line]', overlay);
+    if (title) title.textContent = copy.title;
+    if (line) line.textContent = copy.lines[0];
     return overlay;
   }
 
   function showLoading(){
     var overlay = ensureOverlay();
+    var copy = loadingCopy[currentLang()] || loadingCopy.en;
     overlay.classList.add('is-visible');
     var line = qs('[data-v206-loading-line]', overlay);
     var idx = 0;
-    if (line) line.textContent = loadingLines[0];
+    if (line) line.textContent = copy.lines[0];
     clearInterval(window.__ryokoV206LoadingTimer);
     window.__ryokoV206LoadingTimer = setInterval(function(){
-      idx = (idx + 1) % loadingLines.length;
-      if (line) line.textContent = loadingLines[idx];
+      var fresh = loadingCopy[currentLang()] || loadingCopy.en;
+      idx = (idx + 1) % fresh.lines.length;
+      if (line) line.textContent = fresh.lines[idx];
     }, 900);
   }
 
@@ -3683,23 +3726,50 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
     if (overlay) overlay.classList.remove('is-visible');
   }
 
-  function cityKoreanName(city){
-    var map = {tokyo:'도쿄',seoul:'서울',kyoto:'교토',taipei:'타이베이',hongkong:'홍콩','hong kong':'홍콩',busan:'부산',fukuoka:'후쿠오카',osaka:'오사카',sapporo:'삿포로',sendai:'센다이',okinawa:'오키나와',jeju:'제주',gyeongju:'경주',macau:'마카오'};
+  function cityDisplayName(city){
     var key = String(city || '').trim().toLowerCase();
-    return map[key] || city || 'Tokyo';
+    var map = {
+      tokyo:{ko:'도쿄',en:'Tokyo',ja:'東京',zhHant:'東京'},
+      seoul:{ko:'서울',en:'Seoul',ja:'ソウル',zhHant:'首爾'},
+      kyoto:{ko:'교토',en:'Kyoto',ja:'京都',zhHant:'京都'},
+      taipei:{ko:'타이베이',en:'Taipei',ja:'台北',zhHant:'台北'},
+      hongkong:{ko:'홍콩',en:'Hong Kong',ja:'香港',zhHant:'香港'},
+      'hong kong':{ko:'홍콩',en:'Hong Kong',ja:'香港',zhHant:'香港'},
+      busan:{ko:'부산',en:'Busan',ja:'釜山',zhHant:'釜山'},
+      fukuoka:{ko:'후쿠오카',en:'Fukuoka',ja:'福岡',zhHant:'福岡'},
+      osaka:{ko:'오사카',en:'Osaka',ja:'大阪',zhHant:'大阪'},
+      sapporo:{ko:'삿포로',en:'Sapporo',ja:'札幌',zhHant:'札幌'},
+      sendai:{ko:'센다이',en:'Sendai',ja:'仙台',zhHant:'仙台'},
+      okinawa:{ko:'오키나와',en:'Okinawa',ja:'沖縄',zhHant:'沖繩'},
+      jeju:{ko:'제주',en:'Jeju',ja:'済州',zhHant:'濟州'},
+      gyeongju:{ko:'경주',en:'Gyeongju',ja:'慶州',zhHant:'慶州'},
+      macau:{ko:'마카오',en:'Macau',ja:'マカオ',zhHant:'澳門'}
+    };
+    var names = map[key];
+    return names ? (names[currentLang()] || names.en) : (city || 'Tokyo');
+  }
+
+  function resultCopy(city){
+    var cityName = cityDisplayName(city);
+    return t({
+      ko:{label:'Ryokoplan 루트', title:cityName + '의 하루 흐름', desc:'도시를 먼저 읽고, 이동이 자연스럽게 이어지는 순서로 정리했어요.', morning:['Morning','첫 인상을 잡는 시작','역이나 중심 거리에서 너무 멀리 가지 않고, 도시의 분위기가 바로 느껴지는 구간으로 시작합니다.'], midday:['Midday','가장 걷기 좋은 축','대표 명소만 찍는 대신, 식사와 산책이 자연스럽게 이어지는 동선을 중심에 둡니다.'], afternoon:['Afternoon','조금 더 깊은 동네','오후에는 사람이 몰리는 곳에서 살짝 벗어나, 생활감이 보이는 골목이나 조용한 장소를 넣습니다.'], evening:['Evening','무리하지 않는 마무리','저녁은 숙소 복귀와 식사 동선이 끊기지 않도록 가까운 축에서 닫습니다.'], why:['왜 이 흐름이 좋아요','첫날부터 많이 넣기보다, 도시의 온도와 방향을 먼저 읽을 수 있습니다.'], rain:['비가 오면','야외 이동을 줄이고 카페, 시장, 실내 전망 포인트 중심으로 바꿔도 흐름이 유지됩니다.'], slower:['더 천천히 가려면','오후 구간 하나를 빼고 한 동네에 오래 머무르면 더 편안합니다.'], save:'이 루트 보관하기', adjust:'다시 조정하기'},
+      en:{label:'Ryokoplan route', title:cityName + ' day flow', desc:'A lighter order that reads the city first, then lets the route follow naturally.', morning:['Morning','Start with a clean first impression','Begin near a station or central street where the city mood appears quickly.'], midday:['Midday','Follow the most walkable axis','Do not chase every landmark. Keep lunch and walking in one natural line.'], afternoon:['Afternoon','Move into a deeper neighborhood','Step slightly away from the busiest area and keep one lived-in street or quieter pocket.'], evening:['Evening','Close without forcing it','End near food and an easy return path, so the day does not collapse into transfers.'], why:['Why this flow works','It gives the city a readable shape before the itinerary becomes a checklist.'], rain:['If it rains','Shift toward cafés, markets, arcades, museums, or indoor viewpoints without breaking the day.'], slower:['If you want it slower','Remove one afternoon stop and stay longer in one neighborhood.'], save:'Save this route', adjust:'Adjust again'},
+      ja:{label:'Ryokoplan ルート', title:cityName + ' の一日の流れ', desc:'街を先に読み、移動が自然につながる順番で整えました。', morning:['Morning','第一印象をつかむ始まり','駅や中心の通りから遠く離れず、街の空気がすぐ見える場所から始めます。'], midday:['Midday','いちばん歩きやすい軸','名所を増やすより、食事と散歩が自然につながる動線を中心にします。'], afternoon:['Afternoon','少し深い街区へ','午後は混雑から少し離れ、生活感のある通りや静かな場所を入れます。'], evening:['Evening','無理なく閉じる','夕食と宿への戻りが切れない近い軸で一日を閉じます。'], why:['この流れが良い理由','初日から詰め込むより、街の温度と方向を先に読めます。'], rain:['雨の日は','屋外移動を減らし、カフェ、市場、屋内の眺望ポイントへ寄せても流れを保てます。'], slower:['もっとゆっくり行くなら','午後の一か所を抜き、一つの街区に長く滞在すると楽になります。'], save:'このルートを保存', adjust:'もう一度調整'},
+      zhHant:{label:'Ryokoplan 路線', title:cityName + ' 的一天節奏', desc:'先讀城市，再整理成移動自然銜接的順序。', morning:['Morning','抓住第一印象的開始','從車站或中心街區附近開始，先感受城市的氣氛。'], midday:['Midday','最適合步行的軸線','不要只追景點，把用餐和散步放在同一條自然動線裡。'], afternoon:['Afternoon','走進更深一點的街區','下午稍微離開人潮，加入有生活感的小路或安靜角落。'], evening:['Evening','不勉強的收尾','晚餐和回到住宿的動線不要斷，讓一天在近一點的軸線收起來。'], why:['為什麼這樣安排','比起一開始塞滿行程，先讀城市的溫度與方向會更清楚。'], rain:['如果下雨','把戶外移動換成咖啡、市場、室內景點或觀景點，節奏仍然能保住。'], slower:['如果想慢一點','拿掉一個下午停點，在同一個街區停留更久。'], save:'保存這條路線', adjust:'重新調整'}
+    });
   }
 
   function makeFallbackResult(data){
-    var cityKo = cityKoreanName(data.city);
-    var mood = data.mood || '균형형';
-    var density = data.density || '균형형';
-    var budget = data.budget || '밸런스';
-
+    var c = resultCopy(data.city);
+    var mood = data.mood || '';
+    var density = data.density || '';
+    var budget = data.budget || '';
+    var blocks = [c.morning, c.midday, c.afternoon, c.evening];
     return '<section class="v207-result-card" data-v206-generated-result data-v207-generated-result>' +
       '<div class="v207-result-cover">' +
-      '  <span>Ryokoplan 루트</span>' +
-      '  <strong>' + cityKo + '의 하루 흐름</strong>' +
-      '  <p>도시를 먼저 읽고, 이동이 자연스럽게 이어지는 순서로 정리했어요.</p>' +
+      '  <span>' + c.label + '</span>' +
+      '  <strong>' + c.title + '</strong>' +
+      '  <p>' + c.desc + '</p>' +
       '</div>' +
       '<div class="v207-result-meta">' +
       '  <span>' + mood + '</span>' +
@@ -3707,22 +3777,20 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
       '  <span>' + budget + '</span>' +
       '</div>' +
       '<div class="v207-day-list">' +
-      '  <article><span>Morning</span><strong>첫 인상을 잡는 시작</strong><p>역이나 중심 거리에서 너무 멀리 가지 않고, 도시의 분위기가 바로 느껴지는 구간으로 시작합니다.</p></article>' +
-      '  <article><span>Midday</span><strong>가장 걷기 좋은 축</strong><p>대표 명소만 찍는 대신, 식사와 산책이 자연스럽게 이어지는 동선을 중심에 둡니다.</p></article>' +
-      '  <article><span>Afternoon</span><strong>조금 더 깊은 동네</strong><p>오후에는 사람이 몰리는 곳에서 살짝 벗어나, 생활감이 보이는 골목이나 조용한 장소를 넣습니다.</p></article>' +
-      '  <article><span>Evening</span><strong>무리하지 않는 마무리</strong><p>저녁은 숙소 복귀와 식사 동선이 끊기지 않도록 가까운 축에서 닫습니다.</p></article>' +
+      blocks.map(function(b){ return '<article><span>' + b[0] + '</span><strong>' + b[1] + '</strong><p>' + b[2] + '</p></article>'; }).join('') +
       '</div>' +
       '<div class="v207-insight-grid">' +
-      '  <section><b>왜 이 흐름이 좋아요</b><p>첫날부터 많이 넣기보다, 도시의 온도와 방향을 먼저 읽을 수 있습니다.</p></section>' +
-      '  <section><b>비가 오면</b><p>야외 이동을 줄이고 카페, 시장, 실내 전망 포인트 중심으로 바꿔도 흐름이 유지됩니다.</p></section>' +
-      '  <section><b>더 천천히 가려면</b><p>오후 구간 하나를 빼고 한 동네에 오래 머무르면 더 편안합니다.</p></section>' +
+      '  <section><b>' + c.why[0] + '</b><p>' + c.why[1] + '</p></section>' +
+      '  <section><b>' + c.rain[0] + '</b><p>' + c.rain[1] + '</p></section>' +
+      '  <section><b>' + c.slower[0] + '</b><p>' + c.slower[1] + '</p></section>' +
       '</div>' +
       '<div class="v207-result-actions">' +
-      '  <button type="button" class="primary-btn" data-v207-save-result>이 루트 보관하기</button>' +
-      '  <button type="button" class="secondary-btn" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">다시 조정하기</button>' +
+      '  <button type="button" class="primary-btn" data-v207-save-result>' + c.save + '</button>' +
+      '  <button type="button" class="secondary-btn" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">' + c.adjust + '</button>' +
       '</div>' +
       '</section>';
   }
+
   function findResultHost(){
     return qs('#result') || qs('#results') || qs('[data-planner-result]') || qs('[data-result]') || qs('.planner-result') || qs('main');
   }
@@ -3752,6 +3820,7 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
            text.indexOf('일정 생성') !== -1 ||
            text.indexOf('start with') !== -1 ||
            text.indexOf('generate') !== -1 ||
+           text.indexOf('build route') !== -1 ||
            text.indexOf('build 루트') !== -1;
   }
 
@@ -3784,7 +3853,7 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
     if (!btn) return;
     e.preventDefault();
     var original = btn.textContent;
-    btn.textContent = '보관함에 담아둘게요';
+    btn.textContent = ((window.RyokoApp && window.RyokoApp.lang) === 'en') ? 'Saved to your trips' : ((window.RyokoApp && window.RyokoApp.lang) === 'ja') ? '保存しました' : ((window.RyokoApp && window.RyokoApp.lang) === 'zhHant') ? '已加入收藏' : '보관함에 담아둘게요';
     btn.setAttribute('aria-live', 'polite');
     setTimeout(function(){ btn.textContent = original; }, 2200);
   });
