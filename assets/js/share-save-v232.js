@@ -86,18 +86,20 @@
   async function shareResult(){
     var result = id('v225Result');
     if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
-    var text = plainTextFromResult(result);
-    var title = (q('.v225-result-cover h2', result) || {}).textContent || 'Ryokoplan trip';
+    var titleNode = q('.v225-result-cover h2', result);
+    var title = (titleNode && titleNode.textContent ? titleNode.textContent.trim() : 'Ryokoplan city note');
+    var city = val('destination', '').trim() || title.replace(/\s*여행.*$/, '') || '이 도시';
+    var text = city + ' 여행 흐름을 준비했어요.\n도시의 분위기를 먼저 읽고, 일정은 가볍게 이어가세요.';
     var url = location.href.split('#')[0];
     try{
       if(navigator.share){
         await navigator.share({title:title, text:text, url:url});
         toast('공유 화면을 열었어요.');
       }else if(navigator.clipboard){
-        await navigator.clipboard.writeText(text + '\\n' + url);
-        toast('공유용 텍스트를 복사했어요.');
+        await navigator.clipboard.writeText(title + '\n' + text + '\n' + url);
+        toast('공유용 링크를 복사했어요.');
       }else{
-        window.prompt('친구에게 보낼 내용을 복사하세요', text + '\\n' + url);
+        window.prompt('친구에게 보낼 내용을 복사하세요', title + '\n' + text + '\n' + url);
       }
     }catch(e){
       toast('공유를 취소했어요.');

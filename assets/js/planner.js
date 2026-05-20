@@ -1004,7 +1004,7 @@ function clearPlannerFeedback(){
     const isParameterized = [...pageUrl.searchParams.keys()].length > 0;
     const canonicalHref = isParameterized ? `${pageUrl.origin}${pageUrl.pathname}` : cleanUrl;
     const robotsValue = isParameterized ? 'noindex,follow' : 'index,follow';
-    const coverImage = 'https://ryokoplan.com/assets/images/brand/og-cover.png';
+    const coverImage = 'https://ryokoplan.com/assets/images/brand/og-cover-v246.png';
     const entries = {
       'meta[name="description"]': desc,
       'meta[name="robots"]': robotsValue,
@@ -3025,15 +3025,25 @@ function useExample(key='tokyo'){
     markResultSaved(true);
     showToast(uiCopy(`${saved.title || saved.destination} 저장 완료`,`Saved ${saved.title || saved.destination}`), 'success');
   }
+  function buildShareTitle(){
+    const destination = textValue(window.currentTripPayload?.destination, '').trim();
+    return destination ? `${destination} — city note from Ryokoplan` : 'Ryokoplan — Read the city first';
+  }
+  function buildShareText(){
+    const destination = textValue(window.currentTripPayload?.destination, '').trim() || 'This city';
+    const lang = window.RyokoApp?.lang || 'ko';
+    if (lang === 'ko') return `${destination} 여행 흐름을 준비했어요.\n도시의 분위기를 먼저 읽고, 일정은 가볍게 이어가세요.`;
+    if (lang === 'ja') return `${destination} の旅の流れをまとめました。\n街の空気を先に読んで、予定は軽く整えます。`;
+    if (lang === 'zhHant') return `我整理了一條 ${destination} 城市路線。\n先讀城市氛圍，再把行程自然接起來。`;
+    return `I made a ${destination} city note.\nRead the city first, then shape the trip.`;
+  }
   async function shareCurrentTrip(){
     if (!window.currentTripPayload) return showToast(uiCopy('먼저 여정을 만들어 주세요.','Generate a trip first.'), 'warn');
     const code = window.RyokoStorage.encodeShare(window.currentTripPayload);
     const url = `${location.origin}${location.pathname}?trip=${encodeURIComponent(code)}`;
-    const data = window.currentTripPayload.planData || {};
-    const shareText = [textValue(data.summary, ''), textValue(data.bestFor, '')].filter(Boolean).join(' · ');
     const shareData = {
-      title: window.currentTripPayload.title || 'Ryokoplan 루트',
-      text: shareText || `${window.currentTripPayload.destination} 루트 from Ryokoplan`,
+      title: buildShareTitle(),
+      text: buildShareText(),
       url
     };
     if (navigator.share) {
