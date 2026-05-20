@@ -1,20 +1,19 @@
 {
-  "version": "v242",
-  "codename": "magazine-content-depth",
-  "headline": "Expanded Magazine into a richer editorial content layer with manifesto, local notes, best-for, avoid-overplanning, deeper city copy, and affiliate continuity.",
-  "focus": "Prepare Ryokoplan for marketing by making Magazine feel like a content destination, not just a city card list.",
-  "source": "ryokoplan_v241_magazine_local_affiliate_depth.zip",
+  "version": "v243",
+  "codename": "remove-duplicate-intro",
+  "headline": "Removed duplicated intro/hero copy blocks from Planner and Magazine while keeping v242 magazine content depth.",
+  "focus": "Reduce repetitive copy so the page feels cleaner and more editorial.",
+  "source": "ryokoplan_v242_magazine_content_depth.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-20",
   "notes": [
-    "Added editorial manifesto cards near the top of Magazine.",
-    "Expanded each city detail with best-for, local axis, don't-overplan warning, local rhythm tip, and longer explanatory copy.",
-    "Kept Japan food links to Tabelog and Korea food links to Google Maps + Naver Map.",
-    "Kept affiliate CTAs in Magazine detail and Magazine bottom.",
-    "Preserved Planner, share/save/PDF, My Trips, local mode, and result CTA functions."
+    "Removed lower duplicate Planner intro copy.",
+    "Removed lower duplicate Magazine intro copy.",
+    "Kept the primary hero, city cards, deeper magazine content, affiliate CTAs, food links, share/save/PDF, My Trips, and local mode.",
+    "Kept file count at or below GitHub upload limit."
   ],
-  "release": "v242",
-  "status": "marketing-content-upgrade",
+  "release": "v243",
+  "status": "copy-cleanup",
   "removedFiles": [
     "assets/js/lang-v228.js",
     "assets/js/v227-polish.js",

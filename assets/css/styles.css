@@ -11796,3 +11796,14 @@ body{
     grid-template-columns:1fr;
   }
 }
+
+/* v243 duplicate intro cleanup */
+.v243-removed-note{display:none!important}
+body[data-page="magazine"] .v241-mag-top + .v241-city-section,
+body[data-page="magazine"] .v239-mag-top + .v239-city-section,
+body[data-page="magazine"] .v238-mag-hero + .v238-city-section{
+  margin-top:10px!important;
+}
+body[data-page="magazine"] .section-title{
+  margin-top:0!important;
+}
