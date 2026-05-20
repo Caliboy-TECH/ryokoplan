@@ -1,19 +1,18 @@
 {
-  "version": "v229",
-  "codename": "result-quality-upgrade",
-  "headline": "Upgraded generated itinerary result with timeline, local mode, food/cafe/sight picks, and editorial notes.",
-  "focus": "Make the generated trip result useful enough for real users while preserving the stable v228 UI.",
-  "source": "ryokoplan_v228_language_header_dock_fix.zip",
+  "version": "v230",
+  "codename": "local-mode-magazine-expand",
+  "headline": "Added Local Mode option, safer language reload behavior, and expanded Japan/Korea magazine city cards.",
+  "focus": "Make the planner feel more useful and the magazine easier to choose from while preserving stable v229 UI.",
+  "source": "ryokoplan_v229_result_quality_upgrade.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-02",
   "notes": [
-    "Expanded generated result from four generic cards to a full timeline.",
-    "Restored Local mode section.",
-    "Added food, cafe, and sightseeing candidate cards.",
-    "Added Tabelog-style food discovery disclaimer without claiming live rankings.",
-    "Added rain, slow trip, and swap notes.",
-    "Preserved spinner, dock, language header, and magazine structure."
+    "Added Local Mode checkbox to Planner.",
+    "Local Mode changes generated result framing toward local food/cafe/neighborhood rhythm.",
+    "Language buttons now save selected language and refresh immediately for reliable switching.",
+    "Expanded magazine cards to 10 Japan/Korea cities.",
+    "Preserved spinner, bottom dock, and upgraded result layout."
   ],
-  "release": "v229",
-  "status": "planner-quality-upgrade"
+  "release": "v230",
+  "status": "planner-magazine-upgrade"
 }

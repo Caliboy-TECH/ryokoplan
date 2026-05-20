@@ -10383,3 +10383,54 @@ body{
     margin-bottom:150px!important;
   }
 }
+
+/* v230 local mode + magazine city expansion */
+.v230-local-toggle{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  padding:15px!important;
+  margin:4px 0 16px!important;
+  border:1px solid rgba(225,214,199,.9)!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  color:#152334!important;
+  cursor:pointer!important;
+}
+.v230-local-toggle input{
+  width:22px!important;
+  height:22px!important;
+  min-height:22px!important;
+  margin:2px 0 0!important;
+  accent-color:#ff7448!important;
+}
+.v230-local-toggle span{
+  display:grid!important;
+  gap:4px!important;
+}
+.v230-local-toggle strong{
+  font-size:17px!important;
+  letter-spacing:-.035em!important;
+  color:#152334!important;
+}
+.v230-local-toggle small{
+  font-size:13px!important;
+  line-height:1.45!important;
+  color:#657180!important;
+}
+.v230-magazine-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+.v230-city-card img{
+  aspect-ratio:1.2/1!important;
+}
+@media(max-width:1100px){
+  .v230-magazine-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:767px){
+  .v230-magazine-grid{grid-template-columns:1fr!important;}
+  .v230-local-toggle{
+    padding:14px!important;
+    border-radius:18px!important;
+  }
+}
