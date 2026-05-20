@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Seoul neighborhood note before travel plans — Ryokoplan</title>
-  <meta name="description" content="Seoul is not one mood. Read Seochon, Euljiro and Seongsu as different neighborhood speeds before building the route.">
+  <title>Seoul neighborhood city note — Ryokoplan</title>
+  <meta name="description" content="Seoul is easier when Seochon, Euljiro and Seongsu are treated as different neighborhood rhythms.">
   <link rel="canonical" href="https://ryokoplan.com/city/seoul/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ryokoplan">
-  <meta property="og:title" content="Seoul neighborhood note before travel plans — Ryokoplan">
-  <meta property="og:description" content="Seoul is not one mood. Read Seochon, Euljiro and Seongsu as different neighborhood speeds before building the route.">
+  <meta property="og:title" content="Seoul neighborhood city note — Ryokoplan">
+  <meta property="og:description" content="Seoul is easier when Seochon, Euljiro and Seongsu are treated as different neighborhood rhythms.">
   <meta property="og:image" content="https://ryokoplan.com/assets/images/cities/seoul.jpg">
   <meta property="og:url" content="https://ryokoplan.com/city/seoul/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../assets/images/brand/favicon-v266.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/images/brand/favicon-v266.svg" type="image/svg+xml">
   <style>
 :root{--navy:#142334;--deep:#122235;--ink:#213040;--muted:#64707d;--paper:#f6f1e9;--card:#fffaf3;--line:#e5d8ca;--orange:#ef7447}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}
+html,body{min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;letter-spacing:-.02em}
 a{text-decoration:none;color:inherit}
-.wrap{max-width:880px;margin:0 auto;padding:22px 20px 120px}
+.wrap{width:min(900px,calc(100% - 32px));margin:0 auto;padding:22px 0 120px}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.brand img{width:42px;height:42px;border-radius:15px;box-shadow:0 8px 20px rgba(20,33,48,.08)}
-.word{font-size:26px;font-weight:950;letter-spacing:-.055em;color:#203247}.word b{color:#d66d4f}
-.hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(135deg,rgba(18,34,53,.96),rgba(33,63,92,.94));color:#fff;min-height:520px;padding:24px;display:flex;align-items:flex-end;box-shadow:0 26px 70px rgba(21,39,58,.2)}
+.brand img{width:42px;height:42px;border-radius:15px;box-shadow:0 8px 20px rgba(20,33,48,.08);background:#fff}
+.word{font-size:26px;font-weight:950;letter-spacing:-.055em;color:#203247;line-height:.95}.word b{color:#d66d4f}
+.lang-row{display:flex;gap:8px;margin:0 0 18px}
+.lang-row span{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:38px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);font-weight:850;font-size:13px}
+.hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(135deg,rgba(18,34,53,.97),rgba(33,63,92,.95));color:#fff;min-height:520px;padding:24px;display:flex;align-items:flex-end;box-shadow:0 26px 70px rgba(21,39,58,.2)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;filter:saturate(.9) contrast(1.05)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,32,.88),rgba(10,20,32,.08))}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,32,.9),rgba(10,20,32,.08));pointer-events:none}
 .sheet{position:relative;z-index:1;max-width:560px;background:#fffdf8;color:var(--navy);border-radius:28px;padding:24px;border-left:7px solid var(--orange);box-shadow:0 24px 50px rgba(0,0,0,.22)}
 .kicker{display:inline-flex;margin-bottom:12px;padding:8px 11px;border-radius:999px;background:#fff2e9;color:#a95f3c;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0 0 13px;font-size:clamp(38px,8vw,70px);line-height:1.02;letter-spacing:-.07em}
@@ -38,40 +41,41 @@ h1{margin:0 0 13px;font-size:clamp(38px,8vw,70px);line-height:1.02;letter-spacin
 .card strong{display:block;margin-bottom:8px;color:var(--navy);font-size:21px;line-height:1.18;letter-spacing:-.045em}
 .card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
 .cta{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:900}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:900;text-align:center}
 .primary{background:var(--orange);color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--navy)}
 .footer{margin-top:26px;color:#7d746b;font-size:13px;line-height:1.6}
-@media(max-width:640px){.wrap{padding:18px 16px 110px}.hero{min-height:500px;border-radius:30px;padding:18px}.sheet{padding:20px;border-radius:24px}.grid,.cta{grid-template-columns:1fr}h1{font-size:clamp(34px,10vw,50px)}}
+@media(max-width:640px){.wrap{width:min(100% - 32px,900px);padding-top:18px}.hero{min-height:500px;border-radius:30px;padding:18px}.sheet{padding:20px;border-radius:24px}.grid,.cta{grid-template-columns:1fr}h1{font-size:clamp(34px,10vw,50px)}.lang-row span{flex:1;min-width:0}}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelGuide", "name": "Ryokoplan Seoul city note", "description": "Seoul is not one mood. Read Seochon, Euljiro and Seongsu as different neighborhood speeds before building the route.", "url": "https://ryokoplan.com/city/seoul/", "about": {"@type": "City", "name": "Seoul"}, "publisher": {"@type": "Organization", "name": "Ryokoplan", "url": "https://ryokoplan.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelGuide", "name": "Ryokoplan Seoul city note", "description": "Seoul is easier when Seochon, Euljiro and Seongsu are treated as different neighborhood rhythms.", "url": "https://ryokoplan.com/city/seoul/", "about": {"@type": "City", "name": "Seoul"}, "publisher": {"@type": "Organization", "name": "Ryokoplan", "url": "https://ryokoplan.com/"}}</script>
 </head>
 <body>
   <main class="wrap">
-    <a class="brand" href="../../index.html">
-      <img src="../../assets/images/brand/logo-mark-v266.svg" alt="Ryokoplan">
+    <a class="brand" href="/">
+      <img src="/assets/images/brand/logo-mark-v266.svg" alt="Ryokoplan" onerror="this.style.display='none'">
       <span class="word">Ryoko<b>plan</b></span>
     </a>
+    <div class="lang-row" aria-label="language"><span>KR</span><span>EN</span><span>JP</span><span>繁體</span></div>
 
     <section class="hero">
-      <img src="../../assets/images/cities/seoul.jpg" alt="Seoul city">
+      <img src="/assets/images/cities/seoul.jpg" alt="Seoul city" onerror="this.style.display='none'">
       <article class="sheet">
         <span class="kicker">Korea · City note</span>
         <h1>Seoul<br>before travel plans</h1>
-        <p>서울은 동네별 속도가 크게 다릅니다. 서촌의 낮은 골목, 성수의 현재성, 을지로의 밤 밀도를 나눠 읽어야 합니다.</p>
-        <div class="tags"><span>Seochon</span><span>Euljiro</span><span>Seongsu</span><span>Han River</span></div>
+        <p>서울은 한 도시 안에 서로 다른 속도의 동네가 겹쳐 있는 도시입니다. 서촌, 을지로, 성수는 같은 서울이어도 전혀 다른 리듬으로 움직입니다.</p>
+        <div class="tags"><span>Seochon</span><span>Euljiro</span><span>Seongsu</span><span>Gwanghwamun</span></div>
       </article>
     </section>
 
     <section class="grid">
       <article class="card"><span>First-time route</span><strong>Seochon → Gyeongbokgung → Euljiro</strong><p>처음부터 많이 넣기보다, 도시가 읽히는 순서대로 하루 흐름을 잡습니다.</p></article>
-      <article class="card"><span>Rainy-day route</span><strong>비가 오면 이렇게 접기</strong><p>비가 오면 궁궐 산책을 줄이고 미술관, 광화문 실내 공간, 카페 중심으로 바꾸세요.</p></article>
+      <article class="card"><span>Rainy-day route</span><strong>비가 오면 이렇게 접기</strong><p>비가 오면 궁궐 산책을 줄이고 미술관, 광화문 실내 공간, 카페 중심으로 바꿉니다.</p></article>
       <article class="card"><span>One thing to save</span><strong>저장할 한 줄</strong><p>서울은 도시 전체보다 오늘 걸을 동네의 속도를 먼저 정해야 합니다.</p></article>
       <article class="card"><span>Build the trip</span><strong>이 도시로 바로 플랜 만들기</strong><p>도시 노트를 읽은 뒤, Ryokoplan에서 PDF city note로 저장할 수 있는 여행 흐름을 만듭니다.</p></article>
     </section>
 
     <div class="cta">
-      <a class="btn primary" href="../../index.html?city=Seoul">이 도시로 플랜 만들기</a>
-      <a class="btn secondary" href="../../magazine/index.html">매거진 더 보기</a>
+      <a class="btn primary" href="/?city=Seoul">이 도시로 플랜 만들기</a>
+      <a class="btn secondary" href="/magazine/">매거진 더 보기</a>
     </div>
 
     <p class="footer">Ryokoplan · Read the city. Then build the trip.<br>이 페이지는 SNS, 검색, 공유 유입을 위한 도시별 city note landing page입니다.</p>

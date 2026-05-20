@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/magazine",
@@ -10,43 +11,43 @@
       "destination": "/my-trips/index.html"
     },
     {
-      "source": "/city/tokyo",
+      "source": "/city/tokyo/",
       "destination": "/city/tokyo/index.html"
     },
     {
-      "source": "/city/seoul",
+      "source": "/city/seoul/",
       "destination": "/city/seoul/index.html"
     },
     {
-      "source": "/city/kyoto",
+      "source": "/city/kyoto/",
       "destination": "/city/kyoto/index.html"
     },
     {
-      "source": "/city/osaka",
+      "source": "/city/osaka/",
       "destination": "/city/osaka/index.html"
     },
     {
-      "source": "/city/fukuoka",
+      "source": "/city/fukuoka/",
       "destination": "/city/fukuoka/index.html"
     },
     {
-      "source": "/city/sapporo",
+      "source": "/city/sapporo/",
       "destination": "/city/sapporo/index.html"
     },
     {
-      "source": "/city/okinawa",
+      "source": "/city/okinawa/",
       "destination": "/city/okinawa/index.html"
     },
     {
-      "source": "/city/busan",
+      "source": "/city/busan/",
       "destination": "/city/busan/index.html"
     },
     {
-      "source": "/city/jeju",
+      "source": "/city/jeju/",
       "destination": "/city/jeju/index.html"
     },
     {
-      "source": "/city/gyeongju",
+      "source": "/city/gyeongju/",
       "destination": "/city/gyeongju/index.html"
     }
   ],
@@ -109,116 +110,5 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/city/tokyo.html",
-      "destination": "/city/tokyo/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/seoul.html",
-      "destination": "/city/seoul/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/kyoto.html",
-      "destination": "/city/kyoto/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/osaka.html",
-      "destination": "/city/osaka/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/fukuoka.html",
-      "destination": "/city/fukuoka/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/sapporo.html",
-      "destination": "/city/sapporo/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/okinawa.html",
-      "destination": "/city/okinawa/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/busan.html",
-      "destination": "/city/busan/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/jeju.html",
-      "destination": "/city/jeju/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/gyeongju.html",
-      "destination": "/city/gyeongju/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/taipei.html",
-      "destination": "/magazine/",
-      "statusCode": 308
-    },
-    {
-      "source": "/city/macau.html",
-      "destination": "/magazine/",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/osaka-2n3d-family",
-      "destination": "/example/osaka-2n3d-food-trip",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/osaka-2n3d-family.html",
-      "destination": "/example/osaka-2n3d-food-trip",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/sapporo-3n4d-snow-soft",
-      "destination": "/example/sapporo-2n3d-winter-city",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/sapporo-3n4d-snow-soft.html",
-      "destination": "/example/sapporo-2n3d-winter-city",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/sendai-2n3d-city-rest",
-      "destination": "/example/sendai-2n3d-calm-city",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/sendai-2n3d-city-rest.html",
-      "destination": "/example/sendai-2n3d-calm-city",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/okinawa-3n4d-island-breeze",
-      "destination": "/example/okinawa-3n4d-sea-reset",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/okinawa-3n4d-island-breeze.html",
-      "destination": "/example/okinawa-3n4d-sea-reset",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/macau-2n3d-heritage-night",
-      "destination": "/example/macau-2n3d-night-lanes",
-      "statusCode": 308
-    },
-    {
-      "source": "/example/macau-2n3d-heritage-night.html",
-      "destination": "/example/macau-2n3d-night-lanes",
-      "statusCode": 308
-    }
-  ]
+  "redirects": []
 }
