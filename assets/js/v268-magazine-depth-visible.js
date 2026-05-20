@@ -1,7 +1,7 @@
 (function(){
-  // v269: full visible magazine depth for every city card.
-  if(window.__ryokoV269FullCityMagazineNotes) return;
-  window.__ryokoV269FullCityMagazineNotes = true;
+  // v270: magazine editorial polish + full city notes.
+  if(window.__ryokoV270MagazineEditorialPolish) return;
+  window.__ryokoV270MagazineEditorialPolish = true;
 
   const KO = ['Seoul','Busan','Jeju','Gyeongju'];
   const CITY_DATA = {
@@ -327,4 +327,238 @@
     e.stopImmediatePropagation();
     render(b.getAttribute('data-open-city'));
   },true);
+})();
+
+
+
+(function(){
+  if(window.__ryokoV270MagazineLayoutPolish) return;
+  window.__ryokoV270MagazineLayoutPolish = true;
+
+  function injectStyle(){
+    if(document.getElementById('v270-magazine-polish-style')) return;
+    const style = document.createElement('style');
+    style.id = 'v270-magazine-polish-style';
+    style.textContent = `
+      body[data-page="magazine"] .v248-magazine-editorial{
+        position:relative!important;
+        margin-top:18px!important;
+        padding:0!important;
+        display:grid!important;
+        gap:14px!important;
+      }
+      body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover{
+        position:relative!important;
+        overflow:hidden!important;
+        min-height:360px!important;
+        padding:20px!important;
+        border-radius:34px!important;
+        background:
+          radial-gradient(circle at 88% 16%, rgba(255,138,92,.34), transparent 28%),
+          linear-gradient(135deg, rgba(20,37,56,.98), rgba(31,63,93,.96))!important;
+        box-shadow:0 28px 70px rgba(21,39,58,.22)!important;
+        border:1px solid rgba(255,255,255,.12)!important;
+        color:#fff!important;
+      }
+      body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover > img{
+        position:absolute!important;
+        inset:0!important;
+        width:100%!important;
+        height:100%!important;
+        object-fit:cover!important;
+        opacity:.22!important;
+        filter:saturate(.88) contrast(1.08)!important;
+      }
+      body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover::after{
+        content:""!important;
+        position:absolute!important;
+        inset:0!important;
+        background:linear-gradient(90deg, rgba(12,22,34,.92) 0%, rgba(12,22,34,.75) 48%, rgba(12,22,34,.25) 100%)!important;
+        pointer-events:none!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet{
+        position:relative!important;
+        z-index:2!important;
+        max-width:520px!important;
+        margin:4px 0 0!important;
+        padding:20px 20px 18px!important;
+        border-radius:26px!important;
+        background:
+          linear-gradient(#fffdf8 0 0) padding-box,
+          linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,138,92,.24)) border-box!important;
+        border:1px solid transparent!important;
+        color:#142334!important;
+        box-shadow:0 22px 46px rgba(0,0,0,.22)!important;
+        transform:rotate(-.5deg)!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet::before{
+        content:""!important;
+        position:absolute!important;
+        left:0!important;
+        top:0!important;
+        bottom:0!important;
+        width:6px!important;
+        border-radius:26px 0 0 26px!important;
+        background:#ef7d52!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet::after{
+        content:""!important;
+        position:absolute!important;
+        left:22px!important;
+        right:18px!important;
+        top:74px!important;
+        bottom:22px!important;
+        background:repeating-linear-gradient(to bottom, rgba(31,63,93,.08) 0, rgba(31,63,93,.08) 1px, transparent 1px, transparent 31px)!important;
+        pointer-events:none!important;
+      }
+      body[data-page="magazine"] .v270-note-label{
+        display:inline-flex!important;
+        align-items:center!important;
+        gap:7px!important;
+        margin:0 0 12px!important;
+        padding:8px 11px!important;
+        border-radius:999px!important;
+        background:#fff2e9!important;
+        color:#a95f3c!important;
+        font-size:11px!important;
+        font-weight:900!important;
+        letter-spacing:.12em!important;
+        text-transform:uppercase!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet h3{
+        position:relative!important;
+        z-index:1!important;
+        margin:0 0 12px!important;
+        color:#142334!important;
+        font-size:clamp(30px,7vw,48px)!important;
+        line-height:1.02!important;
+        letter-spacing:-.06em!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet p,
+      body[data-page="magazine"] .v270-notepad-sheet em{
+        position:relative!important;
+        z-index:1!important;
+        display:block!important;
+        color:#5d6875!important;
+        line-height:1.78!important;
+        letter-spacing:-.02em!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet p{
+        margin:0 0 13px!important;
+        font-size:15px!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet em{
+        margin-top:13px!important;
+        padding:12px 13px!important;
+        border-radius:17px!important;
+        background:#f4eee5!important;
+        color:#1d3046!important;
+        font-style:normal!important;
+        font-weight:850!important;
+      }
+      body[data-page="magazine"] .v248-editorial-stack article{
+        border-radius:26px!important;
+        background:#fffaf3!important;
+        border:1px solid rgba(225,214,199,.9)!important;
+        box-shadow:0 14px 38px rgba(21,39,58,.06)!important;
+      }
+      body[data-page="magazine"] .v248-research-note{
+        border-radius:28px!important;
+        background:#fffdf8!important;
+        border:1px solid rgba(225,214,199,.95)!important;
+        box-shadow:0 14px 38px rgba(21,39,58,.06)!important;
+      }
+      body[data-page="magazine"] .v268-depth-board.v270-editorial-board{
+        background:linear-gradient(135deg,#122235,#213f5c)!important;
+      }
+      body[data-page="magazine"] .v268-depth-board.v270-editorial-board .v268-depth-head h3{
+        letter-spacing:-.06em!important;
+      }
+      body[data-page="magazine"] .v270-board-subnote{
+        margin-top:10px!important;
+        padding:12px 13px!important;
+        border-radius:18px!important;
+        background:rgba(255,255,255,.08)!important;
+        border:1px solid rgba(255,255,255,.12)!important;
+        color:rgba(255,255,255,.82)!important;
+        line-height:1.6!important;
+        font-size:14px!important;
+      }
+      body[data-page="magazine"] .v268-depth-card{
+        transition:transform .18s ease, background .18s ease!important;
+      }
+      body[data-page="magazine"] .v268-depth-card:active{
+        transform:scale(.99)!important;
+      }
+      @media(max-width:760px){
+        body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover{
+          min-height:390px!important;
+          padding:17px!important;
+          border-radius:30px!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet{
+          padding:18px 18px 16px!important;
+          border-radius:24px!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet::after{
+          top:70px!important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function polishHero(){
+    const cover = document.querySelector('.v248-editorial-cover');
+    if(cover && !cover.classList.contains('v270-notepad-cover')){
+      const img = cover.querySelector('img');
+      cover.classList.add('v270-notepad-cover');
+      cover.innerHTML = '';
+      if(img) cover.appendChild(img);
+      const sheet = document.createElement('div');
+      sheet.className = 'v270-notepad-sheet';
+      sheet.innerHTML = `
+        <span class="v270-note-label">Cover field note</span>
+        <h3>Tokyo is easier when you stop treating it like one city.</h3>
+        <p>첫 도쿄 여행이 피곤해지는 이유는 장소가 많아서가 아니라, 서로 다른 속도의 동네를 하루에 다 섞기 때문입니다.</p>
+        <p>이 노트는 시부야의 밀도, 오모테산도의 정돈감, 다이칸야마의 느린 골목을 하나의 흐름으로 다시 읽습니다.</p>
+        <em>Read: Shibuya → Omotesando → Daikanyama, not “everything in one day.”</em>
+      `;
+      cover.appendChild(sheet);
+    }
+
+    const board = document.querySelector('.v268-depth-board');
+    if(board){
+      board.classList.add('v270-editorial-board');
+      const span = board.querySelector('.v268-depth-head span');
+      const h3 = board.querySelector('.v268-depth-head h3');
+      const p = board.querySelector('.v268-depth-head p');
+      if(span) span.textContent = 'Editor’s field notes';
+      if(h3) h3.textContent = '도시를 먼저 읽는 세 가지 방식';
+      if(p) p.textContent = '업데이트 안내처럼 보이지 않도록, 매거진 안에서 바로 읽히는 도시 노트로 정리했습니다. 각 카드는 동네 리듬, 비 오는 날, 밤 흐름까지 이어지는 저장형 가이드입니다.';
+      if(!board.querySelector('.v270-board-subnote')){
+        const note = document.createElement('div');
+        note.className = 'v270-board-subnote';
+        note.textContent = '아래 도시 카드를 누르면 City mood / First-time route / Return-trip route / Rainy-day / Night rhythm / Skip & Save note까지 펼쳐집니다.';
+        const head = board.querySelector('.v268-depth-head');
+        if(head) head.appendChild(note);
+      }
+    }
+
+    document.querySelectorAll('.v268-visible-label').forEach(el=>{
+      if(el.textContent.includes('v269') || el.textContent.includes('full magazine')){
+        el.textContent = 'Full city note';
+      }
+    });
+  }
+
+  function init(){
+    injectStyle();
+    polishHero();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 300);
+  setTimeout(init, 1200);
 })();
