@@ -8,6 +8,46 @@
     {
       "source": "/my-trips",
       "destination": "/my-trips/index.html"
+    },
+    {
+      "source": "/city/tokyo",
+      "destination": "/city/tokyo/index.html"
+    },
+    {
+      "source": "/city/seoul",
+      "destination": "/city/seoul/index.html"
+    },
+    {
+      "source": "/city/kyoto",
+      "destination": "/city/kyoto/index.html"
+    },
+    {
+      "source": "/city/osaka",
+      "destination": "/city/osaka/index.html"
+    },
+    {
+      "source": "/city/fukuoka",
+      "destination": "/city/fukuoka/index.html"
+    },
+    {
+      "source": "/city/sapporo",
+      "destination": "/city/sapporo/index.html"
+    },
+    {
+      "source": "/city/okinawa",
+      "destination": "/city/okinawa/index.html"
+    },
+    {
+      "source": "/city/busan",
+      "destination": "/city/busan/index.html"
+    },
+    {
+      "source": "/city/jeju",
+      "destination": "/city/jeju/index.html"
+    },
+    {
+      "source": "/city/gyeongju",
+      "destination": "/city/gyeongju/index.html"
     }
   ],
   "headers": [
@@ -51,15 +91,6 @@
       ]
     },
     {
-      "source": "/release-check/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
-      ]
-    },
-    {
       "source": "/sw.js",
       "headers": [
         {
@@ -79,6 +110,66 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/city/tokyo.html",
+      "destination": "/city/tokyo/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/seoul.html",
+      "destination": "/city/seoul/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/kyoto.html",
+      "destination": "/city/kyoto/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/osaka.html",
+      "destination": "/city/osaka/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/fukuoka.html",
+      "destination": "/city/fukuoka/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/sapporo.html",
+      "destination": "/city/sapporo/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/okinawa.html",
+      "destination": "/city/okinawa/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/busan.html",
+      "destination": "/city/busan/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/jeju.html",
+      "destination": "/city/jeju/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/gyeongju.html",
+      "destination": "/city/gyeongju/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/taipei.html",
+      "destination": "/magazine/",
+      "statusCode": 308
+    },
+    {
+      "source": "/city/macau.html",
+      "destination": "/magazine/",
+      "statusCode": 308
+    },
     {
       "source": "/example/osaka-2n3d-family",
       "destination": "/example/osaka-2n3d-food-trip",

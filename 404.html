@@ -1,107 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ryokoplan — Page not found</title>
-  <meta name="description" content="The page could not be found. Go back to the East Asia city 데스크, open Magazine, or start again from a 도시 가이드.">
+  <meta name="description" content="The page could not be found. Restart from a live Ryokoplan city note.">
   <meta name="theme-color" content="#15273a">
   <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ryokoplan">
   <meta property="og:title" content="Ryokoplan — Page not found">
-  <meta property="og:description" content="Go back to the East Asia city 데스크, open Magazine, or restart from a 도시 가이드.">
+  <meta property="og:description" content="Restart from a live Ryokoplan city note.">
   <meta property="og:image" content="https://ryokoplan.com/assets/images/brand/og-cover.png">
-  <meta property="og:image:type" content="image/png">
   <meta property="og:url" content="https://ryokoplan.com/404.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ryokoplan — Page not found">
-  <meta name="twitter:description" content="Go back to the East Asia city 데스크, open Magazine, or restart from a 도시 가이드.">
   <meta name="twitter:image" content="https://ryokoplan.com/assets/images/brand/og-cover.png">
   <link rel="canonical" href="https://ryokoplan.com/404.html">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" href="assets/images/brand/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/images/brand/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=233">
-<script data-v222-cache-clear="true">
-(function(){
-  try{
-    if('serviceWorker' in navigator){
-      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});
+  <link rel="icon" href="/assets/images/brand/favicon-v266.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=283">
+  <style>
+    :root{--bg:#f6f1e9;--card:#fffaf3;--ink:#142334;--muted:#65717f;--navy:#15273a;--line:#e5d8c8;--orange:#f27448}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;letter-spacing:-.02em}
+    a{color:inherit;text-decoration:none}
+    .top-bar{position:sticky;top:0;z-index:20;background:rgba(246,241,233,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,216,200,.7)}
+    .container{width:min(900px,calc(100% - 32px));margin:0 auto}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900}
+    .brand img{width:42px;height:42px;border-radius:15px;box-shadow:0 8px 20px rgba(20,33,48,.08)}
+    .brand-title{font-size:26px;line-height:.95;letter-spacing:-.055em}
+    .brand-title .plan{color:#d96f4a}
+    .nav{display:flex;gap:8px;align-items:center}
+    .nav a{padding:10px 13px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);font-size:13px;font-weight:850;color:#1b2d42}
+    main{padding:28px 0 70px}
+    .hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(135deg,#122235,#24445f);color:white;padding:30px;box-shadow:0 26px 70px rgba(21,39,58,.18)}
+    .hero:after{content:"";position:absolute;right:-90px;bottom:-90px;width:220px;height:220px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+    .eyebrow{display:inline-flex;margin-bottom:13px;color:#ffb28f;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:0 0 14px;font-size:clamp(36px,9vw,64px);line-height:1.02;letter-spacing:-.07em;max-width:680px}
+    p{margin:0;color:rgba(255,255,255,.78);font-size:16px;line-height:1.7;max-width:620px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font-weight:900}
+    .primary{background:var(--orange);color:#fff}
+    .secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+    .section{margin-top:18px;padding:22px;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(21,39,58,.06)}
+    .section h2{margin:0 0 10px;font-size:clamp(25px,6.5vw,40px);line-height:1.08;letter-spacing:-.055em}
+    .section p{color:var(--muted);font-size:15px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .chip{display:inline-flex;padding:10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:850;color:#17283b}
+    .footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0;color:#7b6d61;font-size:13px}
+    @media(max-width:560px){
+      .container{width:min(100% - 28px,900px)}
+      .top-inner{padding:14px 0}
+      .brand-title{font-size:24px}
+      .nav a{display:none}
+      .hero{padding:24px 20px;border-radius:28px}
+      .section{padding:18px;border-radius:24px}
     }
-    if(window.caches&&caches.keys){
-      caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});});
-    }
-  }catch(e){}
-})();
-</script>
+  </style>
 </head>
 <body data-page="404">
-  <a class="skip-link" href="#main-content" data-lang-ko="본문으로 이동" data-lang-en="Jump to content" data-lang-ja="本文へ移動" data-lang-zhhant="前往內容" aria-label="Jump to content">본문으로 이동</a>
   <header class="top-bar">
-    <div class="container top-bar-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark"><img src="assets/images/brand/logo-mark.svg" alt="Ryokoplan"></span>
-        <span class="brand-copy">
-          <span class="brand-title"><span class="ryoko">Ryoko</span><span class="plan">plan</span></span>
-          <span class="brand-sub">City Editorial</span>
-        </span>
+    <div class="container top-inner">
+      <a class="brand" href="/">
+        <img src="/assets/images/brand/logo-mark-v266.svg" alt="Ryokoplan">
+        <span class="brand-title"><span>Ryoko</span><span class="plan">plan</span></span>
       </a>
-      <div class="top-actions">
-        <a class="nav-chip magazine" href="./magazine/index.html">Magazine</a>
-        <a class="nav-chip trips" href="./my-trips/index.html">보관함</a>
-      </div>
+      <nav class="nav" aria-label="main">
+        <a href="/">Planner</a>
+        <a href="/magazine/">Magazine</a>
+        <a href="/my-trips/">Keep</a>
+      </nav>
     </div>
   </header>
-  <main id="main-content" class="page" tabindex="-1">
+  <main>
     <div class="container">
-      <section class="hero hero-magazine cover-system-shell cover-system-shell-home" style="margin-top:18px;">
-        <div class="hero-card hero-copy hero-copy-magazine cover-copy-column">
-          <div class="cover-meta-row"><span class="cover-meta-pill">404</span><span class="cover-meta-pill">루트 reset</span></div>
-          <span class="eyebrow">Page not found</span>
-          <div class="cover-kicker">A wrong turn, not the end of the trip.</div>
-          <h1 class="hero-title-split"><span>This page is gone.</span><span>Read another city instead.</span></h1>
-          <p>The link may be outdated, moved, or no longer part of the current release path. Go back to the East Asia city 데스크, open Magazine, or restart from one of the core 도시 가이드s.</p>
-          <div class="hero-actions cover-actions-row">
-            <a class="primary-btn" href="./">Back to home</a>
-            <a class="secondary-btn" href="./magazine/index.html">Open Magazine</a>
-          </div>
-          <div class="hero-stat-row">
-            <div class="hero-stat-card">
-              <span class="hero-stat-label">Restart</span>
-              <strong>City 데스크</strong>
-              <span>Return to the main East Asia 입구 and choose a new city line.</span>
-            </div>
-            <div class="hero-stat-card">
-              <span class="hero-stat-label">Fastest path</span>
-              <strong>Magazine → city → 루트</strong>
-              <span>Re-enter through a guide or 샘플 instead of an old deep link.</span>
-            </div>
-          </div>
-        </div></section>
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Quick city restart</span>
-            <h2 class="section-title">Start again from a city that is live in the current release</h2>
-            <p class="section-desc">Use one of the current 도시 가이드s below to re-enter the product on a stable path.</p>
-          </div>
-        </div>
-        <div class="chip-row">
-          <a class="chip" href="./city/tokyo.html">Tokyo</a>
-          <a class="chip" href="./city/seoul.html">Seoul</a>
-          <a class="chip" href="./city/kyoto.html">Kyoto</a>
-          <a class="chip" href="./city/taipei.html">Taipei</a>
-          <a class="chip" href="./city/busan.html">Busan</a>
-          <a class="chip" href="./city/fukuoka.html">Fukuoka</a>
-          <a class="chip" href="./city/jeju.html">Jeju</a>
-          <a class="chip" href="./city/macau.html">Macau</a>
+      <section class="hero">
+        <span class="eyebrow">Page not found</span>
+        <h1>This page is gone.<br>Read another city instead.</h1>
+        <p>The link may be outdated or moved. Start again from a live Ryokoplan city note, then build the trip from there.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">Back to planner</a>
+          <a class="btn secondary" href="/magazine/">Open magazine</a>
         </div>
       </section>
+      <section class="section">
+        <span class="eyebrow">Quick city restart</span>
+        <h2>Start from a city that is live now</h2>
+        <p>Use one of the current SNS landing pages below. These are stable paths for sharing.</p>
+        <div class="chips">
+          <a class="chip" href="/city/tokyo/">Tokyo</a>
+<a class="chip" href="/city/seoul/">Seoul</a>
+<a class="chip" href="/city/kyoto/">Kyoto</a>
+<a class="chip" href="/city/osaka/">Osaka</a>
+<a class="chip" href="/city/fukuoka/">Fukuoka</a>
+<a class="chip" href="/city/sapporo/">Sapporo</a>
+<a class="chip" href="/city/okinawa/">Okinawa</a>
+<a class="chip" href="/city/busan/">Busan</a>
+<a class="chip" href="/city/jeju/">Jeju</a>
+<a class="chip" href="/city/gyeongju/">Gyeongju</a>
+        </div>
+      </section>
+      <div class="footer">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="/whats-new/">Build notes</a>
+      </div>
     </div>
-  <div class="footer-links" style="justify-content:center;margin:18px 0 28px"><a href="/privacy/index.html">Privacy</a><a href="/terms/index.html">Terms</a><a href="/contact/index.html">Contact</a><a href="/whats-new/index.html">Build notes</a></div></main>
+  </main>
 </body>
 </html>
