@@ -731,3 +731,142 @@
   else init();
   setTimeout(init, 300);
 })();
+
+
+(function(){
+  if(window.__ryokoV272MagazineOverflowFix) return;
+  window.__ryokoV272MagazineOverflowFix = true;
+
+  function injectV272(){
+    if(document.getElementById('v272-magazine-overflow-fix-style')) return;
+    const style = document.createElement('style');
+    style.id = 'v272-magazine-overflow-fix-style';
+    style.textContent = `
+      body[data-page="magazine"] .v248-editorial-stack,
+      body[data-page="magazine"] .v248-research-note,
+      body[data-page="magazine"] .v268-depth-board{
+        width:100%!important;
+        max-width:100%!important;
+        box-sizing:border-box!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack{
+        display:grid!important;
+        grid-template-columns:1fr!important;
+        gap:12px!important;
+        margin-top:12px!important;
+        overflow:visible!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack article{
+        display:block!important;
+        width:100%!important;
+        max-width:100%!important;
+        box-sizing:border-box!important;
+        overflow:hidden!important;
+        word-break:keep-all!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack article span,
+      body[data-page="magazine"] .v248-editorial-stack article strong,
+      body[data-page="magazine"] .v248-editorial-stack article p{
+        display:block!important;
+        width:100%!important;
+        max-width:100%!important;
+        box-sizing:border-box!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack article span{
+        margin:0 0 8px!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack article strong{
+        margin:0 0 10px!important;
+        white-space:normal!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack article p{
+        margin:0!important;
+        white-space:normal!important;
+      }
+
+      body[data-page="magazine"] .v248-research-note{
+        overflow:hidden!important;
+      }
+
+      body[data-page="magazine"] .v248-research-note span,
+      body[data-page="magazine"] .v248-research-note h3,
+      body[data-page="magazine"] .v248-research-note p{
+        display:block!important;
+        width:100%!important;
+        max-width:100%!important;
+        box-sizing:border-box!important;
+      }
+
+      body[data-page="magazine"] .v248-research-note h3{
+        white-space:normal!important;
+      }
+
+      @media(max-width:760px){
+        body[data-page="magazine"] .v241-city-section{
+          overflow-x:hidden!important;
+        }
+
+        body[data-page="magazine"] .v248-editorial-stack{
+          gap:10px!important;
+          margin-top:10px!important;
+        }
+
+        body[data-page="magazine"] .v248-editorial-stack article{
+          padding:14px 15px!important;
+          border-radius:22px!important;
+        }
+
+        body[data-page="magazine"] .v248-editorial-stack article span{
+          font-size:12px!important;
+          line-height:1.25!important;
+          margin-bottom:7px!important;
+        }
+
+        body[data-page="magazine"] .v248-editorial-stack article strong{
+          font-size:17px!important;
+          line-height:1.22!important;
+          margin-bottom:9px!important;
+        }
+
+        body[data-page="magazine"] .v248-editorial-stack article p{
+          font-size:14px!important;
+          line-height:1.56!important;
+        }
+
+        body[data-page="magazine"] .v248-research-note{
+          margin-top:10px!important;
+          padding:15px!important;
+          border-radius:22px!important;
+        }
+
+        body[data-page="magazine"] .v248-research-note span{
+          font-size:12px!important;
+          margin-bottom:7px!important;
+        }
+
+        body[data-page="magazine"] .v248-research-note h3{
+          font-size:clamp(18px,6.4vw,27px)!important;
+          line-height:1.22!important;
+          margin-bottom:10px!important;
+        }
+
+        body[data-page="magazine"] .v248-research-note p{
+          font-size:13.5px!important;
+          line-height:1.62!important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function init(){ injectV272(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 200);
+})();
