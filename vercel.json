@@ -11,6 +11,10 @@
       "destination": "/my-trips/index.html"
     },
     {
+      "source": "/go",
+      "destination": "/go/index.html"
+    },
+    {
       "source": "/city/tokyo/",
       "destination": "/city/tokyo/index.html"
     },
