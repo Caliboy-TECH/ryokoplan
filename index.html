@@ -28,7 +28,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="assets/images/brand/favicon-32.png" sizes="32x32" type="image/png">
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=233">
+  <link rel="stylesheet" href="assets/css/styles.css?v=234">
 <script data-v222-cache-clear="true">
 (function(){
   try{
@@ -89,9 +89,24 @@
       <div><span class="eyebrow">Planner</span><h2 class="section-title">내 여행 흐름 만들기</h2><p class="section-desc">도시와 리듬을 고르면, 바로 읽을 수 있는 여행 흐름으로 정리합니다.</p></div>
     </div>
     <div class="v225-planner-card">
-      <label>어디로 가나요?
-        <input id="destination" type="text" value="Tokyo" placeholder="예: Tokyo, Seoul, Kyoto">
-      </label>
+      
+      <div class="v234-destination-block">
+        <label data-v234-label="country">국가 선택
+          <select id="countrySelect">
+            <option value="japan" selected>일본</option>
+            <option value="korea">한국</option>
+            <option value="other">기타</option>
+          </select>
+        </label>
+        <label data-v234-label="city">도시 선택
+          <select id="citySelect"></select>
+        </label>
+        <label class="v234-custom-city" data-v234-label="custom">기타 도시 직접 입력
+          <input id="customCity" type="text" placeholder="예: Taipei, Hong Kong, Macau">
+        </label>
+        <input id="destination" type="hidden" value="Tokyo">
+      </div>
+
       <div class="v225-form-grid">
         <label>여행 기간
           <select id="duration"><option value="1박 2일">1박 2일</option><option value="2박 3일" selected>2박 3일</option><option value="3박 4일">3박 4일</option><option value="4박 5일">4박 5일</option></select>
@@ -118,14 +133,15 @@
   </section>
 </main>
 <nav class="v225-bottom-dock" aria-label="bottom navigation"><a href="index.html" class="is-active"><span>P</span><small>계획</small></a><a href="./magazine/index.html"><span>M</span><small>매거진</small></a><a href="./my-trips/index.html"><span>T</span><small>보관</small></a></nav>
-<script src="assets/js/i18n.js?v=233"></script>
-  <script src="assets/js/storage.js?v=233"></script>
-  <script src="assets/js/app.js?v=233"></script>
-  <script src="assets/js/planner.js?v=233"></script>
-  <script src="assets/js/v225-stable.js?v=233"></script>
-  <script src="assets/js/v230-upgrade.js?v=233"></script>
-  <script src="./assets/js/lang-v231.js?v=233"></script>
-  <script src="./assets/js/booking-v231.js?v=233"></script>
-  <script src="./assets/js/share-save-v232.js?v=233"></script>
+<script src="assets/js/i18n.js?v=234"></script>
+  <script src="assets/js/storage.js?v=234"></script>
+  <script src="assets/js/app.js?v=234"></script>
+  <script src="assets/js/planner.js?v=234"></script>
+  <script src="assets/js/v225-stable.js?v=234"></script>
+  <script src="assets/js/v230-upgrade.js?v=234"></script>
+  <script src="./assets/js/lang-v231.js?v=234"></script>
+  <script src="./assets/js/booking-v231.js?v=234"></script>
+  <script src="./assets/js/share-save-v232.js?v=234"></script>
+  <script src="assets/js/v234-city-language.js?v=234"></script>
 </body>
 </html>

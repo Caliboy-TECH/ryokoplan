@@ -1,20 +1,20 @@
 {
-  "version": "v233",
-  "codename": "under-100-files",
-  "headline": "Reduced upload package below GitHub web upload's 100-file limit while preserving v232 share/save features.",
-  "focus": "Remove unused legacy scripts only; keep planner, magazine, local mode, language, booking, share, save, and print/PDF handoff.",
-  "source": "ryokoplan_v232_share_save_trips.zip",
+  "version": "v234",
+  "codename": "city-select-language-options",
+  "headline": "Added country/city selector, translated option labels, custom city input, and hard result override to prevent Tokyo fallback.",
+  "focus": "Fix language option labels and ensure selected Japan/Korea city drives the generated itinerary.",
+  "source": "ryokoplan_v233_under_100_files.zip",
   "uploadProfile": "github-web-under-100-files",
   "updatedAt": "2026-05-20",
   "notes": [
-    "Added result actions: share, save to My Trips, and PDF/print.",
-    "Saved trips persist in browser localStorage and appear in My Trips.",
-    "Share uses native mobile share sheet when available, otherwise copies text.",
-    "PDF uses the browser print-to-PDF flow to avoid heavy dependencies.",
-    "Language clicks now save the language and reload to guarantee full-page translation."
+    "Replaced free destination input with country selector, city selector, and custom city input.",
+    "Added Japan/Korea city options: Tokyo, Kyoto, Osaka, Fukuoka, Sapporo, Okinawa, Seoul, Busan, Jeju, Gyeongju.",
+    "Translated duration, companion, style, country, and city option labels by current language.",
+    "Added last-loaded generate override to prevent old scripts from falling back to Tokyo.",
+    "Preserved share/save/PDF/My Trips/local mode/booking handoff."
   ],
-  "release": "v233",
-  "status": "github-upload-ready",
+  "release": "v234",
+  "status": "planner-input-fix",
   "removedFiles": [
     "assets/js/lang-v228.js",
     "assets/js/v227-polish.js",

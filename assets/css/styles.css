@@ -10637,3 +10637,43 @@ body{
     display:none!important;
   }
 }
+
+/* v234 country/city destination selector + translated options */
+.v234-destination-block{
+  display:grid;
+  gap:14px;
+  margin-bottom:14px;
+}
+.v234-destination-block label{
+  display:grid;
+  gap:8px;
+  color:#a46d48;
+  font-weight:900;
+}
+.v234-custom-city{
+  display:none;
+}
+.v234-destination-block select,
+.v234-destination-block input{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:100%!important;
+  min-height:50px!important;
+  border:1px solid rgba(225,214,199,.9)!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  color:#152334!important;
+  padding:0 14px!important;
+  font:inherit!important;
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+}
+@media(min-width:768px){
+  .v234-destination-block{
+    grid-template-columns:1fr 1fr;
+  }
+  .v234-custom-city{
+    grid-column:1 / -1;
+  }
+}
