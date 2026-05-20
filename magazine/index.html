@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ryokoplan Magazine</title>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=239">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=240">
 </head>
 <body data-page="magazine">
 <header class="top-bar">
@@ -181,7 +181,7 @@
   function detail(city){
     var all=data(), d=all[city]; if(!d) return;
     var days=d.days.map(function(x){return '<article><span>'+x[0]+'</span><strong>'+x[1]+'</strong><p>'+x[2]+'</p></article>';}).join('');
-    var list=function(title,items,query){return '<article class="v239-pick"><strong>'+title+'</strong><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' '+query)+'">Google Maps</a><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+enc(city+' '+query+' Tabelog Google rating')+'">평점 확인</a></div></article>';};
+    var list=function(title,items,query){return '<article class="v239-pick"><strong>'+title+'</strong><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' '+query)+'">Google Maps</a><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+enc(city+' '+query+' Tabelog Google rating')+'">맛집 둘러보기</a></div></article>';};
     var html='<div class="v239-detail-cover"><span>'+d.tag+'</span><h2>'+city+' 2박 3일 루트</h2><p>'+d.summary+'</p><div><a class="primary-btn" href="../index.html?city='+enc(city)+'">이 도시로 플랜 만들기</a><a class="secondary-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' travel route')+'">지도에서 보기</a></div></div>'+
       '<div class="v239-day-grid">'+days+'</div>'+
       '<div class="v239-pick-grid">'+list('꼭 먹을 것',d.eat,'best food restaurant')+list('꼭 볼 곳',d.see,'must visit')+list('카페·동네',d.cafe,'cafe neighborhood')+'</div>'+
@@ -192,7 +192,112 @@
   var params=new URLSearchParams(location.search); if(params.get('city')) setTimeout(function(){detail(params.get('city'));},120);
 })();
 </script>
-<script src="../assets/js/lang-v231.js?v=239"></script>
-<script src="../assets/js/share-save-v232.js?v=239"></script>
+
+<script>
+(function(){
+  if(window.__ryokoV240FoodLinks) return;
+  window.__ryokoV240FoodLinks = true;
+
+  const KO_CITIES = ['Seoul','Busan','Jeju','Gyeongju'];
+  const IMG = {
+    Tokyo:'tokyo.jpg', Kyoto:'kyoto.jpg', Osaka:'osaka.jpg', Fukuoka:'fukuoka.jpg', Sapporo:'sapporo.jpg', Okinawa:'okinawa.jpg',
+    Seoul:'seoul.jpg', Busan:'busan.jpg', Jeju:'jeju.jpg', Gyeongju:'gyeongju.jpg'
+  };
+
+  const UI = {
+    ko:{build:'이 도시로 플랜 만들기', map:'지도에서 보기', google:'Google Maps', food:'맛집 둘러보기', naver:'현지 맛집 보기', eat:'꼭 먹을 것', see:'꼭 볼 곳', cafe:'카페·동네', rain:'비 오는 날 대안'},
+    en:{build:'Build a plan with this city', map:'Open in Maps', google:'Google Maps', food:'Browse food spots', naver:'Local food on Naver', eat:'Must-eat', see:'Must-see', cafe:'Cafes & neighborhoods', rain:'Rainy-day option'},
+    ja:{build:'この街でプランを作る', map:'地図で見る', google:'Google Maps', food:'グルメを見る', naver:'現地グルメを見る', eat:'食べたいもの', see:'見たい場所', cafe:'カフェ・街歩き', rain:'雨の日の代案'},
+    zhhant:{build:'用這座城市建立計劃', map:'在地圖查看', google:'Google Maps', food:'查看美食', naver:'查看在地美食', eat:'必吃', see:'必看', cafe:'咖啡與街區', rain:'雨天備案'}
+  };
+
+  const DATA = {
+    Tokyo:{
+      tag:'Layered first trip',
+      ko:{summary:'도쿄는 넓게 많이 찍기보다 시부야·오모테산도·다이칸야마처럼 음식, 카페, 산책이 붙는 축을 잡을 때 편합니다.',days:[['Day 1','Shibuya → Omotesando → Ebisu','시부야 스카이 주변에서 도시의 밀도를 잡고, 오모테산도 건축 산책과 에비스 저녁으로 마무리합니다.'],['Day 2','Daikanyama → Nakameguro → Shinjuku','다이칸야마 T-SITE와 나카메구로 카페, 저녁에는 신주쿠 또는 이자카야 축으로 이어갑니다.'],['Day 3','Tsukiji/Ginza → Airport flow','츠키지나 긴자에서 가볍게 먹고 쇼핑 후 공항 이동이 쉬운 방향으로 마무리합니다.']],eat:['라멘/츠케멘','돈카츠 런치','야키토리 또는 이자카야'],see:['Shibuya Sky','Omotesando architecture','Daikanyama T-SITE'],cafe:['Omotesando roastery','Daikanyama quiet cafe','Nakameguro riverside cafe'],rain:'비가 오면 오모테산도·시부야 실내 상점, 백화점, 카페 중심으로 줄이세요.'},
+      en:{summary:'Tokyo works best when you follow one dense axis instead of chasing everything. Shibuya, Omotesando, and Daikanyama connect food, cafes, and city texture well.',days:[['Day 1','Shibuya → Omotesando → Ebisu','Start around Shibuya Sky, walk through Omotesando architecture, then finish with dinner around Ebisu.'],['Day 2','Daikanyama → Nakameguro → Shinjuku','Move through Daikanyama T-SITE and Nakameguro cafes, then finish with Shinjuku or a casual izakaya area.'],['Day 3','Tsukiji/Ginza → Airport flow','Keep the final day light with food, shopping, and an easy transfer route.']],eat:['Ramen / tsukemen','Tonkatsu lunch','Yakitori or izakaya'],see:['Shibuya Sky','Omotesando architecture','Daikanyama T-SITE'],cafe:['Omotesando roastery','Daikanyama quiet cafe','Nakameguro riverside cafe'],rain:'If it rains, keep the route around indoor shops, department stores, and cafes in Shibuya or Omotesando.'},
+      ja:{summary:'東京は広く回りすぎるより、渋谷・表参道・代官山のように食事、カフェ、街の質感がつながる軸で見ると動きやすいです。',days:[['1日目','渋谷 → 表参道 → 恵比寿','渋谷スカイ周辺で街の密度を感じ、表参道の建築を歩き、夜は恵比寿で締めます。'],['2日目','代官山 → 中目黒 → 新宿','代官山T-SITEと中目黒のカフェを見て、夜は新宿または居酒屋エリアへ。'],['3日目','築地/銀座 → 空港動線','最終日は軽く食べて買い物し、空港へ行きやすい流れで終えます。']],eat:['ラーメン/つけ麺','とんかつランチ','焼き鳥または居酒屋'],see:['渋谷スカイ','表参道の建築散歩','代官山T-SITE'],cafe:['表参道ロースタリー','代官山の静かなカフェ','中目黒の川沿いカフェ'],rain:'雨の日は渋谷・表参道の屋内ショップ、百貨店、カフェ中心にまとめるのが楽です。'},
+      zhhant:{summary:'東京不適合一次跑太廣。澀谷、表參道、代官山這條軸能把食物、咖啡與城市質感自然接起來。',days:[['第1天','澀谷 → 表參道 → 惠比壽','從澀谷天空周邊感受城市密度，走表參道建築，晚上在惠比壽收尾。'],['第2天','代官山 → 中目黑 → 新宿','走代官山T-SITE與中目黑咖啡，晚上接到新宿或居酒屋區。'],['第3天','築地/銀座 → 機場動線','最後一天輕鬆吃飯與購物，保留前往機場的時間。']],eat:['拉麵/沾麵','炸豬排午餐','烤雞串或居酒屋'],see:['澀谷天空','表參道建築散步','代官山T-SITE'],cafe:['表參道咖啡烘焙店','代官山安靜咖啡','中目黑河畔咖啡'],rain:'下雨時建議集中在澀谷或表參道的室內商店、百貨與咖啡。'}
+    },
+    Kyoto:{
+      tag:'Slow reset',
+      ko:{summary:'교토는 많이 찍는 것보다 조용한 시간대가 중요합니다. 기온, 히가시야마, 말차 카페, 가모강을 느리게 이어가세요.',days:[['Day 1','Gion → Higashiyama → Kamo River','기온과 히가시야마 골목을 먼저 보고, 저녁은 가모강 주변에서 가볍게 마무리합니다.'],['Day 2','Nanzenji → Philosopher’s Path → Matcha cafe','난젠지와 철학의 길을 느리게 걷고 말차 디저트 카페를 넣습니다.'],['Day 3','Nishiki Market → Station area','니시키시장과 교토역 주변을 가볍게 보고 이동 전 여유를 남깁니다.']],eat:['소바/우동','오반자이 정식','유도후 또는 교토식 코스'],see:['Gion alleys','Nanzenji','Kamo River'],cafe:['Matcha dessert tea house','Kamo River cafe','Higashiyama quiet cafe'],rain:'비가 오면 사원 이동을 줄이고 찻집, 작은 미술관, 백화점 식품관을 섞으세요.'},
+      en:{summary:'Kyoto is less about seeing everything and more about timing. Gion, Higashiyama, matcha cafes, and the Kamo River work best at a slower pace.',days:[['Day 1','Gion → Higashiyama → Kamo River','Start with Gion and Higashiyama alleys, then finish lightly around the Kamo River.'],['Day 2','Nanzenji → Philosopher’s Path → Matcha cafe','Walk Nanzenji and the Philosopher’s Path slowly, then add a matcha dessert stop.'],['Day 3','Nishiki Market → Station area','Keep the final day light with Nishiki Market and the Kyoto Station area.']],eat:['Soba / udon','Obanzai set meal','Yudofu or Kyoto-style course'],see:['Gion alleys','Nanzenji','Kamo River'],cafe:['Matcha dessert tea house','Kamo River cafe','Higashiyama quiet cafe'],rain:'If it rains, reduce temple-hopping and use tea houses, small museums, and department-store food floors.'},
+      ja:{summary:'京都は数をこなすより、静かな時間帯を選ぶのが大切です。祇園、東山、抹茶カフェ、鴨川をゆっくりつなげます。',days:[['1日目','祇園 → 東山 → 鴨川','祇園と東山の路地を先に歩き、夜は鴨川周辺で軽く締めます。'],['2日目','南禅寺 → 哲学の道 → 抹茶カフェ','南禅寺と哲学の道をゆっくり歩き、抹茶スイーツを入れます。'],['3日目','錦市場 → 京都駅周辺','錦市場と京都駅周辺を軽く見て、移動前の余裕を残します。']],eat:['そば/うどん','おばんざい定食','湯豆腐または京料理'],see:['祇園の路地','南禅寺','鴨川'],cafe:['抹茶スイーツ茶屋','鴨川沿いカフェ','東山の静かなカフェ'],rain:'雨の日は寺院の移動を減らし、茶屋、小さな美術館、百貨店の食品フロアを混ぜると楽です。'},
+      zhhant:{summary:'京都不適合只追景點數量，時間感很重要。祇園、東山、抹茶咖啡與鴨川適合慢慢接起來。',days:[['第1天','祇園 → 東山 → 鴨川','先走祇園與東山小巷，晚上在鴨川周邊輕鬆收尾。'],['第2天','南禪寺 → 哲學之道 → 抹茶咖啡','慢慢走南禪寺與哲學之道，再加入抹茶甜點時間。'],['第3天','錦市場 → 京都站周邊','最後一天輕鬆逛錦市場與京都站周邊，保留移動時間。']],eat:['蕎麥麵/烏龍麵','京家常菜定食','湯豆腐或京料理'],see:['祇園小巷','南禪寺','鴨川'],cafe:['抹茶甜點茶屋','鴨川咖啡','東山安靜咖啡'],rain:'下雨時減少寺院間移動，改加入茶屋、小型美術館與百貨食品樓層。'}
+    },
+    Osaka:{
+      tag:'Food-led city',
+      ko:{summary:'오사카는 먹는 리듬이 여행의 중심입니다. 난바·도톤보리·신사이바시를 너무 넓히지 않고 음식과 골목을 붙이는 편이 좋습니다.',days:[['Day 1','Namba → Dotonbori → Hozenji Yokocho','난바에서 시작해 도톤보리와 호젠지요코초를 먹거리 중심으로 봅니다.'],['Day 2','Umeda → Nakazakicho → Shinsekai','우메다 전망과 나카자키초 카페, 저녁은 신세카이 쿠시카츠 축으로 이어갑니다.'],['Day 3','Kuromon Market → Shinsaibashi','쿠로몬시장과 신사이바시를 가볍게 보고 쇼핑/공항 이동으로 마무리합니다.']],eat:['오코노미야키','쿠시카츠','타코야키/라멘'],see:['Dotonbori','Hozenji Yokocho','Umeda Sky Building'],cafe:['Horie cafe','Nakazakicho cafe','Namba dessert cafe'],rain:'비가 오면 난바 파크스, 지하상가, 백화점 중심으로 바꾸세요.'},
+      en:{summary:'Osaka is easiest when the route follows food. Keep Namba, Dotonbori, and Shinsaibashi tight instead of spreading out too much.',days:[['Day 1','Namba → Dotonbori → Hozenji Yokocho','Start in Namba and read Dotonbori through food streets and small alleys.'],['Day 2','Umeda → Nakazakicho → Shinsekai','Use Umeda for scale, Nakazakicho for cafes, and Shinsekai for a kushikatsu-style evening.'],['Day 3','Kuromon Market → Shinsaibashi','Keep the final day light with Kuromon Market, shopping, and easy airport flow.']],eat:['Okonomiyaki','Kushikatsu','Takoyaki / ramen'],see:['Dotonbori','Hozenji Yokocho','Umeda Sky Building'],cafe:['Horie cafe','Nakazakicho cafe','Namba dessert cafe'],rain:'If it rains, use Namba Parks, underground malls, and department stores instead of long outdoor walks.'},
+      ja:{summary:'大阪は食べるリズムを中心にすると分かりやすい街です。難波・道頓堀・心斎橋を広げすぎず、食事と路地をつなげます。',days:[['1日目','難波 → 道頓堀 → 法善寺横丁','難波から始め、道頓堀と法善寺横丁を食中心に歩きます。'],['2日目','梅田 → 中崎町 → 新世界','梅田の眺め、中崎町のカフェ、夜は新世界の串カツへ。'],['3日目','黒門市場 → 心斎橋','黒門市場と心斎橋を軽く見て、買い物と移動で締めます。']],eat:['お好み焼き','串カツ','たこ焼き/ラーメン'],see:['道頓堀','法善寺横丁','梅田スカイビル'],cafe:['堀江カフェ','中崎町カフェ','難波のデザートカフェ'],rain:'雨の日はなんばパークス、地下街、百貨店中心に変えると楽です。'},
+      zhhant:{summary:'大阪最適合用食物來帶路。難波、道頓堀、心齋橋不要拉太遠，把餐廳與巷弄接起來會更舒服。',days:[['第1天','難波 → 道頓堀 → 法善寺橫丁','從難波開始，以美食街與小巷認識道頓堀。'],['第2天','梅田 → 中崎町 → 新世界','梅田看城市尺度，中崎町喝咖啡，晚上接新世界串炸。'],['第3天','黑門市場 → 心齋橋','最後一天輕鬆走黑門市場與心齋橋，保留購物與移動時間。']],eat:['大阪燒','串炸','章魚燒/拉麵'],see:['道頓堀','法善寺橫丁','梅田藍天大廈'],cafe:['堀江咖啡','中崎町咖啡','難波甜點咖啡'],rain:'下雨時改走難波Parks、地下街與百貨會更順。'}
+    },
+    Sapporo:{
+      tag:'North food route',
+      ko:{summary:'삿포로는 넓은 거리와 음식 동선을 같이 잡아야 피로가 줄어듭니다. 핵심은 스프카레, 징기스칸, 미소라멘, 오도리공원, 스스키노를 무리 없이 잇는 것입니다.',days:[['Day 1','Odori Park → Susukino','오도리공원과 TV타워 주변에서 도시 중심을 잡고, 저녁은 스스키노 징기스칸으로 마무리합니다.'],['Day 2','Nijo Market → Beer Museum → Cafe','니조시장에서 해산물 분위기를 보고, 삿포로 맥주박물관과 카페 휴식으로 이어갑니다.'],['Day 3','Miso ramen → Station area','미소라멘으로 가볍게 시작하고 삿포로역 주변 쇼핑 후 이동합니다.']],eat:['스프카레','징기스칸 양고기','삿포로 미소라멘'],see:['Odori Park','Nijo Market','Sapporo Beer Museum / Susukino'],cafe:['Odori cafe','Maruyama quiet cafe','Snow-day indoor cafe'],rain:'비나 눈이 오면 오도리공원 산책을 줄이고 니조시장, 카페, 맥주박물관처럼 실내 비중을 높이세요.'},
+      en:{summary:'Sapporo works best when you plan food and distance together. The key is to connect soup curry, jingisukan, miso ramen, Odori Park, and Susukino without overpacking.',days:[['Day 1','Odori Park → Susukino','Start around Odori Park and the TV Tower, then finish with jingisukan in Susukino.'],['Day 2','Nijo Market → Beer Museum → Cafe','Feel the seafood side at Nijo Market, then move to the Beer Museum and a relaxed cafe.'],['Day 3','Miso ramen → Station area','Begin with miso ramen and keep the final hours around Sapporo Station.']],eat:['Soup curry','Jingisukan lamb','Sapporo miso ramen'],see:['Odori Park','Nijo Market','Sapporo Beer Museum / Susukino'],cafe:['Odori cafe','Maruyama quiet cafe','Snow-day indoor cafe'],rain:'If it rains or snows, reduce park time and use Nijo Market, cafes, and the Beer Museum as indoor anchors.'},
+      ja:{summary:'札幌は広い街なので、食事と移動距離を一緒に考えると楽です。スープカレー、ジンギスカン、味噌ラーメン、大通公園、すすきのを無理なくつなげます。',days:[['1日目','大通公園 → すすきの','大通公園とテレビ塔周辺で街の中心をつかみ、夜はすすきのでジンギスカン。'],['2日目','二条市場 → ビール博物館 → カフェ','二条市場で海鮮の雰囲気を見て、ビール博物館とカフェ休憩へ。'],['3日目','味噌ラーメン → 札幌駅周辺','味噌ラーメンで軽く始め、札幌駅周辺で買い物して移動します。']],eat:['スープカレー','ジンギスカン','札幌味噌ラーメン'],see:['大通公園','二条市場','札幌ビール博物館 / すすきの'],cafe:['大通周辺カフェ','円山の静かなカフェ','雪の日の屋内カフェ'],rain:'雨や雪の日は大通公園の散歩を減らし、二条市場、カフェ、ビール博物館など屋内を多めに。'},
+      zhhant:{summary:'札幌街道寬、距離感明顯，最好把食物與移動一起安排。湯咖哩、成吉思汗、味噌拉麵、大通公園與薄野可以自然接起來。',days:[['第1天','大通公園 → 薄野','從大通公園與電視塔周邊抓城市中心，晚上在薄野吃成吉思汗。'],['第2天','二條市場 → 啤酒博物館 → 咖啡','在二條市場感受海鮮氛圍，再接札幌啤酒博物館與咖啡休息。'],['第3天','味噌拉麵 → 札幌站周邊','用味噌拉麵開場，最後在札幌站周邊購物與移動。']],eat:['湯咖哩','成吉思汗烤羊肉','札幌味噌拉麵'],see:['大通公園','二條市場','札幌啤酒博物館 / 薄野'],cafe:['大通周邊咖啡','圓山安靜咖啡','雪天室內咖啡'],rain:'下雨或下雪時，減少公園散步，改以二條市場、咖啡與啤酒博物館為主。'}
+    }
+  };
+
+  const fallback = {
+    ko:{summary:'도시의 음식, 카페, 볼거리를 중심으로 정리한 2박 3일 루트입니다.',days:[['Day 1','도착 → 중심 동네','중심 동네부터 가볍게 시작하고 숙소 복귀가 쉬운 곳에서 저녁을 먹습니다.'],['Day 2','음식 → 카페 → 볼거리','대표 음식, 카페 휴식, 주요 볼거리를 하나씩 넣습니다.'],['Day 3','로컬 점심 → 이동','마지막 날은 가볍게 잡고 이동하기 쉬운 동선으로 마무리합니다.']],eat:['대표 음식','인기 점심 구역','가벼운 저녁 식당'],see:['대표 볼거리','걷기 좋은 동네','저녁 산책 구역'],cafe:['로컬 카페','조용한 오후 카페','비 오는 날 실내 카페'],rain:'비가 오면 긴 야외 이동을 줄이고 카페, 시장, 실내 공간 중심으로 바꾸세요.'},
+    en:{summary:'A 2-night / 3-day route built around food, cafes, and walkable neighborhoods.',days:[['Day 1','Arrival → Main district','Start with a central district and keep dinner close to your hotel.'],['Day 2','Food → Cafe → Main sight','Use one must-eat meal, one cafe break, and one major place to see.'],['Day 3','Local lunch → Easy transfer','Keep the final day light and stay close to the station or airport route.']],eat:['Local signature dish','Popular lunch area','Casual dinner spot'],see:['Main landmark','Walkable neighborhood','Evening area'],cafe:['Local cafe','Quiet afternoon cafe','Rainy-day indoor cafe'],rain:'If it rains, reduce long outdoor walks and use cafes, markets, and indoor spaces.'},
+    ja:{summary:'食事、カフェ、歩きやすいエリアを中心にした2泊3日のルートです。',days:[['1日目','到着 → 中心エリア','中心エリアから始め、夜は宿に戻りやすい場所で食事します。'],['2日目','食事 → カフェ → 見どころ','名物料理、カフェ休憩、代表スポットを一つずつ入れます。'],['3日目','ローカルランチ → 移動','最終日は軽めにして駅や空港へ行きやすい流れにします。']],eat:['名物料理','人気のランチエリア','気軽な夕食'],see:['代表スポット','歩きやすい街区','夜のエリア'],cafe:['ローカルカフェ','静かな午後カフェ','雨の日の屋内カフェ'],rain:'雨の日は長い外歩きを減らし、カフェ、市場、屋内施設中心にします。'},
+    zhhant:{summary:'以美食、咖啡與好走街區為中心的2晚3天路線。',days:[['第1天','抵達 → 中心區','從中心區開始，晚餐安排在容易回住宿的地方。'],['第2天','美食 → 咖啡 → 必看地點','安排一餐代表美食、一間咖啡與一個主要景點。'],['第3天','在地午餐 → 移動','最後一天保持輕鬆，靠近車站或機場動線。']],eat:['代表美食','熱門午餐區','輕鬆晚餐'],see:['主要景點','好走街區','夜晚區域'],cafe:['在地咖啡','安靜午後咖啡','雨天室內咖啡'],rain:'下雨時減少長距離戶外步行，改以咖啡、市場與室內空間為主。'}
+  };
+
+  function norm(raw){ raw=String(raw||'').trim().toLowerCase(); if(raw==='kr'||raw==='ko-kr')return'ko'; if(raw==='jp'||raw==='ja-jp')return'ja'; if(raw==='zh'||raw==='zh-tw'||raw.indexOf('繁')>=0)return'zhhant'; return UI[raw]?raw:'ko'; }
+  function lang(){ try{return norm(localStorage.getItem('ryokoplan:lang')||document.documentElement.getAttribute('data-lang')||'ko')}catch(e){return'ko'} }
+  function enc(s){return encodeURIComponent(String(s||''));}
+  function isKorea(city){return KO_CITIES.indexOf(city)>=0;}
+  function foodLinks(city, query){
+    if(isKorea(city)){
+      return '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' '+query)+'">'+UI[lang()].food+'</a><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+enc(city+' '+query)+'">'+UI[lang()].naver+'</a>';
+    }
+    return '<a target="_blank" rel="noopener" href="https://tabelog.com/en/rstLst/?SrtT=rt&svd=20260520&sw='+enc(city+' '+query)+'">'+UI[lang()].food+'</a>';
+  }
+  function get(city){
+    const l=lang();
+    if(DATA[city] && DATA[city][l]) return Object.assign({tag:DATA[city].tag}, DATA[city][l]);
+    const base = fallback[l] || fallback.ko;
+    return Object.assign({tag:'City route'}, base);
+  }
+  function list(title, items, city, query, type){
+    const links = type==='food' ? foodLinks(city, query) : '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' '+query)+'">'+UI[lang()].google+'</a>';
+    return '<article class="v239-pick"><strong>'+title+'</strong><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul><div>'+links+'</div></article>';
+  }
+  function render(city){
+    const box=document.getElementById('cityDetail');
+    if(!box) return;
+    const d=get(city), u=UI[lang()];
+    const days=d.days.map(x=>'<article><span>'+x[0]+'</span><strong>'+x[1]+'</strong><p>'+x[2]+'</p></article>').join('');
+    box.innerHTML='<div class="v239-detail-cover"><span>'+d.tag+'</span><h2>'+city+' 2박 3일 루트</h2><p>'+d.summary+'</p><div><a class="primary-btn" href="../index.html?city='+enc(city)+'">'+u.build+'</a><a class="secondary-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+enc(city+' travel route')+'">'+u.map+'</a></div></div>'+
+      '<div class="v239-day-grid">'+days+'</div>'+
+      '<div class="v239-pick-grid">'+list(u.eat,d.eat,city,'best food restaurant','food')+list(u.see,d.see,city,'must visit','map')+list(u.cafe,d.cafe,city,'cafe neighborhood','map')+'</div>'+
+      '<article class="v239-rain"><strong>'+u.rain+'</strong><p>'+d.rain+'</p></article>';
+    box.hidden=false;
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+    try{sessionStorage.setItem('ryokoplan:magCity',city)}catch(e){}
+  }
+
+  document.addEventListener('click',function(e){
+    const b=e.target.closest&&e.target.closest('[data-open-city]');
+    if(!b)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    render(b.getAttribute('data-open-city'));
+  },true);
+
+  window.addEventListener('pageshow',function(){
+    try{const c=sessionStorage.getItem('ryokoplan:magCity'); if(c) render(c)}catch(e){}
+  });
+})();
+</script>
+
+<script src="../assets/js/lang-v231.js?v=240"></script>
+<script src="../assets/js/share-save-v232.js?v=240"></script>
 </body>
 </html>
