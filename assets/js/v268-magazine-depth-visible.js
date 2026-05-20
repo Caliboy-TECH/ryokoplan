@@ -562,3 +562,172 @@
   setTimeout(init, 300);
   setTimeout(init, 1200);
 })();
+
+
+(function(){
+  if(window.__ryokoV271MagazineSizingPolish) return;
+  window.__ryokoV271MagazineSizingPolish = true;
+
+  function injectV271(){
+    if(document.getElementById('v271-magazine-sizing-style')) return;
+    const style = document.createElement('style');
+    style.id = 'v271-magazine-sizing-style';
+    style.textContent = `
+      body[data-page="magazine"] .page.v241-magazine-page{
+        padding-bottom:140px!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover{
+        min-height:320px!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet{
+        max-width:500px!important;
+        padding:18px 18px 16px!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet h3{
+        font-size:clamp(26px,6.2vw,42px)!important;
+        line-height:1.03!important;
+        margin-bottom:10px!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet p{
+        font-size:14px!important;
+        line-height:1.68!important;
+        margin-bottom:10px!important;
+      }
+      body[data-page="magazine"] .v270-notepad-sheet em{
+        margin-top:10px!important;
+        padding:10px 12px!important;
+        font-size:14px!important;
+        line-height:1.45!important;
+      }
+
+      body[data-page="magazine"] .v248-editorial-stack{
+        gap:12px!important;
+      }
+      body[data-page="magazine"] .v248-editorial-stack article{
+        padding:16px 18px!important;
+        border-radius:24px!important;
+      }
+      body[data-page="magazine"] .v248-editorial-stack article span{
+        display:block!important;
+        margin-bottom:8px!important;
+        color:#a66643!important;
+        font-size:13px!important;
+        font-weight:800!important;
+        letter-spacing:-.01em!important;
+      }
+      body[data-page="magazine"] .v248-editorial-stack article strong{
+        display:block!important;
+        font-size:20px!important;
+        line-height:1.2!important;
+        letter-spacing:-.04em!important;
+        margin:0 0 10px!important;
+      }
+      body[data-page="magazine"] .v248-editorial-stack article p{
+        margin:0!important;
+        font-size:15px!important;
+        line-height:1.58!important;
+        color:#3f4f5f!important;
+      }
+
+      body[data-page="magazine"] .v248-research-note{
+        padding:18px 18px 20px!important;
+        border-radius:24px!important;
+      }
+      body[data-page="magazine"] .v248-research-note span{
+        display:block!important;
+        margin-bottom:8px!important;
+      }
+      body[data-page="magazine"] .v248-research-note h3{
+        font-size:clamp(22px,6vw,34px)!important;
+        line-height:1.18!important;
+        margin:0 0 12px!important;
+      }
+      body[data-page="magazine"] .v248-research-note p{
+        font-size:15px!important;
+        line-height:1.7!important;
+        margin:0!important;
+      }
+
+      body[data-page="magazine"] .v268-depth-board.v270-editorial-board{
+        padding:18px!important;
+        border-radius:26px!important;
+      }
+      body[data-page="magazine"] .v268-depth-board.v270-editorial-board .v268-depth-head h3{
+        font-size:clamp(28px,6.8vw,42px)!important;
+        line-height:1.06!important;
+        margin-bottom:10px!important;
+      }
+      body[data-page="magazine"] .v268-depth-board.v270-editorial-board .v268-depth-head p,
+      body[data-page="magazine"] .v270-board-subnote{
+        font-size:14px!important;
+        line-height:1.65!important;
+      }
+
+      @media(max-width:760px){
+        body[data-page="magazine"] .v248-magazine-editorial{
+          gap:12px!important;
+        }
+        body[data-page="magazine"] .v248-editorial-cover.v270-notepad-cover{
+          min-height:286px!important;
+          padding:15px!important;
+          border-radius:28px!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet{
+          max-width:none!important;
+          width:calc(100% - 8px)!important;
+          margin:0!important;
+          padding:16px 16px 14px!important;
+          border-radius:22px!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet::after{
+          top:66px!important;
+          left:18px!important;
+          right:14px!important;
+          bottom:18px!important;
+        }
+        body[data-page="magazine"] .v270-note-label{
+          margin-bottom:10px!important;
+          padding:7px 10px!important;
+          font-size:10px!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet h3{
+          font-size:clamp(24px,8.2vw,34px)!important;
+          line-height:1.04!important;
+        }
+        body[data-page="magazine"] .v270-notepad-sheet p,
+        body[data-page="magazine"] .v270-notepad-sheet em{
+          font-size:13.5px!important;
+        }
+        body[data-page="magazine"] .v248-editorial-stack article{
+          padding:15px 16px!important;
+        }
+        body[data-page="magazine"] .v248-editorial-stack article strong{
+          font-size:18px!important;
+        }
+        body[data-page="magazine"] .v248-editorial-stack article p{
+          font-size:14px!important;
+        }
+        body[data-page="magazine"] .v248-research-note{
+          padding:16px!important;
+        }
+        body[data-page="magazine"] .v248-research-note h3{
+          font-size:clamp(20px,7.5vw,30px)!important;
+        }
+        body[data-page="magazine"] .v248-research-note p{
+          font-size:14px!important;
+        }
+        body[data-page="magazine"] .v268-depth-board.v270-editorial-board{
+          padding:16px!important;
+          border-radius:24px!important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function init(){ injectV271(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 300);
+})();
