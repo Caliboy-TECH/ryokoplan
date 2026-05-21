@@ -14,6 +14,49 @@ a{text-decoration:none;color:inherit}.wrap{width:min(940px,calc(100% - 32px));ma
 .cta{position:relative;z-index:2;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:950;text-align:center}.primary{background:var(--orange);color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--navy)}.scroll-note{margin-top:10px;color:#786d62;font-size:13px;text-align:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.card{padding:18px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,39,58,.055)}.card span{display:block;margin-bottom:8px;color:#a66643;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.card strong{display:block;margin-bottom:8px;color:var(--navy);font-size:21px;line-height:1.18;letter-spacing:-.045em}.card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}.faq{margin-top:18px;display:grid;gap:10px}.faq h2,.related h2{margin:0 0 6px;color:var(--navy);font-size:26px;letter-spacing:-.055em}.faq details{background:#fffaf3;border:1px solid var(--line);border-radius:20px;padding:15px}.faq summary{cursor:pointer;font-weight:900;color:var(--navy);letter-spacing:-.03em}.faq p{margin:10px 0 0;color:var(--muted);line-height:1.65}.tools{margin-top:18px;border-radius:28px;background:linear-gradient(135deg,#122235,#213f5c);color:#fff;padding:22px;box-shadow:0 20px 48px rgba(21,39,58,.15)}.tools span{display:block;margin-bottom:8px;color:#ffb28f;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.tools strong{display:block;margin-bottom:8px;font-size:28px;letter-spacing:-.055em}.tools p{margin:0;color:rgba(255,255,255,.78);line-height:1.65}.tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tool-row a{display:inline-flex;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-weight:900}
 .related{margin-top:18px}.related-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.related a{display:block;padding:15px;border-radius:22px;background:#fffaf3;border:1px solid var(--line);font-weight:900}.related small{display:block;margin-top:5px;color:#7b6d61;font-weight:700}.footer{margin-top:26px;color:#7d746b;font-size:13px;line-height:1.6}.floating{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;display:none;grid-template-columns:1fr 1fr;gap:8px}.floating a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:950;box-shadow:0 16px 40px rgba(21,39,58,.16)}
 @media(max-width:640px){.wrap{width:min(100% - 32px,940px);padding-top:18px}.top-link{display:none}.hero{min-height:500px;border-radius:30px;padding:18px}.sheet{padding:20px;border-radius:24px}.grid,.cta,.related-row{grid-template-columns:1fr}h1{font-size:clamp(34px,10vw,50px)}.lang-row span{flex:1;min-width:0}.tools strong{font-size:24px}.floating{display:grid}.footer{padding-bottom:58px}}
+
+/* v294 — mobile hero spacing fix */
+@media(max-width:640px){
+  .hero{
+    min-height:auto!important;
+    align-items:center!important;
+    padding:16px!important;
+    border-radius:28px!important;
+  }
+  .sheet{
+    width:100%!important;
+    max-width:100%!important;
+    padding:18px!important;
+    border-radius:23px!important;
+  }
+  .sheet h1,
+  h1{
+    font-size:clamp(31px,9.4vw,43px)!important;
+    line-height:1.06!important;
+    letter-spacing:-.065em!important;
+  }
+  .sheet p{
+    font-size:14px!important;
+    line-height:1.68!important;
+  }
+  .kicker{
+    margin-bottom:10px!important;
+  }
+  .tags{
+    gap:7px!important;
+    margin-top:13px!important;
+  }
+  .tags span{
+    padding:7px 9px!important;
+    font-size:11px!important;
+  }
+}
+@media(min-width:641px){
+  .hero{
+    min-height:500px!important;
+  }
+}
+
 </style><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TravelGuide", "name": "Ryokoplan Gyeongju city note", "description": "Gyeongju works best when daytime heritage and night walking are planned separately.", "url": "https://ryokoplan.com/city/gyeongju/", "about": {"@type": "City", "name": "Gyeongju"}, "publisher": {"@type": "Organization", "name": "Ryokoplan", "url": "https://ryokoplan.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "경주는 낮과 밤 중 언제가 좋아요?", "acceptedAnswer": {"@type": "Answer", "text": "낮에는 황리단길과 첨성대, 밤에는 동궁과 월지를 남기는 구성이 기억에 잘 남습니다."}}, {"@type": "Question", "name": "비 오는 날 경주는 어떻게 바꾸나요?", "acceptedAnswer": {"@type": "Answer", "text": "박물관, 한옥 카페, 짧은 식사 동선 중심으로 접는 편이 좋습니다."}}, {"@type": "Question", "name": "경주에서 피해야 할 일정은?", "acceptedAnswer": {"@type": "Answer", "text": "불국사와 시내 야경과 황리단길을 시간 계산 없이 한 번에 묶는 일정은 피하는 편이 좋습니다."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ryokoplan", "item": "https://ryokoplan.com/"}, {"@type": "ListItem", "position": 2, "name": "City notes", "item": "https://ryokoplan.com/city/"}, {"@type": "ListItem", "position": 3, "name": "Gyeongju", "item": "https://ryokoplan.com/city/gyeongju/"}]}]</script>
 </head>
 <body>
