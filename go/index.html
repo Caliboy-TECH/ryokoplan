@@ -1,22 +1,197 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ryokoplan city notes — SNS link hub</title><meta name="description" content="Choose a Ryokoplan city note from SNS."><link rel="canonical" href="https://ryokoplan.com/go/"><meta property="og:title" content="Ryokoplan city notes"><meta property="og:description" content="Read the city first. Then build the trip."><meta property="og:image" content="https://ryokoplan.com/assets/images/brand/og-cover.png"><style>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ryokoplan — Read the city first</title>
+  <meta name="description" content="Choose a Ryokoplan city note from SNS. Read the city first, then build the trip.">
+  <link rel="canonical" href="https://www.ryokoplan.com/go/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ryokoplan">
+  <meta property="og:title" content="Ryokoplan — Read the city first">
+  <meta property="og:description" content="Choose a city note before building the trip.">
+  <meta property="og:image" content="https://www.ryokoplan.com/assets/images/brand/og-cover.png">
+  <meta property="og:url" content="https://www.ryokoplan.com/go/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/images/brand/favicon-v266.svg" type="image/svg+xml">
+  <style>
 :root{--navy:#142334;--deep:#122235;--ink:#213040;--muted:#64707d;--paper:#f6f1e9;--card:#fffaf3;--line:#e5d8ca;--orange:#ef7447}
-*{box-sizing:border-box} html,body{min-height:100%}
-body{margin:0;background:radial-gradient(circle at 50% 0,#fffaf3 0,var(--paper) 48%,#eee6da 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;letter-spacing:-.02em}
+*{box-sizing:border-box}html,body{min-height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 0,#fffaf3 0,var(--paper) 48%,#eee6da 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Hiragino Sans","Yu Gothic",Arial,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}.wrap{width:min(940px,calc(100% - 32px));margin:0 auto;padding:20px 0 124px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;border-radius:15px;box-shadow:0 8px 20px rgba(20,33,48,.08);background:#fff}.word{font-size:26px;font-weight:950;letter-spacing:-.055em;color:#203247;line-height:.95}.word b{color:#d66d4f}
-.top-link{padding:10px 12px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);font-size:13px;font-weight:850;color:#1b2d42}.lang-row{display:flex;gap:8px;margin:0 0 18px}.lang-row span{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:38px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);font-weight:850;font-size:13px}
-.hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(135deg,rgba(18,34,53,.98),rgba(33,63,92,.96));color:#fff;min-height:560px;padding:24px;display:flex;align-items:flex-end;box-shadow:0 26px 70px rgba(21,39,58,.2)}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;filter:saturate(.9) contrast(1.05)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,32,.92),rgba(10,20,32,.12));pointer-events:none}
-.sheet{position:relative;z-index:1;max-width:590px;background:#fffdf8;color:var(--navy);border-radius:28px;padding:24px;border-left:7px solid var(--orange);box-shadow:0 24px 50px rgba(0,0,0,.22)}.kicker{display:inline-flex;margin-bottom:12px;padding:8px 11px;border-radius:999px;background:#fff2e9;color:#a95f3c;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{margin:0 0 13px;font-size:clamp(38px,8vw,70px);line-height:1.02;letter-spacing:-.07em}.sheet p{margin:0;color:#5d6875;line-height:1.72;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{display:inline-flex;padding:8px 10px;border-radius:999px;background:#f5efe7;color:#6b533d;font-size:12px;font-weight:800}
-.cta{position:relative;z-index:2;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:950;text-align:center}.primary{background:var(--orange);color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--navy)}
-.scroll-note{margin-top:10px;color:#786d62;font-size:13px;text-align:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.card{padding:18px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,39,58,.055)}.card span{display:block;margin-bottom:8px;color:#a66643;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.card strong{display:block;margin-bottom:8px;color:var(--navy);font-size:21px;line-height:1.18;letter-spacing:-.045em}.card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
-.pdf-card{margin-top:18px;border-radius:28px;background:linear-gradient(135deg,#122235,#213f5c);color:#fff;padding:22px;box-shadow:0 20px 48px rgba(21,39,58,.15)}.pdf-card span{display:block;margin-bottom:8px;color:#ffb28f;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.pdf-card strong{display:block;margin-bottom:8px;font-size:28px;letter-spacing:-.055em}.pdf-card p{margin:0;color:rgba(255,255,255,.78);line-height:1.65}
-.related{margin-top:18px}.related h2{margin:0 0 12px;color:var(--navy);font-size:25px;letter-spacing:-.055em}.related-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.related a{display:block;padding:15px;border-radius:22px;background:#fffaf3;border:1px solid var(--line);font-weight:900}.related small{display:block;margin-top:5px;color:#7b6d61;font-weight:700}
+.top{display:grid;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px;width:max-content}.brand img{width:42px;height:42px;border-radius:15px;box-shadow:0 8px 20px rgba(20,33,48,.08);background:#fff}.word{font-size:26px;font-weight:950;letter-spacing:-.055em;color:#203247;line-height:.95}.word b{color:#d66d4f}
+.lang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}.lang-btn{height:42px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);font-weight:900;font-size:13px;color:var(--navy)}.lang-btn.is-active{background:#fff1ea;border-color:#f1b6a1;color:#122235}
+.hub-hero{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(135deg,#122235,#213f5c);color:#fff;padding:28px;box-shadow:0 26px 70px rgba(21,39,58,.18)}
+.hub-hero:after{content:"";position:absolute;right:-92px;bottom:-92px;width:240px;height:240px;border:1px solid rgba(255,255,255,.14);border-radius:999px}.kicker{display:inline-flex;margin-bottom:12px;padding:8px 11px;border-radius:999px;background:#fff2e9;color:#a95f3c;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.hub-hero .kicker{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#ffb28f}h1{position:relative;z-index:1;margin:0 0 13px;font-size:clamp(38px,8vw,70px);line-height:1.02;letter-spacing:-.07em;color:#fff}.hub-hero p{position:relative;z-index:1;margin:0;color:rgba(255,255,255,.78);line-height:1.7;max-width:650px}
+.cta{position:relative;z-index:2;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font-weight:950;text-align:center}.primary{background:var(--orange);color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.hub-grid a{display:block;padding:17px;border-radius:22px;background:#fffaf3;border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,39,58,.055);transition:.16s ease}.hub-grid a:active{transform:scale(.99)}.hub-grid strong{display:block;color:var(--navy);font-size:22px;letter-spacing:-.045em}.hub-grid span{display:block;margin-top:6px;color:#7b6d61;font-size:13px;line-height:1.45}
+.note{margin-top:18px;padding:18px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,39,58,.04)}.note strong{display:block;margin-bottom:7px;color:#a66643;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.note p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
 .footer{margin-top:26px;color:#7d746b;font-size:13px;line-height:1.6}
-.floating{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;display:none;grid-template-columns:1fr 1fr;gap:8px}.floating a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:950;box-shadow:0 16px 40px rgba(21,39,58,.16)}
-@media(max-width:640px){.wrap{width:min(100% - 32px,940px);padding-top:18px}.top-link{display:none}.hero{min-height:510px;border-radius:30px;padding:18px}.sheet{padding:20px;border-radius:24px}.grid,.cta,.related-row{grid-template-columns:1fr}h1{font-size:clamp(34px,10vw,50px)}.lang-row span{flex:1;min-width:0}.pdf-card strong{font-size:24px}.floating{display:grid}.footer{padding-bottom:58px}}
+@media(max-width:640px){.wrap{width:min(100% - 32px,940px);padding-top:18px}.hub-grid,.cta{grid-template-columns:1fr}.hub-hero{border-radius:28px;padding:22px}.lang-row{gap:8px}.lang-btn{min-width:0}h1{font-size:clamp(34px,10vw,50px)}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="brand" href="/">
+      <img src="/assets/images/brand/logo-mark-v266.svg" alt="Ryokoplan">
+      <span class="word">Ryoko<b>plan</b></span>
+    </a>
+    <div class="lang-row" aria-label="Language">
+      <button class="lang-btn is-active" type="button" data-lang="ko">KR</button>
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn" type="button" data-lang="ja">JP</button>
+      <button class="lang-btn" type="button" data-lang="zh">繁體</button>
+    </div>
+  </div>
 
-.hub-hero{border-radius:34px;background:linear-gradient(135deg,#122235,#213f5c);color:#fff;padding:28px;box-shadow:0 26px 70px rgba(21,39,58,.18)}
-.hub-hero h1{color:#fff}.hub-hero p{color:rgba(255,255,255,.78);line-height:1.7}
-.hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.hub-grid a{display:block;padding:17px;border-radius:22px;background:#fffaf3;border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,39,58,.055)}.hub-grid strong{display:block;color:var(--navy);font-size:22px;letter-spacing:-.045em}.hub-grid span{display:block;margin-top:6px;color:#7b6d61;font-size:13px;line-height:1.45}@media(max-width:640px){.hub-grid{grid-template-columns:1fr}.hub-hero{border-radius:28px;padding:22px}}
-</style></head><body><main class="wrap"><a class="brand" href="/"><img src="/assets/images/brand/logo-mark-v266.svg" alt="Ryokoplan"><span class="word">Ryoko<b>plan</b></span></a><section class="hub-hero"><span class="kicker">SNS city entrance</span><h1>Choose the city note<br>before the trip.</h1><p>인스타그램, 스레드, 핀터레스트에서 들어왔다면 여기서 도시를 먼저 고르고, 바로 여행 흐름으로 이어가세요.</p><div class="cta"><a class="btn primary" href="/#planner">Open planner</a><a class="btn secondary" href="/magazine/">Read magazine</a></div></section><section class="hub-grid"><a href="/city/tokyo/"><strong>Tokyo</strong><span>Tokyo layered city note</span></a><a href="/city/seoul/"><strong>Seoul</strong><span>Seoul neighborhood city note</span></a><a href="/city/kyoto/"><strong>Kyoto</strong><span>Kyoto slow city note</span></a><a href="/city/osaka/"><strong>Osaka</strong><span>Osaka food-led city note</span></a><a href="/city/fukuoka/"><strong>Fukuoka</strong><span>Fukuoka compact city note</span></a><a href="/city/sapporo/"><strong>Sapporo</strong><span>Sapporo north food city note</span></a><a href="/city/okinawa/"><strong>Okinawa</strong><span>Okinawa island pace city note</span></a><a href="/city/busan/"><strong>Busan</strong><span>Busan coastal rhythm city note</span></a><a href="/city/jeju/"><strong>Jeju</strong><span>Jeju slow island city note</span></a><a href="/city/gyeongju/"><strong>Gyeongju</strong><span>Gyeongju heritage walk city note</span></a></section><p class="footer">Ryokoplan · Read the city. Then build the trip.</p></main></body></html>
+  <section class="hub-hero">
+    <span class="kicker" data-i18n="kicker">SNS city entrance</span>
+    <h1 data-i18n="title">도시 노트를 먼저 열어보세요.</h1>
+    <p data-i18n="lead">인스타그램, 핀터레스트, 블로그에서 들어왔다면 여기서 도시를 먼저 고르고, 바로 여행 흐름으로 이어가세요.</p>
+    <div class="cta">
+      <a class="btn primary" href="/#planner" data-i18n="planner">플래너 열기</a>
+      <a class="btn secondary" href="/magazine/" data-i18n="magazine">매거진 읽기</a>
+    </div>
+  </section>
+
+  <section class="hub-grid" aria-label="City notes">
+    <a href="/city/tokyo/"><strong>Tokyo</strong><span data-city="tokyo">동네의 속도로 읽는 도쿄 노트</span></a>
+    <a href="/city/seoul/"><strong>Seoul</strong><span data-city="seoul">동네 분위기로 나누는 서울 노트</span></a>
+    <a href="/city/kyoto/"><strong>Kyoto</strong><span data-city="kyoto">시간대별로 느리게 읽는 교토 노트</span></a>
+    <a href="/city/osaka/"><strong>Osaka</strong><span data-city="osaka">음식 흐름으로 이어지는 오사카 노트</span></a>
+    <a href="/city/fukuoka/"><strong>Fukuoka</strong><span data-city="fukuoka">작게 움직일수록 좋은 후쿠오카 노트</span></a>
+    <a href="/city/sapporo/"><strong>Sapporo</strong><span data-city="sapporo">북쪽의 음식과 계절을 읽는 삿포로 노트</span></a>
+    <a href="/city/okinawa/"><strong>Okinawa</strong><span data-city="okinawa">섬의 속도로 정리하는 오키나와 노트</span></a>
+    <a href="/city/busan/"><strong>Busan</strong><span data-city="busan">바다와 동네 리듬으로 읽는 부산 노트</span></a>
+    <a href="/city/jeju/"><strong>Jeju</strong><span data-city="jeju">방향을 정하면 쉬워지는 제주 노트</span></a>
+    <a href="/city/gyeongju/"><strong>Gyeongju</strong><span data-city="gyeongju">유산과 산책으로 이어지는 경주 노트</span></a>
+  </section>
+
+  <section class="note">
+    <strong data-i18n="noteLabel">How Ryokoplan works</strong>
+    <p data-i18n="noteText">료코플랜은 추천 장소를 많이 나열하기보다, 도시의 분위기와 이동 흐름을 먼저 읽고 저장하기 좋은 city note로 정리합니다.</p>
+  </section>
+
+  <p class="footer">Ryokoplan · Read the city. Then build the trip.</p>
+</main>
+
+<script>
+(function(){
+  var dict = {
+    ko: {
+      kicker:"SNS city entrance",
+      title:"도시 노트를 먼저 열어보세요.",
+      lead:"인스타그램, 핀터레스트, 블로그에서 들어왔다면 여기서 도시를 먼저 고르고, 바로 여행 흐름으로 이어가세요.",
+      planner:"플래너 열기",
+      magazine:"매거진 읽기",
+      noteLabel:"How Ryokoplan works",
+      noteText:"료코플랜은 추천 장소를 많이 나열하기보다, 도시의 분위기와 이동 흐름을 먼저 읽고 저장하기 좋은 city note로 정리합니다.",
+      cities:{
+        tokyo:"동네의 속도로 읽는 도쿄 노트",
+        seoul:"동네 분위기로 나누는 서울 노트",
+        kyoto:"시간대별로 느리게 읽는 교토 노트",
+        osaka:"음식 흐름으로 이어지는 오사카 노트",
+        fukuoka:"작게 움직일수록 좋은 후쿠오카 노트",
+        sapporo:"북쪽의 음식과 계절을 읽는 삿포로 노트",
+        okinawa:"섬의 속도로 정리하는 오키나와 노트",
+        busan:"바다와 동네 리듬으로 읽는 부산 노트",
+        jeju:"방향을 정하면 쉬워지는 제주 노트",
+        gyeongju:"유산과 산책으로 이어지는 경주 노트"
+      }
+    },
+    en: {
+      kicker:"SNS city entrance",
+      title:"Choose the city note before the trip.",
+      lead:"If you came from Instagram, Pinterest, or the blog, start by choosing a city. Then shape the trip from the city rhythm.",
+      planner:"Open planner",
+      magazine:"Read magazine",
+      noteLabel:"How Ryokoplan works",
+      noteText:"Ryokoplan starts with the mood and movement of a city, then turns it into a city note you can read, save, and carry into the trip.",
+      cities:{
+        tokyo:"Tokyo by neighborhood rhythm",
+        seoul:"Seoul by neighborhood mood",
+        kyoto:"Kyoto by slower time blocks",
+        osaka:"Osaka through food-led movement",
+        fukuoka:"Fukuoka works better when compact",
+        sapporo:"Sapporo through northern food and seasons",
+        okinawa:"Okinawa by island pace",
+        busan:"Busan by coastal rhythm",
+        jeju:"Jeju becomes easier by choosing a direction",
+        gyeongju:"Gyeongju through heritage walks"
+      }
+    },
+    ja: {
+      kicker:"SNS city entrance",
+      title:"旅の前に、まず街ノートを開く。",
+      lead:"Instagram、Pinterest、ブログから来たら、まず街を選んでください。街のリズムから旅の流れを整えます。",
+      planner:"プランナーを開く",
+      magazine:"マガジンを読む",
+      noteLabel:"How Ryokoplan works",
+      noteText:"Ryokoplanは場所を並べる前に、街の空気と移動の流れを読み、保存しやすいcity noteとして整理します。",
+      cities:{
+        tokyo:"街ごとの速度で読む東京ノート",
+        seoul:"エリアの空気で読むソウルノート",
+        kyoto:"時間帯でゆっくり読む京都ノート",
+        osaka:"食の流れで歩く大阪ノート",
+        fukuoka:"小さく動くほど良い福岡ノート",
+        sapporo:"北の食と季節で読む札幌ノート",
+        okinawa:"島のペースで整える沖縄ノート",
+        busan:"海沿いのリズムで読む釜山ノート",
+        jeju:"方向を決めると楽になる済州ノート",
+        gyeongju:"歴史と散歩で読む慶州ノート"
+      }
+    },
+    zh: {
+      kicker:"SNS city entrance",
+      title:"出發前，先打開城市筆記。",
+      lead:"如果你是從 Instagram、Pinterest 或部落格進來，先選一座城市，再用城市的節奏整理旅行路線。",
+      planner:"開啟規劃",
+      magazine:"閱讀雜誌",
+      noteLabel:"How Ryokoplan works",
+      noteText:"Ryokoplan 不先堆疊景點清單，而是先閱讀城市的氣氛與移動節奏，再整理成適合保存的 city note。",
+      cities:{
+        tokyo:"用街區節奏閱讀東京",
+        seoul:"用街區氣氛閱讀首爾",
+        kyoto:"用時間段慢慢閱讀京都",
+        osaka:"用美食動線閱讀大阪",
+        fukuoka:"越小範圍越舒服的福岡",
+        sapporo:"用北方食物與季節閱讀札幌",
+        okinawa:"用島嶼步調整理沖繩",
+        busan:"用海岸節奏閱讀釜山",
+        jeju:"先決定方向就更輕鬆的濟州",
+        gyeongju:"用歷史與散步閱讀慶州"
+      }
+    }
+  };
+
+  function applyLang(lang){
+    var data = dict[lang] || dict.ko;
+    document.documentElement.lang = lang === "ja" ? "ja" : (lang === "zh" ? "zh-Hant" : lang);
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(data[k]) el.textContent = data[k];
+    });
+    document.querySelectorAll("[data-city]").forEach(function(el){
+      var k = el.getAttribute("data-city");
+      if(data.cities[k]) el.textContent = data.cities[k];
+    });
+    document.querySelectorAll(".lang-btn").forEach(function(btn){
+      btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+    });
+    try{ localStorage.setItem("ryoko_lang", lang); }catch(e){}
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
+  });
+
+  var initial = "ko";
+  try{ initial = localStorage.getItem("ryoko_lang") || (navigator.language || "ko").slice(0,2); }catch(e){}
+  if(initial === "zh" || initial === "ja" || initial === "en") applyLang(initial);
+  else applyLang("ko");
+})();
+</script>
+</body>
+</html>
