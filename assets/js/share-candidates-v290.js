@@ -20,14 +20,14 @@
     'a.v290-cand:hover{color:#92400e}' +
     'a.v290-cand::after{content:" \2197";font-size:.85em}' +
     '@media print{body *{visibility:hidden!important}' +
-    '#result,#result *{visibility:visible!important}' +
-    '#result{position:absolute!important;left:0;top:0;width:100%;padding:24px}' +
+    '#plannerResult,#plannerResult *,#result,#result *{visibility:visible!important}' +
+    '#plannerResult,#result{position:absolute!important;left:0;top:0;width:100%;padding:24px}' +
     '.v232-bar,#v290Toast{display:none!important}' +
     'a.v290-cand{color:#000;text-decoration:none}}';
   document.head.appendChild(style);
 
   function $(id) { return document.getElementById(id); }
-  function resultEl() { return $('result'); }
+  function resultEl() { return $('plannerResult'); }
   function resultText() {
     var r = resultEl();
     return r ? (r.innerText || '').trim() : '';
@@ -215,7 +215,7 @@
       }
     });
     setTimeout(function () {
-      var btn = Array.prototype.find.call(
+      var btn = $('submitBtn') || Array.prototype.find.call(
         document.querySelectorAll('button'),
         function (b) { return /\uc77c\uc815 \ub9cc\ub4e4\uae30|Generate|\u4f5c\u6210/.test(b.textContent); });
       if (btn) btn.click();
