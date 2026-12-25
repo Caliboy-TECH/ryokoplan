@@ -169,10 +169,10 @@
 
   /* Candidates: cafe/food -> Tabelog search, sights -> web search. */
   function linkifyCandidates() {
-    document.querySelectorAll('.v229-pick-card, .rp-alt-box').forEach(function (box) {
+    document.querySelectorAll('.v229-pick-card, .rp-alt-box, #plannerResult article').forEach(function (box) {
       var head = box.querySelector('span,h3,h4,h5');
       var label = head ? head.textContent : '';
-      var isFood = /\uce74\ud398|\uc74c\uc2dd|\ub9db\uc9d1|cafe|food|\u30ab\u30d5\u30a7|\u30b0\u30eb\u30e1|\u98df\u4e8b/i.test(label);
+      if (!/\ud6c4\ubcf4|candidates|\u5019\u88dc/.test(label) && !box.classList.contains('v229-pick-card')) return; var isFood = /\uce74\ud398|\uc74c\uc2dd|\ub9db\uc9d1|cafe|food|\u30ab\u30d5\u30a7|\u30b0\u30eb\u30e1|\u98df\u4e8b/i.test(label);
       box.querySelectorAll('li').forEach(function (li) {
         if (li.querySelector('a.v290-cand')) return;
         var raw = (li.textContent || '').trim();
