@@ -7,8 +7,8 @@ function hide(){clearInterval(window.__v225Timer);var o=id('v225GenerateOverlay'
 
 function result(){
   var old=id('v225Result');if(old)old.remove();
-  var d=val('destination','Tokyo'),du=val('duration','2박 3일'),c=val('companion','커플'),s=val('style','여유롭게');
-  var key=String(d||'Tokyo').trim().toLowerCase();
+  var d=val('destination',''),du=val('duration','2박 3일'),c=val('companion','커플'),s=val('style','여유롭게');
+  var key=String(d||'').trim().toLowerCase();
   var city = cityPack(key, d);
   var sec=document.createElement('section');
   sec.id='v225Result';
@@ -65,7 +65,7 @@ function cityPack(key, raw){
   if (key.indexOf('kyoto')>=0 || key.indexOf('교토')>=0) return packs.kyoto;
   if (key.indexOf('seoul')>=0 || key.indexOf('서울')>=0) return packs.seoul;
   if (key.indexOf('busan')>=0 || key.indexOf('부산')>=0) return packs.busan;
-  return Object.assign({}, packs.tokyo, {name: raw || 'Tokyo'});
+  return {name:raw||'',localIntro:'선택한 도시의 동네 리듬을 먼저 잡으면 이동이 편해집니다.',morningTitle:'아침 산책으로 시작',morning:'숙소 근처에서 가볍게 걸으며 하루 동선을 확인하세요.',foodTitle:'현지 점심 후보',food:'이동 동선 안에서 평이 좋은 식당을 골라보세요.',sightTitle:'대표 명소 한 곳',sight:'욕심내지 말고 핵심 명소 한 곳을 중심으로 보세요.',cafeTitle:'카페에서 쉬어가기',cafe:'오후에는 카페에서 다음 동선을 정리하세요.',eveningTitle:'저녁과 야경',evening:'저녁 식사 후 숙소 근처를 가볍게 걸어보세요.',foodPicks:['현지 맛집 후보'],cafePicks:['조용한 카페 후보'],sightPicks:['대표 명소 후보'],rain:'비가 오면 실내 명소와 카페 중심으로 바꾸세요.',slow:'한 구역에서 천천히 머무르세요.',swap:'붐비면 가까운 동네로 동선을 바꾸세요.'};
 }
 
 function fill(){var defs={duration:['1박 2일','2박 3일','3박 4일','4박 5일'],companion:['혼자','커플','가족','친구'],style:['관광 위주','맛집 위주','감성/사진','여유롭게','쇼핑','숨은 장소']};Object.keys(defs).forEach(function(k){var e=id(k);if(!e)return;if(!e.options||e.options.length<2)e.innerHTML=defs[k].map(function(x,i){return '<option value="'+x+'" '+(i===1||(k==='style'&&i===3)?'selected':'')+'>'+x+'</option>'}).join('')})}
