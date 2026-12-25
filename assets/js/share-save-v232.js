@@ -3,7 +3,7 @@
   if(window.__ryokoV232ShareSave) return;
   window.__ryokoV232ShareSave = true;
 
-  var KEY = 'ryokoplan:savedTrips'; var LANGS={ko:{defaultTitle:'Ryokoplan 여행',copied:'공유 링크를 복사했어요.',copyFail:'복사에 실패했어요. 주소창 링크를 직접 복사해 주세요.',saved:'보관함에 저장했어요.',popupBlocked:'팝업이 막혔어요. 브라우저 팝업 허용 후 다시 눌러 주세요.',pdfOpened:'정리된 PDF 화면을 열었어요.',emptyTitle:'아직 저장된 여행이 없어요',emptyDesc:'플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.',back:'계획으로 돌아가기',savedTitle:'저장한 여행',savedDesc:'이 기기 브라우저에 저장된 여행 흐름입니다.',localMode:'현지인 모드',firstMode:'첫 방문 모드',open:'열기',remove:'삭제',deleted:'삭제했어요.',share:'공유하기',save:'보관함에 저장',print:'인쇄 / PDF'},en:{defaultTitle:'Ryokoplan trip',copied:'Share link copied.',copyFail:'Copy failed. Please copy the link from the address bar.',saved:'Saved to your trips.',popupBlocked:'Pop-up blocked. Please allow pop-ups and try again.',pdfOpened:'Opened a clean PDF view.',emptyTitle:'No saved trips yet',emptyDesc:'Create a trip flow in the planner, then tap “Save”.',back:'Back to planner',savedTitle:'Saved trips',savedDesc:'Trip flows saved in this browser on this device.',localMode:'Local mode',firstMode:'First-visit mode',open:'Open',remove:'Delete',deleted:'Deleted.',share:'Share',save:'Save',print:'Print / PDF'},ja:{defaultTitle:'Ryokoplanの旅',copied:'共有リンクをコピーしました。',copyFail:'コピーに失敗しました。アドレスバーのリンクを直接コピーしてください。',saved:'保存しました。',popupBlocked:'ポップアップがブロックされました。許可してからもう一度押してください。',pdfOpened:'PDF用の画面を開きました。',emptyTitle:'保存した旅はまだありません',emptyDesc:'プランナーで旅程を作り、「保存」を押してみてください。',back:'プランナーに戻る',savedTitle:'保存した旅',savedDesc:'この端末のブラウザに保存された旅程です。',localMode:'ローカルモード',firstMode:'初訪問モード',open:'開く',remove:'削除',deleted:'削除しました。',share:'共有',save:'保存',print:'印刷 / PDF'}}; function t(){var lang='en';try{lang=localStorage.getItem('ryokoplan:lang')||document.documentElement.lang||navigator.language||'en';}catch(e){}var code=String(lang).slice(0,2).toLowerCase();return LANGS[code]||LANGS.en;}
+  var KEY = 'ryokoplan:savedTrips'; var LANGS={ko:{defaultTitle:'Ryokoplan 여행',copied:'공유 링크를 복사했어요.',copyFail:'복사에 실패했어요. 주소창 링크를 직접 복사해 주세요.',saved:'보관함에 저장했어요.',popupBlocked:'팝업이 차단됐어요. ryokoplan.com 팝업을 허용해 주세요.',pdfOpened:'정리된 PDF 화면을 열었어요.',emptyTitle:'아직 저장된 여행이 없어요',emptyDesc:'플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.',back:'계획으로 돌아가기',savedTitle:'저장한 여행',savedDesc:'이 기기 브라우저에 저장된 여행 흐름입니다.',localMode:'현지인 모드',firstMode:'첫 방문 모드',open:'열기',remove:'삭제',deleted:'삭제했어요.',share:'공유하기',save:'보관함에 저장',print:'PDF로 저장',shareFriend:'친구에게 공유',makeFirst:'먼저 여행 흐름을 만들어주세요.',shareOpened:'공유 화면을 열었어요.',shareCopied:'공유용 텍스트를 복사했어요.',shareCanceled:'공유를 취소했어요.',promptCopy:'친구에게 보낼 내용을 복사하세요',tripFlow:' 여행 흐름',savedIntro:'플래너에서 만든 흐름을 보관함에 저장하면, 나중에 다시 열고 공유할 수 있어요.'},en:{defaultTitle:'Ryokoplan trip',copied:'Share link copied.',copyFail:'Copy failed. Please copy the link from the address bar.',saved:'Saved to your trips.',popupBlocked:'Pop-up blocked. Please allow pop-ups and try again.',pdfOpened:'Opened a clean PDF view.',emptyTitle:'No saved trips yet',emptyDesc:'Create a trip flow in the planner, then tap “Save”.',back:'Back to planner',savedTitle:'Saved trips',savedDesc:'Trip flows saved in this browser on this device.',localMode:'Local mode',firstMode:'First-visit mode',open:'Open',remove:'Delete',deleted:'Deleted.',share:'Share',save:'Save',print:'Save as PDF',shareFriend:'Share with a friend',makeFirst:'Create a trip flow first.',shareOpened:'Opened the share sheet.',shareCopied:'Copied the text to share.',shareCanceled:'Sharing canceled.',promptCopy:'Copy the text to send to a friend',tripFlow:' trip flow',savedIntro:'Save a flow from the planner to reopen and share it later.'},ja:{defaultTitle:'Ryokoplanの旅',copied:'共有リンクをコピーしました。',copyFail:'コピーに失敗しました。アドレスバーのリンクを直接コピーしてください。',saved:'保存しました。',popupBlocked:'ポップアップがブロックされました。許可してからもう一度押してください。',pdfOpened:'PDF用の画面を開きました。',emptyTitle:'保存した旅はまだありません',emptyDesc:'プランナーで旅程を作り、「保存」を押してみてください。',back:'プランナーに戻る',savedTitle:'保存した旅',savedDesc:'この端末のブラウザに保存された旅程です。',localMode:'ローカルモード',firstMode:'初訪問モード',open:'開く',remove:'削除',deleted:'削除しました。',share:'共有',save:'保存',print:'PDFで保存',shareFriend:'友だちに共有',makeFirst:'まず旅程を作ってください。',shareOpened:'共有画面を開きました。',shareCopied:'共有用テキストをコピーしました。',shareCanceled:'共有をキャンセルしました。',promptCopy:'友だちに送る内容をコピーしてください',tripFlow:' の旅程',savedIntro:'プランナーで作った旅程を保存すると、あとで開いて共有できます。'}}; function t(){var lang='en';try{lang=localStorage.getItem('ryokoplan:lang')||document.documentElement.lang||navigator.language||'en';}catch(e){}var code=String(lang).slice(0,2).toLowerCase();return LANGS[code]||LANGS.en;}
 
   function id(x){ return document.getElementById(x); }
   function q(s, root){ return (root || document).querySelector(s); }
@@ -39,7 +39,7 @@
   function buildTripData(result){
     var city = val('destination', '');
     var titleNode = q('.v225-result-cover h2', result);
-    var title = titleNode ? titleNode.textContent.trim() : city + ' 여행 흐름';
+    var title = titleNode ? titleNode.textContent.trim() : city + t().tripFlow;
     return {
       id: 'trip_' + Date.now(),
       city: city,
@@ -74,9 +74,9 @@
     var actions = document.createElement('div');
     actions.className = 'v232-result-actions';
     actions.innerHTML =
-      '<button type="button" data-v232-share>친구에게 공유</button>' +
-      '<button type="button" data-v232-save>보관함에 저장</button>' +
-      '<button type="button" data-v232-print>PDF로 저장</button>';
+      '<button type="button" data-v232-share>' + t().shareFriend + '</button>' +
+      '<button type="button" data-v232-save>' + t().save + '</button>' +
+      '<button type="button" data-v232-print>' + t().print + '</button>';
 
     var cover = q('.v225-result-cover', result);
     if(cover) cover.appendChild(actions);
@@ -85,28 +85,28 @@
 
   async function shareResult(){
     var result = id('v225Result');
-    if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
+    if(!result) return toast(t().makeFirst);
     var text = plainTextFromResult(result);
     var title = (q('.v225-result-cover h2', result) || {}).textContent || 'Ryokoplan trip';
     var url = location.href.split('#')[0];
     try{
       if(navigator.share){
         await navigator.share({title:title, text:text, url:url});
-        toast('공유 화면을 열었어요.');
+        toast(t().shareOpened);
       }else if(navigator.clipboard){
         await navigator.clipboard.writeText(text + '\\n' + url);
-        toast('공유용 텍스트를 복사했어요.');
+        toast(t().shareCopied);
       }else{
-        window.prompt('친구에게 보낼 내용을 복사하세요', text + '\\n' + url);
+        window.prompt(t().promptCopy, text + '\\n' + url);
       }
     }catch(e){
-      toast('공유를 취소했어요.');
+      toast(t().shareCanceled);
     }
   }
 
   function saveResult(){
     var result = id('v225Result');
-    if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
+    if(!result) return toast(t().makeFirst);
     var trip = buildTripData(result);
     var items = getSaved();
     items.unshift(trip);
@@ -116,7 +116,7 @@
 
   function printResult(){
     var result = id('v225Result') || id('plannerResult') || q('.v225-result') || q('.v229-result-upgraded');
-    if(!result) return toast('먼저 여행 흐름을 만들어주세요.');
+    if(!result) return toast(t().makeFirst);
 
     var printable = result.cloneNode(true);
     qa('.v232-result-actions,.hero-actions,.top-actions,.v225-bottom-dock,nav,button,[data-v232-share],[data-v232-save],[data-v232-print]', printable).forEach(function(n){
@@ -129,7 +129,7 @@
 
     var w = window.open('', '_blank');
     if(!w){
-      toast('팝업이 차단됐어요. ryokoplan.com 팝업을 허용해 주세요.');
+      toast(t().popupBlocked);
       return;
     }
 
@@ -191,12 +191,12 @@
     wrap.className = 'section v232-saved-trips';
 
     if(!items.length){
-      wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">아직 저장된 여행이 없어요</h2><p class="section-desc">플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.</p><a class="primary-btn" href="../index.html">' + t().back + '</a>';
+      wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">' + t().emptyTitle + '</h2><p class="section-desc">플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.</p><a class="primary-btn" href="../index.html">' + t().back + '</a>';
       main.prepend(wrap);
       return;
     }
 
-    wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">저장한 여행</h2><p class="section-desc">이 기기 브라우저에 저장된 여행 흐름입니다.</p><div class="v232-saved-grid"></div>';
+    wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">' + t().savedTitle + '</h2><p class="section-desc">' + t().savedDesc + '</p><div class="v232-saved-grid"></div>';
     var grid = q('.v232-saved-grid', wrap);
     items.forEach(function(trip){
       var card = document.createElement('article');
