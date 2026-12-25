@@ -37,7 +37,7 @@
   }
 
   function buildTripData(result){
-    var city = val('destination', 'Tokyo');
+    var city = val('destination', '');
     var titleNode = q('.v225-result-cover h2', result);
     var title = titleNode ? titleNode.textContent.trim() : city + ' 여행 흐름';
     return {
@@ -123,7 +123,7 @@
       try{ n.remove(); }catch(e){}
     });
 
-    var city = val('destination', 'Tokyo');
+    var city = val('destination', '');
     var titleNode = q('.v225-result-cover h2', printable) || q('h2', printable) || q('h1', printable);
     var title = titleNode ? titleNode.textContent.trim() : city + ' city note';
 
@@ -390,12 +390,12 @@
   function currentCity(){
     var payload = window.currentTripPayload || {};
     var plan = payload.planData || window.__RYOKO_LAST_RESULT__ || {};
-    var city = payload.destination || plan.destination || formVal('destination','Tokyo');
-    return String(city || 'Tokyo').trim();
+    var city = payload.destination || plan.destination || formVal('destination','');
+    return String(city || '').trim();
   }
   function cityNote(city){
     var key = Object.keys(CITY).find(function(k){ return k.toLowerCase() === String(city||'').toLowerCase(); });
-    return CITY[key] || CITY.Tokyo;
+    return CITY[key] || {mood:'선택한 도시의 동네 리듬을 먼저 잡으면 이동이 편해집니다.',works:'장소 수보다 하루 동선의 방향을 먼저 정하는 편이 좋습니다.',district:'City center / Local neighborhoods',food:'이동 동선 안에서 평이 좋은 현지 식당을 골라보세요.',cafe:'오후에는 카페에서 다음 동선을 정리하세요.',rain:'비가 오면 실내 명소와 카페 중심으로 바꾸세요.',night:'저녁 식사 후 숙소 근처를 가볍게 걸어보세요.',swap:'붐비면 가까운 동네로 동선을 바꾸세요.',save:'한 구역을 고정하고 움직이면 덜 흩어집니다.',times:[['10:00','Morning walk','숙소 근처에서 가볍게 시작'],['12:30','Local lunch','동선 안의 현지 식사'],['15:00','Cafe break','카페에서 쉬며 다음 동선 정리'],['18:30','Dinner','저녁 식사와 가벼운 산책']]};
   }
   function injectStyle(){
     if(id('v274-planner-depth-style')) return;
@@ -509,14 +509,14 @@
       window.currentTripPayload && window.currentTripPayload.destination,
       window.currentTripPayload && window.currentTripPayload.planData && window.currentTripPayload.planData.destination,
       window.__RYOKO_LAST_RESULT__ && window.__RYOKO_LAST_RESULT__.destination,
-      val('destination','Tokyo')
+      val('destination','')
     ];
     for(var i=0;i<candidates.length;i++){ if(candidates[i]) return String(candidates[i]).trim(); }
-    return 'Tokyo';
+    return '';
   }
   function noteFor(city){
     var key = Object.keys(CITY).find(function(k){return k.toLowerCase()===String(city||'').toLowerCase();});
-    return CITY[key] || CITY.Tokyo;
+    return CITY[key] || {mood:'선택한 도시의 동네 리듬을 먼저 잡으면 이동이 편해집니다.',works:'장소 수보다 하루 동선의 방향을 먼저 정하는 편이 좋습니다.',district:'City center / Local neighborhoods',food:'이동 동선 안에서 평이 좋은 현지 식당을 골라보세요.',cafe:'오후에는 카페에서 다음 동선을 정리하세요.',rain:'비가 오면 실내 명소와 카페 중심으로 바꾸세요.',night:'저녁 식사 후 숙소 근처를 가볍게 걸어보세요.',swap:'붐비면 가까운 동네로 동선을 바꾸세요.',save:'한 구역을 고정하고 움직이면 덜 흩어집니다.',times:[['10:00','Morning walk','숙소 근처에서 가볍게 시작'],['12:30','Local lunch','동선 안의 현지 식사'],['15:00','Cafe break','카페에서 쉬며 다음 동선 정리'],['18:30','Dinner','저녁 식사와 가벼운 산책']]};
   }
   function style(){
     if(id('v275-planner-depth-style')) return;
