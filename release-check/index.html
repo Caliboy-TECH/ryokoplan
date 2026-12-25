@@ -7,8 +7,8 @@
   <meta name="description" content="Ryokoplan은 도시의 분위기와 동선을 먼저 이해하고, 나에게 맞는 여행 루트로 이어주는 서비스입니다.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#15273a">
-  <link rel="canonical" href="https://ryokoplan.com/release-check/">
-  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://www.ryokoplan.com/release-check/">
+  <link rel="icon" href="../assets/images/brand/favicon-cute.svg" type="image/svg+xml">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../assets/css/styles.css?v=233">
   <style>
@@ -919,7 +919,7 @@
     }
 
     async function copySupportPacket(){
-      const payload = ['Ryokoplan support packet','- Build notes: https://ryokoplan.com/whats-new/','- Release check: https://ryokoplan.com/release-check/','- Notes page: https://ryokoplan.com/contact/','',buildLaunchVerdict().summary].join('\n');
+      const payload = ['Ryokoplan support packet','- Build notes: https://www.ryokoplan.com/whats-new/','- Release check: https://www.ryokoplan.com/release-check/','- Notes page: https://www.ryokoplan.com/contact/','',buildLaunchVerdict().summary].join('\n');
       try {
         await navigator.clipboard.writeText(payload);
         alert('Support packet copied.');

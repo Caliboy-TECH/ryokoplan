@@ -12,7 +12,7 @@ window.RyokoApp = (() => {
     return depth > 1 ? '../' : depth === 1 ? (location.pathname.endsWith('/') ? '../' : '') : './';
   })();
 
-  const siteOrigin = 'https://ryokoplan.com';
+  const siteOrigin = 'https://www.ryokoplan.com';
 
   function absoluteUrl(input=''){
     const value = String(input || '').trim();
@@ -50,6 +50,7 @@ window.RyokoApp = (() => {
     ensureHeadTag('meta', 'theme-color', '#15273a');
     ensureHeadTag('meta', 'og:type', type);
     ensureHeadTag('meta', 'og:site_name', 'Ryokoplan');
+    ensureHeadTag('meta', 'og:locale', 'ko_KR');
     ensureHeadTag('meta', 'og:title', title || document.title || 'Ryokoplan');
     ensureHeadTag('meta', 'og:description', description || 'Feel the city. Then start the trip.');
     ensureHeadTag('meta', 'og:url', canonicalUrl);

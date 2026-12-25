@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ryokoplan">
+<title>Ryokoplan</title>
+<rect width="64" height="64" rx="16" fill="#fff3e2"/>
+<path d="M10 52c7-1 10-6 16-6" fill="none" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+<path d="M32 57C32 57 13 41.5 13 27a19 19 0 1 1 38 0C51 41.5 32 57 32 57Z" fill="#ef7447" stroke="#15273a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="32" cy="27" r="11.5" fill="#fffaf2"/>
+<circle cx="27.8" cy="26" r="1.9" fill="#15273a"/>
+<circle cx="36.2" cy="26" r="1.9" fill="#15273a"/>
+<path d="M27.8 30.2c1.2 1.8 2.6 2.7 4.2 2.7s3-.9 4.2-2.7" fill="none" stroke="#15273a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="23.6" cy="30" rx="2.7" ry="1.7" fill="#ffb3a0"/>
+<ellipse cx="40.4" cy="30" rx="2.7" ry="1.7" fill="#ffb3a0"/>
+<path d="M32 9c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z" fill="#2a9d8f" stroke="#15273a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M52 8l1.2 3L56 12l-2.8 1L52 16l-1.2-3L48 12l2.8-1L52 8Z" fill="#f4c542"/>
+</svg>
