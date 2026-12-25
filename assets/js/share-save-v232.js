@@ -3,7 +3,7 @@
   if(window.__ryokoV232ShareSave) return;
   window.__ryokoV232ShareSave = true;
 
-  var KEY = 'ryokoplan:savedTrips';
+  var KEY = 'ryokoplan:savedTrips'; var LANGS={ko:{defaultTitle:'Ryokoplan 여행',copied:'공유 링크를 복사했어요.',copyFail:'복사에 실패했어요. 주소창 링크를 직접 복사해 주세요.',saved:'보관함에 저장했어요.',popupBlocked:'팝업이 막혔어요. 브라우저 팝업 허용 후 다시 눌러 주세요.',pdfOpened:'정리된 PDF 화면을 열었어요.',emptyTitle:'아직 저장된 여행이 없어요',emptyDesc:'플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.',back:'계획으로 돌아가기',savedTitle:'저장한 여행',savedDesc:'이 기기 브라우저에 저장된 여행 흐름입니다.',localMode:'현지인 모드',firstMode:'첫 방문 모드',open:'열기',remove:'삭제',deleted:'삭제했어요.',share:'공유하기',save:'보관함에 저장',print:'인쇄 / PDF'},en:{defaultTitle:'Ryokoplan trip',copied:'Share link copied.',copyFail:'Copy failed. Please copy the link from the address bar.',saved:'Saved to your trips.',popupBlocked:'Pop-up blocked. Please allow pop-ups and try again.',pdfOpened:'Opened a clean PDF view.',emptyTitle:'No saved trips yet',emptyDesc:'Create a trip flow in the planner, then tap “Save”.',back:'Back to planner',savedTitle:'Saved trips',savedDesc:'Trip flows saved in this browser on this device.',localMode:'Local mode',firstMode:'First-visit mode',open:'Open',remove:'Delete',deleted:'Deleted.',share:'Share',save:'Save',print:'Print / PDF'},ja:{defaultTitle:'Ryokoplanの旅',copied:'共有リンクをコピーしました。',copyFail:'コピーに失敗しました。アドレスバーのリンクを直接コピーしてください。',saved:'保存しました。',popupBlocked:'ポップアップがブロックされました。許可してからもう一度押してください。',pdfOpened:'PDF用の画面を開きました。',emptyTitle:'保存した旅はまだありません',emptyDesc:'プランナーで旅程を作り、「保存」を押してみてください。',back:'プランナーに戻る',savedTitle:'保存した旅',savedDesc:'この端末のブラウザに保存された旅程です。',localMode:'ローカルモード',firstMode:'初訪問モード',open:'開く',remove:'削除',deleted:'削除しました。',share:'共有',save:'保存',print:'印刷 / PDF'}}; function t(){var lang='en';try{lang=localStorage.getItem('ryokoplan:lang')||document.documentElement.lang||navigator.language||'en';}catch(e){}var code=String(lang).slice(0,2).toLowerCase();return LANGS[code]||LANGS.en;}
 
   function id(x){ return document.getElementById(x); }
   function q(s, root){ return (root || document).querySelector(s); }
@@ -111,7 +111,7 @@
     var items = getSaved();
     items.unshift(trip);
     setSaved(items);
-    toast('보관함에 저장했어요.');
+    toast(t().saved);
   }
 
   function printResult(){
@@ -167,7 +167,7 @@
     w.document.open();
     w.document.write(html);
     w.document.close();
-    toast('정리된 PDF 화면을 열었어요.');
+    toast(t().pdfOpened);
   }
 
   document.addEventListener('click', function(e){
@@ -191,7 +191,7 @@
     wrap.className = 'section v232-saved-trips';
 
     if(!items.length){
-      wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">아직 저장된 여행이 없어요</h2><p class="section-desc">플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.</p><a class="primary-btn" href="../index.html">계획으로 돌아가기</a>';
+      wrap.innerHTML = '<span class="eyebrow">Saved trips</span><h2 class="section-title">아직 저장된 여행이 없어요</h2><p class="section-desc">플래너에서 여행 흐름을 만든 뒤, “보관함에 저장”을 눌러보세요.</p><a class="primary-btn" href="../index.html">' + t().back + '</a>';
       main.prepend(wrap);
       return;
     }
@@ -205,8 +205,8 @@
       card.innerHTML =
         '<span>' + date + '</span>' +
         '<strong>' + (trip.title || trip.city || 'Saved trip') + '</strong>' +
-        '<p>' + [trip.duration, trip.companion, trip.style, trip.localMode ? '현지인 모드' : '첫 방문 모드'].filter(Boolean).join(' · ') + '</p>' +
-        '<div><button type="button" data-v232-open="' + trip.id + '">열기</button><button type="button" data-v232-delete="' + trip.id + '">삭제</button></div>';
+        '<p>' + [trip.duration, trip.companion, trip.style, trip.localMode ? t().localMode : t().firstMode].filter(Boolean).join(' · ') + '</p>' +
+        '<div><button type="button" data-v232-open="' + trip.id + '">' + t().open + '</button><button type="button" data-v232-delete="' + trip.id + '">' + t().remove + '</button></div>';
       grid.appendChild(card);
     });
     main.prepend(wrap);
@@ -229,7 +229,7 @@
   function deleteSaved(idValue){
     setSaved(getSaved().filter(function(x){ return x.id !== idValue; }));
     renderSavedTrips();
-    toast('삭제했어요.');
+    toast(t().deleted);
   }
 
   document.addEventListener('click', function(e){
