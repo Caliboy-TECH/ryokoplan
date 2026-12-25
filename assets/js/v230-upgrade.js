@@ -51,17 +51,17 @@
     if (packs[key]) return packs[key];
     var k = String(key || '').toLowerCase();
     for (var name in packs){ if (k.indexOf(name) >= 0) return packs[name]; }
-    return [raw || 'Tokyo','관광지만 찍지 않고 동네의 리듬과 식사, 카페 휴식을 함께 잡습니다.','현지식 점심 후보','동선 중간 카페','대표 볼거리와 산책 축'];
+    return [raw || '','관광지만 찍지 않고 동네의 리듬과 식사, 카페 휴식을 함께 잡습니다.','현지식 점심 후보','동선 중간 카페','대표 볼거리와 산책 축'];
   }
 
   function upgradedResult(){
     var old = id('v225Result'); if(old) old.remove();
-    var dest = val('destination','Tokyo');
+    var dest = val('destination','');
     var duration = val('duration','2박 3일');
     var companion = val('companion','커플');
     var style = val('style','여유롭게');
     var local = id('localMode') ? id('localMode').checked : true;
-    var key = String(dest || 'Tokyo').trim().toLowerCase();
+    var key = String(dest || '').trim().toLowerCase();
     var c = cityPack(key, dest);
     var city = c[0];
 
