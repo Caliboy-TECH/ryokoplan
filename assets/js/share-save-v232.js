@@ -255,7 +255,7 @@
 })();
 
 
-/* v274 — Planner result content depth expansion */
+/* v274 — Planner result content depth expansion */ (function(){
 (function(){
   if(window.__ryokoV274PlannerResultDepth) return;
   window.__ryokoV274PlannerResultDepth = true;
