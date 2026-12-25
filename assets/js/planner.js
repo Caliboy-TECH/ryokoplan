@@ -564,7 +564,7 @@ window.RyokoPlanner = (() => {
     });
   }
   function planner입구ContextCopy(입구){
-    const cityName = 입구?.입구City || 'Tokyo';
+    const cityName = 입구?.입구City || '';
     const title = 입구?.입구Title || cityName;
     const copies = {
       city: {
@@ -2323,10 +2323,10 @@ function getPriorityRefinePack(city=''){
     const budget = data.budgetBreakdown || {};
     const entries = Array.isArray(budget) ? budget.map(x => [x.category, x.amount]) : Object.entries(budget);
     qs('budgetSummary').textContent = textValue(data.budgetSummary, window.RyokoApp.t('planner.budgetSummaryFallback') || '');
-    qs('budgetList').innerHTML = (entries.length ? entries : Object.entries(샘플Plans.tokyo.budgetBreakdown)).map(([k,v]) => `<div class="budget-card-line"><strong>${budgetLabel(k)}</strong><span>${v}</span></div>`).join('');
+    qs('budgetList').innerHTML = (entries.length ? entries : []).map(([k,v]) => `<div class="budget-card-line"><strong>${budgetLabel(k)}</strong><span>${v}</span></div>`).join('');
   }
   function renderTips(data){
-    const tips = Array.isArray(data.localTips) && data.localTips.length ? data.localTips : 샘플Plans.tokyo.localTips;
+    const tips = Array.isArray(data.localTips) && data.localTips.length ? data.localTips : [];
     qs('localTipsList').innerHTML = tips.map(item => `<div class="tip-card-line"><span class="tip-icon">i</span><div class="tip-text">${item}</div></div>`).join('');
   }
 
@@ -2525,7 +2525,7 @@ function getPriorityRefinePack(city=''){
     const node = qs('resultVisualStoryGrid');
     if (!node) return;
     const copy = resultCopy();
-    const 기준City = textValue(data.destination, readForm().destination || 'Tokyo');
+    const 기준City = textValue(data.destination, readForm().destination || '');
     const current = window.RyokoApp.getCityLoopData(기준City) || { name: 기준City, country:'', guide:'magazine/', example:'magazine/', image: cityImageFor(기준City), vibe:'editorial 루트' };
     const related = window.RyokoApp.getRelatedCities(기준City)[0] || current;
     const dayOne = data.days?.[0] || {};
@@ -2589,7 +2589,7 @@ function getPriorityRefinePack(city=''){
     const node = qs('resultLoopSection');
     if (!node) return;
     const copy = resultCopy();
-    const 기준City = textValue(data.destination, readForm().destination || 'Tokyo');
+    const 기준City = textValue(data.destination, readForm().destination || '');
     const current = window.RyokoApp.getCityLoopData(기준City) || { name: 기준City, country:'', guide:'magazine/index.html', example:'magazine/index.html', image: cityImageFor(기준City), vibe:'' };
     const signals = getResultSignals(data);
     const related = sortRelatedCities(기준City, signals).slice(0, 2);
@@ -2788,7 +2788,7 @@ function getPriorityRefinePack(city=''){
   function renderLoopSection(data){
     const node = qs('resultLoopSection');
     if (!node) return;
-    const 기준City = textValue(data.destination, readForm().destination || 'Tokyo');
+    const 기준City = textValue(data.destination, readForm().destination || '');
     const current = window.RyokoApp.getCityLoopData(기준City) || { name: 기준City, guide:'magazine/', example:'magazine/' };
     const related = window.RyokoApp.getRelatedCities(기준City).slice(0, 3);
     const recent = (window.RyokoStorage.getRecentTrips?.() || []).filter(item => String(item.destination || '').toLowerCase() !== String(기준City).toLowerCase()).slice(0, 1);
@@ -2838,7 +2838,7 @@ function getPriorityRefinePack(city=''){
   }
 
   function renderChecklist(data){
-    const checklist = (data.checklist || []).length ? data.checklist : 샘플Plans.tokyo.checklist;
+    const checklist = (data.checklist || []).length ? data.checklist : [];
     qs('checklistList').innerHTML = checklist.map(item => `<div class="check-item"><span class="check-icon">✓</span><div class="check-text">${item}</div></div>`).join('');
   }
   function setText(id, value){
@@ -2960,7 +2960,7 @@ async function generate(forcedPayload=null){
       dayCount: Array.isArray(data.days) ? data.days.length : 0
     });
   } catch (e) {
-    const fallback = 샘플Plans[payload.destination.toLowerCase()] || 샘플Plans.tokyo;
+    const fallback = 샘플Plans[payload.destination.toLowerCase()] || {};
     renderPlan({...fallback, destination: payload.destination || fallback.destination});
     saveLatest루트Session(navigator.onLine === false ? 'generate_offline_fallback' : 'generate_fallback');
     const offline = navigator.onLine === false;
@@ -2981,8 +2981,8 @@ async function generate(forcedPayload=null){
     resetButtonBusy(qs('submitBtn'));
   }
 }
-function useExample(key='tokyo'){
-    const plan = 샘플Plans[key] || 샘플Plans.tokyo;
+function useExample(key=''){
+    const plan = 샘플Plans[key] || {};
     window.RyokoApp?.trackEvent?.('ryoko_샘플_loaded', { destination: plan.destination || key, source: 'planner_example_button' });
     qs('destination').value = plan.destination;
     qs('notes').value = normalizeSummary(plan);
@@ -2993,7 +2993,7 @@ function useExample(key='tokyo'){
   }
   function startFromCurrentResult(){
     const current = window.currentTripPayload?.planData || window.__RYOKO_LAST_RESULT__;
-    if (!current) return useExample('tokyo');
+    if (!current) return;
     const preset = {
       destination: textValue(current.destination, ''),
       duration: textValue(current.duration, ''),
@@ -3040,7 +3040,7 @@ function useExample(key='tokyo'){
   function buildShareUrl(){
     const payload = window.currentTripPayload || null;
     const base = `${location.origin}${location.pathname}`;
-    const destination = textValue(payload?.destination || payload?.planData?.destination || qs('destination')?.value || 'Tokyo', '').trim() || 'Tokyo';
+    const destination = textValue(payload?.destination || payload?.planData?.destination || qs('destination')?.value || '', '').trim() || '';
     const params = new URLSearchParams();
     // v258: use a short, messenger-safe deep link. Long encoded trip payloads are often stripped
     // or ignored by SMS/LINE/Kakao previews, which made shared links fall back to the home page.
@@ -3422,7 +3422,7 @@ function useExample(key='tokyo'){
       const fallback = applySharedFormFallback(params);
       if (fallback?.destination) {
         const key = fallback.destination.toLowerCase().replace(/\s+/g, '');
-        const sample = 샘플Plans[key] || 샘플Plans.tokyo;
+        const sample = 샘플Plans[key] || {};
         const plan = { ...sample, destination: fallback.destination, duration: fallback.duration || sample.duration, companion: fallback.companion || sample.companion, style: fallback.style || sample.style };
         window.sharedTripSource = { ...fallback, importedFromLink: true, fallbackFromShareLink: true };
         window.currentTripPayload = { ...fallback, sharedSource: 'link', planData: plan };
@@ -3513,7 +3513,7 @@ function useExample(key='tokyo'){
     qs('stickyShareBtn')?.addEventListener('click', shareCurrentTrip);
     qs('stickyPdfBtn')?.addEventListener('click', savePdf);
     const openedSharedTrip = loadSharedTrip();
-    if (!window.currentTripPayload && !openedSharedTrip && !window.__ryokoSharedOpening) renderPlan(샘플Plans.tokyo);
+    /* No default destination: wait for the user to choose a city. */
   }
   return { init, renderPlan, plannerResumeState };
 })();
@@ -3769,7 +3769,7 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
     var mood = getSelectedText(['[data-mood-group]', '.mood-options', '.planner-mood', '.루트-데스크'], defaults.mood);
     var density = getSelectedText(['[data-density-group]', '.density-options', '.planner-density'], defaults.density);
     var budget = getSelectedText(['[data-budget-group]', '.budget-options', '.planner-budget'], defaults.budget);
-    if (!city || city.length > 40) city = 'Tokyo';
+    if (city.length > 40) city = '';
     return { city: city, mood: mood, density: density, budget: budget };
   }
 
@@ -3835,7 +3835,7 @@ window.addEventListener('DOMContentLoaded', () => window.RyokoPlanner.init());
       macau:{ko:'마카오',en:'Macau',ja:'マカオ',zhHant:'澳門'}
     };
     var names = map[key];
-    return names ? (names[currentLang()] || names.en) : (city || 'Tokyo');
+    return names ? (names[currentLang()] || names.en) : (city || '');
   }
 
   function resultCopy(city){
