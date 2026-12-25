@@ -18,7 +18,7 @@
     'a.v290-cand{color:#b45309;font-weight:700;text-decoration:underline;' +
     'text-underline-offset:3px;cursor:pointer}' +
     'a.v290-cand:hover{color:#92400e}' +
-    'a.v290-cand::after{content:" \2197";font-size:.85em}' +
+    'a.v290-cand::after{content:" ↗";font-size:.85em}' +
     '@media print{body *{visibility:hidden!important}' +
     '#plannerResult,#plannerResult *,#result,#result *{visibility:visible!important}' +
     '#plannerResult,#result{position:absolute!important;left:0;top:0;width:100%;padding:24px}' +
